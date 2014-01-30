@@ -1,5 +1,8 @@
 package net.derekwilson.measureme;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import android.os.Bundle;
 import android.app.Activity;
 import android.view.Menu;
@@ -8,6 +11,8 @@ import android.widget.TextView;
 import android.widget.ToggleButton;
 
 public class MainActivity extends Activity {
+	final Logger logger = LoggerFactory.getLogger(MainActivity.class);
+	
 	private TextView tvTextView;
 	private int alarm_interval_minutes = 5;  
 	
@@ -34,7 +39,8 @@ public class MainActivity extends Activity {
 	
 	private void SetAlarms(boolean on)
 	{
-	    if (on) {
+		logger.debug("Alarms set to {}.", on);
+		if (on) {
 	        // Enable alarms
 			tvTextView.setText("Alarms will fire every "+ alarm_interval_minutes + " minutes");
 	    } else {
