@@ -4,10 +4,15 @@ import java.util.Calendar;
 import java.util.List;
 
 import net.derekwilson.measureme.db.AlarmDataSource;
+import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import roboguice.activity.RoboActivity;
+
+import com.google.inject.Inject;
 
 import android.os.Bundle;
 import android.app.Activity;
@@ -17,16 +22,18 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.ToggleButton;
 
-public class MainActivity extends Activity {
-	final Logger logger = LoggerFactory.getLogger(MainActivity.class);
+public class MainActivity extends RoboActivity {
+
+	@Inject
+    private ILoggerFactory logger;
 	
 	private TextView tvTextView;
 	private int alarm_interval_minutes = 5;  
 	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
-		logger.debug("MainActivity started");
 		super.onCreate(savedInstanceState);
+		logger.getCurrentApplicationLogger().debug("MainActivity started - IOC");
 		setContentView(R.layout.activity_main);
 
 		// test data access
@@ -48,7 +55,7 @@ public class MainActivity extends Activity {
 			datasource.close();
 		}
 
-		logger.debug("{} alarms are in the DB.", alarms.size());
+		logger.getCurrentApplicationLogger().debug("{} alarms are in the DB.", alarms.size());
 		
 		// end test
 		
@@ -71,7 +78,7 @@ public class MainActivity extends Activity {
 	
 	private void SetAlarms(boolean on)
 	{
-		logger.debug("Alarms set to {}.", on);
+		logger.getCurrentApplicationLogger().debug("Alarms set to {}.", on);
     	Intent operation = new Intent(this, AlarmService.class);
     	operation.putExtra("notificationId","1");
 
