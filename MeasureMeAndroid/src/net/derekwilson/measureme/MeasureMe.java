@@ -1,26 +1,31 @@
 package net.derekwilson.measureme;
 
+import net.derekwilson.measureme.ioc.IoCModule;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import net.derekwilson.measureme.db.MeasureMeDatabaseHelper;
+import dagger.ObjectGraph;
+
 import android.app.Application;
-import android.database.sqlite.SQLiteDatabase;
 
 public class MeasureMe extends Application {
 
 	final Logger logger = LoggerFactory.getLogger(MeasureMe.class);
-
-//	public static MeasureMeDatabaseHelper dbHelper;
-//	public static SQLiteDatabase db;
-
+	private ObjectGraph objectGraph;
+	
 	@Override
     public void onCreate() {
 		logger.debug("Application started");
 
+		objectGraph = ObjectGraph.create(new IoCModule());
+
+		logger.debug("Object graph bound");
+
 		super.onCreate();
-         
-//        dbHelper = new MeasureMeDatabaseHelper(this);
-//        db = dbHelper.getWritableDatabase();        
+    }
+	
+	public ObjectGraph getObjectGraph() {
+        return this.objectGraph;
     }
 }

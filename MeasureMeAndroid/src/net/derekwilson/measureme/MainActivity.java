@@ -3,7 +3,10 @@ package net.derekwilson.measureme;
 import java.util.Calendar;
 import java.util.List;
 
+import javax.inject.Inject;
+
 import net.derekwilson.measureme.db.AlarmDataSource;
+import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 
 import org.slf4j.Logger;
@@ -18,14 +21,22 @@ import android.widget.TextView;
 import android.widget.ToggleButton;
 
 public class MainActivity extends Activity {
-	final Logger logger = LoggerFactory.getLogger(MainActivity.class);
+	@Inject
+	ILoggerFactory logger;
 	
 	private TextView tvTextView;
 	private int alarm_interval_minutes = 5;  
 	
+	private void initIoC() {
+		MeasureMe app = (MeasureMe) getApplication(); 
+        app.getObjectGraph().inject(this);
+	}
+	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
-		logger.debug("MainActivity started");
+		initIoC();
+        
+		logger.getApplicationLogger().debug("MainActivity started - Dagger IoC 2");
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_main);
 
@@ -48,7 +59,7 @@ public class MainActivity extends Activity {
 			datasource.close();
 		}
 
-		logger.debug("{} alarms are in the DB.", alarms.size());
+		logger.getApplicationLogger().debug("{} alarms are in the DB.", alarms.size());
 		
 		// end test
 		
@@ -71,7 +82,7 @@ public class MainActivity extends Activity {
 	
 	private void SetAlarms(boolean on)
 	{
-		logger.debug("Alarms set to {}.", on);
+		logger.getApplicationLogger().debug("Alarms set to {}.", on);
     	Intent operation = new Intent(this, AlarmService.class);
     	operation.putExtra("notificationId","1");
 
