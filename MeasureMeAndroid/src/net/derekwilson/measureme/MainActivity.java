@@ -1,5 +1,11 @@
 package net.derekwilson.measureme;
 
+import java.util.Calendar;
+import java.util.List;
+
+import net.derekwilson.measureme.db.AlarmDataSource;
+import net.derekwilson.measureme.model.Alarm;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,6 +28,30 @@ public class MainActivity extends Activity {
 		logger.debug("MainActivity started");
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_main);
+
+		// test data access
+		
+		AlarmDataSource datasource = new AlarmDataSource(this);
+		List<Alarm> alarms;
+		try {
+		    datasource.open();
+		    Alarm newAlarm = new Alarm();
+			Calendar calendar = Calendar.getInstance();
+		    newAlarm.setStartTimeFromLong(calendar.getTimeInMillis());
+		    newAlarm.setInterval(1000 * 60 * 2);
+		    newAlarm.setActive(true);
+		    
+		    datasource.createAlarm(newAlarm);
+		    alarms = datasource.getAllAlarms();
+		}
+		finally {
+			datasource.close();
+		}
+
+		logger.debug("{} alarms are in the DB.", alarms.size());
+		
+		// end test
+		
 		tvTextView = (TextView)findViewById(R.id.txtStatus);
 	    SetAlarms(false);
 	}

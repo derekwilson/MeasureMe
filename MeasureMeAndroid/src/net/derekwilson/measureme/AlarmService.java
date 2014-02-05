@@ -13,7 +13,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 
 public class AlarmService extends IntentService {
-	final Logger logger = LoggerFactory.getLogger(AlarmReceiver.class);
+	final Logger logger = LoggerFactory.getLogger(AlarmService.class);
 	     
 	public static final String TAG = "MeasureMe.AlarmService";
 	public static final String CREATE = "CREATE";
