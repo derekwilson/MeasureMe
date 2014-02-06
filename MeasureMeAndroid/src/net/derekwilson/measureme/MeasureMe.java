@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import roboguice.RoboGuice;
 
 import net.derekwilson.measureme.db.MeasureMeDatabaseHelper;
+import net.derekwilson.measureme.ioc.IoCModule;
 import android.app.Application;
 import android.database.sqlite.SQLiteDatabase;
 

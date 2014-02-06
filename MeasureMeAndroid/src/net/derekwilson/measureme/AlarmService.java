@@ -2,8 +2,14 @@ package net.derekwilson.measureme;
 
 import java.util.Calendar;
 
+import net.derekwilson.measureme.logging.ILoggerFactory;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import com.google.inject.Inject;
+
+import roboguice.service.RoboIntentService;
 
 import android.app.AlarmManager;
 import android.app.IntentService;
@@ -12,8 +18,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 
-public class AlarmService extends IntentService {
-	final Logger logger = LoggerFactory.getLogger(AlarmService.class);
+public class AlarmService extends RoboIntentService {
+	@Inject
+    private ILoggerFactory logger;
 	     
 	public static final String TAG = "MeasureMe.AlarmService";
 	public static final String CREATE = "CREATE";
@@ -31,12 +38,12 @@ public class AlarmService extends IntentService {
 	 
     @Override
     protected void onHandleIntent(Intent intent) {
-		logger.debug("AlarmService onHandleIntent");
+		logger.getCurrentApplicationLogger().debug("AlarmService onHandleIntent");
     	
     	String action = intent.getAction();
         String notificationId = intent.getStringExtra("notificationId");
 
-		logger.debug("AlarmService onHandleIntent {} {}", action, notificationId);
+		logger.getCurrentApplicationLogger().debug("AlarmService onHandleIntent {} {}", action, notificationId);
 
 	    if (matcher.matchAction(action)) {          
 	        execute(action, notificationId);
