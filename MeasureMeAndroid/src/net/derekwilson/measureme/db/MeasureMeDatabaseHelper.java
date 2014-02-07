@@ -1,15 +1,11 @@
 package net.derekwilson.measureme.db;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import com.google.inject.Inject;
 
 import net.derekwilson.measureme.db.schema.AlarmTable;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteDatabase.CursorFactory;
 import android.database.sqlite.SQLiteOpenHelper;
 
 public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
@@ -19,6 +15,7 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	private static final String DATABASE_NAME = "measureme.db";
 	private static final int DATABASE_VERSION = 1;
 
+	@Inject
 	public MeasureMeDatabaseHelper(Context context) {
 	    super(context, DATABASE_NAME, null, DATABASE_VERSION);
 	  }

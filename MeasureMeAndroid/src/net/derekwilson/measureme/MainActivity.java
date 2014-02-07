@@ -1,5 +1,6 @@
 package net.derekwilson.measureme;
 
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
 
@@ -7,21 +8,19 @@ import net.derekwilson.measureme.db.repository.IRepository;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import roboguice.activity.RoboActivity;
+import roboguice.activity.RoboListActivity;
 import roboguice.inject.InjectView;
 
 import com.google.inject.Inject;
 
 import android.os.Bundle;
-import android.app.Activity;
 import android.content.Intent;
 import android.view.Menu;
 import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.ToggleButton;
 
 public class MainActivity extends RoboActivity {
 
@@ -32,39 +31,52 @@ public class MainActivity extends RoboActivity {
 	private IRepository<Alarm> alarmRepo;
 	
 	@InjectView(R.id.txtStatus)
-	private TextView tvTextView;
+	private TextView tvStatus;
 	
-	private int alarm_interval_minutes = 5;  
+	@InjectView(R.id.lvAlarms)
+	private ListView lvAlarms;
 	
-	@Override
-	protected void onCreate(Bundle savedInstanceState) {
-		super.onCreate(savedInstanceState);
-		logger.getCurrentApplicationLogger().debug("MainActivity started - IOC RoboG ++");
-		setContentView(R.layout.activity_main);
+	private List<Alarm> alarms;
 
-		// test data access
-		
-		List<Alarm> alarms;
+	private void SetupAlarm()
+	{
 		try {
 			alarmRepo.open();
 		    Alarm newAlarm = new Alarm();
 			Calendar calendar = Calendar.getInstance();
+			SimpleDateFormat format = new SimpleDateFormat("dd/MMM/yyyy 'at' HH:mm");
+			logger.getCurrentApplicationLogger().debug("New Alarm - {}", format.format(calendar.getTime()));
 		    newAlarm.setStartTimeFromLong(calendar.getTimeInMillis());
+			logger.getCurrentApplicationLogger().debug("New Alarm set - {}", newAlarm.toString());
 		    newAlarm.setInterval(1000 * 60 * 2);
 		    newAlarm.setActive(true);
-		    
 		    alarmRepo.create(newAlarm);
+		}
+		finally {
+			alarmRepo.close();
+		}
+	}
+	
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+		super.onCreate(savedInstanceState);
+		logger.getCurrentApplicationLogger().debug("MainActivity started");
+		setContentView(R.layout.activity_main);
+
+		SetupAlarm();
+		
+		try {
+			alarmRepo.open();
 		    alarms = alarmRepo.getAll();
 		}
 		finally {
 			alarmRepo.close();
 		}
-
 		logger.getCurrentApplicationLogger().debug("{} alarms are in the DB.", alarms.size());
-		
-		// end test
-		
-	    SetAlarms(false);
+    	tvStatus.setText(alarms.size() + " alarms defined ");
+    	
+    	ArrayAdapter<Alarm> adapter = new ArrayAdapter<Alarm>(this, android.R.layout.simple_list_item_1, alarms);
+    	lvAlarms.setAdapter(adapter);
 	}
 
 	@Override
@@ -74,10 +86,7 @@ public class MainActivity extends RoboActivity {
 		return true;
 	}
 
-	public void onToggleClicked(View view) {
-	    // Is the toggle on?
-	    boolean on = ((ToggleButton) view).isChecked();
-	    SetAlarms(on);
+	public void onClick(View view) {
 	}
 	
 	private void SetAlarms(boolean on)
@@ -89,11 +98,9 @@ public class MainActivity extends RoboActivity {
 		if (on) {
 	        // Enable alarms
 	    	operation.setAction(AlarmService.CREATE);
-			tvTextView.setText("Alarms will fire every "+ alarm_interval_minutes + " minutes");
 	    } else {
 	        // Disable alarm
 	    	operation.setAction(AlarmService.CANCEL);
-	    	tvTextView.setText("Alarms will not fire");
 	    }
 
         startService(operation);

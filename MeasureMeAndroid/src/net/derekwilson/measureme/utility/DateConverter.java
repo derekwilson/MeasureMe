@@ -23,9 +23,4 @@ public class DateConverter {
 			return null;
 		}
 	}
-
-	public static String getFormattedDate(Calendar cal){
-		return dateFormat.format(cal.getTime());
-	}
-	
 }

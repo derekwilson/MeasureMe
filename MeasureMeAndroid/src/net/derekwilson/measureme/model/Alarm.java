@@ -1,6 +1,9 @@
 package net.derekwilson.measureme.model;
 
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
+import java.util.Formatter;
 
 import net.derekwilson.measureme.utility.DateConverter;
 
@@ -11,6 +14,10 @@ public class Alarm {
 	private long interval;
 	private boolean active;
 
+	public Alarm() {
+		this.starttime = Calendar.getInstance();
+	}
+	
 	public long getId() {
 		return id;
 	}
@@ -24,15 +31,15 @@ public class Alarm {
 	}
 
 	public long getStartTimeAsLong() {
-		return DateConverter.formatDateAsLong(starttime);
+		return starttime.getTimeInMillis();
 	}
 
 	public void setStartTime(Calendar starttime) {
 		this.starttime = starttime;
 	}
 
-	public void setStartTimeFromLong(long starttime) {
-		this.starttime = DateConverter.getCalendarFromFormattedLong(starttime);
+	public void setStartTimeFromLong(long milliseconds) {
+		this.starttime.setTimeInMillis(milliseconds);
 	}
 	
 	public long getInterval() {
@@ -54,6 +61,7 @@ public class Alarm {
 	// Will be used by the ArrayAdapter in the ListView
 	@Override
 	public String toString() {
-		return DateConverter.getFormattedDate(starttime);
+		SimpleDateFormat format = new SimpleDateFormat("dd/MMM/yyyy 'at' HH:mm");
+		return format.format(this.starttime.getTime());
 	}	
 }
