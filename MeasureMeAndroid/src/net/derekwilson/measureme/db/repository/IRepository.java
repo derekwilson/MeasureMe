@@ -4,7 +4,8 @@ import java.util.List;
 
 public interface IRepository<T> extends IBaseRepository {
 	T create(T newItem);
-	void delete(T newItem);
+	void delete(T item);
+	void deleteAll();
 	List<T> getAll();
 }
 

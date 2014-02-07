@@ -3,12 +3,8 @@ package net.derekwilson.measureme.db.repository;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import com.google.inject.Inject;
 
-import net.derekwilson.measureme.MeasureMe;
 import net.derekwilson.measureme.db.MeasureMeDatabaseHelper;
 import net.derekwilson.measureme.db.schema.AlarmTable;
 import net.derekwilson.measureme.logging.ILoggerFactory;
@@ -16,8 +12,6 @@ import net.derekwilson.measureme.model.Alarm;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
-import android.database.SQLException;
-import android.database.sqlite.SQLiteDatabase;
 
 public class AlarmRepository extends BaseRepository implements IRepository<Alarm> {
 
@@ -66,6 +60,12 @@ public class AlarmRepository extends BaseRepository implements IRepository<Alarm
 		logger.getCurrentApplicationLogger().debug("Alarms deleted with id {}.", id);
 
 		database.delete(AlarmTable.TABLE_ALARM, AlarmTable.COLUMN_ID + " = " + id, null);
+	}
+
+	public void deleteAll() {
+		logger.getCurrentApplicationLogger().debug("Delete all alarms.");
+
+		database.delete(AlarmTable.TABLE_ALARM, null, null);
 	}
 
 	// can only use this as long as there is only a small number of rows in the table

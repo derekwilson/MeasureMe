@@ -2,10 +2,6 @@ package net.derekwilson.measureme.model;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
-import java.util.Date;
-import java.util.Formatter;
-
-import net.derekwilson.measureme.utility.DateConverter;
 
 public class Alarm {
 

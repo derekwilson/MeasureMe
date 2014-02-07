@@ -21,7 +21,7 @@
 	        android:onClick="onClick"
 	        android:text="@string/new_alarm" />
 	    
-	    <TextView
+   	    <TextView
 	        android:id="@+id/txtStatus"
 	        android:layout_width="wrap_content"
 	        android:layout_height="wrap_content"
