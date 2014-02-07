@@ -57,9 +57,8 @@ public class AlarmService extends RoboIntentService {
 	         
 	    PendingIntent operation = PendingIntent.getBroadcast(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
 
-	    long time = 0;
-	    long triggerAtMillis = calendar.getTimeInMillis();
 	    long intervalMillis = ((1000 * 60) * 1);
+	    long triggerAtMillis = calendar.getTimeInMillis() + intervalMillis;
 	    
         if (CREATE.equals(action)) {
             //am.set(AlarmManager.RTC_WAKEUP, time, operation);

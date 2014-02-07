@@ -6,9 +6,6 @@ import java.util.List;
 
 import net.derekwilson.measureme.AlarmService;
 import net.derekwilson.measureme.R;
-import net.derekwilson.measureme.R.id;
-import net.derekwilson.measureme.R.layout;
-import net.derekwilson.measureme.R.menu;
 import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
 import net.derekwilson.measureme.db.repository.IRepository;
 import net.derekwilson.measureme.logging.ILoggerFactory;
@@ -25,7 +22,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -39,9 +36,14 @@ public class MainActivity extends RoboActivity {
 
 	@InjectView(R.id.txtStatus)
 	private TextView tvStatus;
+
+	@InjectView(R.id.bnToggleAlarms)
+	private Button bnToggleAlarms;
 	
 	@InjectView(R.id.lvAlarms)
 	private ListView lvAlarms;
+	
+	private boolean alarmsEnabled;
 	
 	private List<Alarm> alarms;
 
@@ -148,6 +150,9 @@ public class MainActivity extends RoboActivity {
 				SetupAlarm();
 				RefreshData();
 				break;
+			case R.id.bnToggleAlarms:
+				ToggleAlarmsEnabled();
+				break;
 		}
 	}
 	
@@ -166,5 +171,15 @@ public class MainActivity extends RoboActivity {
 	    }
 
         startService(operation);
+	}
+	
+	private void ToggleAlarmsEnabled()
+	{
+		alarmsEnabled = !alarmsEnabled;
+		
+		SetAlarms(alarmsEnabled);
+		
+		int buttonText = (alarmsEnabled ? R.string.turn_alarms_off : R.string.turn_alarms_on);
+		bnToggleAlarms.setText(buttonText);
 	}
 }

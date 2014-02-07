@@ -20,13 +20,20 @@
 	        android:layout_height="wrap_content"
 	        android:onClick="onClick"
 	        android:text="@string/new_alarm" />
-	    
+	    	    
    	    <TextView
 	        android:id="@+id/txtStatus"
 	        android:layout_width="wrap_content"
 	        android:layout_height="wrap_content"
 	        android:text="@string/main_status" />
-
+    
+	    <Button
+	        android:id="@+id/bnToggleAlarms"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content"
+	        android:onClick="onClick"
+	        android:text="@string/turn_alarms_on" />
+   	    
 	</LinearLayout>
 
      <ListView

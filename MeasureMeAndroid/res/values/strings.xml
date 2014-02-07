@@ -7,5 +7,9 @@
     <string name="main_status">Main Status</string>
     <string name="new_alarm">Add</string>
     <string name="save_alarm">Save</string>
+    <string name="title_activity_show_alarm">ShowAlarmActivity</string>
+    <string name="dismiss_alarm">Dismiss</string>
+    <string name="turn_alarms_on">Turn Alarms On</string>
+    <string name="turn_alarms_off">Turn Alarms Off</string>
     
 </resources>
