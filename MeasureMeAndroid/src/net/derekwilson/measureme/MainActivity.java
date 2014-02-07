@@ -1,59 +1,82 @@
 package net.derekwilson.measureme;
 
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
 
-import net.derekwilson.measureme.db.AlarmDataSource;
+import net.derekwilson.measureme.db.repository.IRepository;
+import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import roboguice.activity.RoboActivity;
+import roboguice.activity.RoboListActivity;
+import roboguice.inject.InjectView;
+
+import com.google.inject.Inject;
 
 import android.os.Bundle;
-import android.app.Activity;
 import android.content.Intent;
 import android.view.Menu;
 import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.ToggleButton;
 
-public class MainActivity extends Activity {
-	final Logger logger = LoggerFactory.getLogger(MainActivity.class);
+public class MainActivity extends RoboActivity {
+
+	@Inject
+    private ILoggerFactory logger;
 	
-	private TextView tvTextView;
-	private int alarm_interval_minutes = 5;  
+	@Inject
+	private IRepository<Alarm> alarmRepo;
+	
+	@InjectView(R.id.txtStatus)
+	private TextView tvStatus;
+	
+	@InjectView(R.id.lvAlarms)
+	private ListView lvAlarms;
+	
+	private List<Alarm> alarms;
+
+	private void SetupAlarm()
+	{
+		try {
+			alarmRepo.open();
+		    Alarm newAlarm = new Alarm();
+			Calendar calendar = Calendar.getInstance();
+			SimpleDateFormat format = new SimpleDateFormat("dd/MMM/yyyy 'at' HH:mm");
+			logger.getCurrentApplicationLogger().debug("New Alarm - {}", format.format(calendar.getTime()));
+		    newAlarm.setStartTimeFromLong(calendar.getTimeInMillis());
+			logger.getCurrentApplicationLogger().debug("New Alarm set - {}", newAlarm.toString());
+		    newAlarm.setInterval(1000 * 60 * 2);
+		    newAlarm.setActive(true);
+		    alarmRepo.create(newAlarm);
+		}
+		finally {
+			alarmRepo.close();
+		}
+	}
 	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
-		logger.debug("MainActivity started");
 		super.onCreate(savedInstanceState);
+		logger.getCurrentApplicationLogger().debug("MainActivity started");
 		setContentView(R.layout.activity_main);
 
-		// test data access
+		SetupAlarm();
 		
-		AlarmDataSource datasource = new AlarmDataSource(this);
-		List<Alarm> alarms;
 		try {
-		    datasource.open();
-		    Alarm newAlarm = new Alarm();
-			Calendar calendar = Calendar.getInstance();
-		    newAlarm.setStartTimeFromLong(calendar.getTimeInMillis());
-		    newAlarm.setInterval(1000 * 60 * 2);
-		    newAlarm.setActive(true);
-		    
-		    datasource.createAlarm(newAlarm);
-		    alarms = datasource.getAllAlarms();
+			alarmRepo.open();
+		    alarms = alarmRepo.getAll();
 		}
 		finally {
-			datasource.close();
+			alarmRepo.close();
 		}
-
-		logger.debug("{} alarms are in the DB.", alarms.size());
-		
-		// end test
-		
-		tvTextView = (TextView)findViewById(R.id.txtStatus);
-	    SetAlarms(false);
+		logger.getCurrentApplicationLogger().debug("{} alarms are in the DB.", alarms.size());
+    	tvStatus.setText(alarms.size() + " alarms defined ");
+    	
+    	ArrayAdapter<Alarm> adapter = new ArrayAdapter<Alarm>(this, android.R.layout.simple_list_item_1, alarms);
+    	lvAlarms.setAdapter(adapter);
 	}
 
 	@Override
@@ -63,26 +86,21 @@ public class MainActivity extends Activity {
 		return true;
 	}
 
-	public void onToggleClicked(View view) {
-	    // Is the toggle on?
-	    boolean on = ((ToggleButton) view).isChecked();
-	    SetAlarms(on);
+	public void onClick(View view) {
 	}
 	
 	private void SetAlarms(boolean on)
 	{
-		logger.debug("Alarms set to {}.", on);
+		logger.getCurrentApplicationLogger().debug("Alarms set to {}.", on);
     	Intent operation = new Intent(this, AlarmService.class);
     	operation.putExtra("notificationId","1");
 
 		if (on) {
 	        // Enable alarms
 	    	operation.setAction(AlarmService.CREATE);
-			tvTextView.setText("Alarms will fire every "+ alarm_interval_minutes + " minutes");
 	    } else {
 	        // Disable alarm
 	    	operation.setAction(AlarmService.CANCEL);
-	    	tvTextView.setText("Alarms will not fire");
 	    }
 
         startService(operation);

@@ -3,8 +3,7 @@
 
     <string name="app_name">MeasureMe</string>
     <string name="action_settings">Settings</string>
-    <string name="main_status">Alarms will fire every X seconds</string>
-    <string name="alarm_toggle_label_off">Alarms OFF</string>
-    <string name="alarm_toggle_label_on">Alarms ON</string>
+    <string name="main_status">Main Status</string>
+    <string name="new_alarm">Add</string>
     
 </resources>

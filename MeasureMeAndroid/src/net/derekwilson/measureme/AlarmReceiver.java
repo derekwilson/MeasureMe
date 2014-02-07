@@ -1,7 +1,13 @@
 package net.derekwilson.measureme;
 
+import net.derekwilson.measureme.logging.ILoggerFactory;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import com.google.inject.Inject;
+
+import roboguice.receiver.RoboBroadcastReceiver;
 
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -11,18 +17,20 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 
-public class AlarmReceiver extends BroadcastReceiver {
-	final Logger logger = LoggerFactory.getLogger(AlarmReceiver.class);
+public class AlarmReceiver extends RoboBroadcastReceiver {
+	@Inject
+    private ILoggerFactory logger;
 	 
-    @Override
-    public void onReceive(Context context, Intent intent) {
-		logger.debug("AlarmReceiver onReceive");
+    // handleReceive is the RoboGuice equivalent of onReceive 
+	@Override
+    public void handleReceive(Context context, Intent intent) {
+		logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive");
 
 		//long id = intent.getLongExtra("id", 0);
 		String id = intent.getStringExtra("id");
         String msg = intent.getStringExtra("msg");
 
-		logger.debug("AlarmReceiver onReceive {} {}", id, msg);
+		logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive {} {}", id, msg);
         
         // TODO: replace all this with an Intent/Activity that displays even if the phone is locked
         
