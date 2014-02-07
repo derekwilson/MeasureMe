@@ -9,6 +9,7 @@ import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.R.id;
 import net.derekwilson.measureme.R.layout;
 import net.derekwilson.measureme.R.menu;
+import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
 import net.derekwilson.measureme.db.repository.IRepository;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
@@ -23,6 +24,7 @@ import android.content.Intent;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -46,6 +48,13 @@ public class MainActivity extends RoboActivity {
 	//ArrayAdapter<Alarm> adapter;
 	AlarmArrayAdapter adapter; 
 
+	private void EditAlarm(long id)
+	{
+		Intent i = new Intent(this, EditAlarmActivity.class);
+		i.putExtra("alarmId",id);
+		startActivity(i);
+	}
+	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -60,6 +69,14 @@ public class MainActivity extends RoboActivity {
     	adapter = new AlarmArrayAdapter(this,alarms); 
 
     	lvAlarms.setAdapter(adapter);
+    	lvAlarms.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+    		@Override
+    		public void onItemClick(AdapterView<?> l, View v, int position, long id) {
+    			long alarmId = alarms.get(position).getId();
+    			logger.getCurrentApplicationLogger().debug("click on item {} id {}",position,alarmId);
+				EditAlarm(alarmId);
+			};
+    	});
 	}
 
 	@Override
@@ -127,7 +144,7 @@ public class MainActivity extends RoboActivity {
 	  
 	public void onClick(View view) {
 		switch(view.getId()) {
-			case R.id.tbnAddAlarm:
+			case R.id.bnAddAlarm:
 				SetupAlarm();
 				RefreshData();
 				break;

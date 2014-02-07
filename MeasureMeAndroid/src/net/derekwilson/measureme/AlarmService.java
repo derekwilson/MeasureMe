@@ -4,15 +4,11 @@ import java.util.Calendar;
 
 import net.derekwilson.measureme.logging.ILoggerFactory;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import com.google.inject.Inject;
 
 import roboguice.service.RoboIntentService;
 
 import android.app.AlarmManager;
-import android.app.IntentService;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;

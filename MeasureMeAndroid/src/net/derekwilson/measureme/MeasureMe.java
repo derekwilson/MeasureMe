@@ -5,13 +5,12 @@ import org.slf4j.LoggerFactory;
 
 import roboguice.RoboGuice;
 
-import net.derekwilson.measureme.db.MeasureMeDatabaseHelper;
 import net.derekwilson.measureme.ioc.IoCModule;
 import android.app.Application;
-import android.database.sqlite.SQLiteDatabase;
 
 public class MeasureMe extends Application {
 
+	// Deliberately not using IoC for this - as this class is where IoC is setup
 	final private Logger logger = LoggerFactory.getLogger(MeasureMe.class);
 
 	@Override

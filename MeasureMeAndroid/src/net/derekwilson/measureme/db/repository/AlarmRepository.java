@@ -39,21 +39,24 @@ public class AlarmRepository extends BaseRepository implements IRepository<Alarm
 		long insertId = database.insert(AlarmTable.TABLE_ALARM, null,values);
 
 		logger.getCurrentApplicationLogger().debug("Alarms created with id {}.", insertId);
+		return(getById(insertId));
+	}
 
-		Alarm newAlarm = null;
-		Cursor cursor = database.query(AlarmTable.TABLE_ALARM, allColumns, AlarmTable.COLUMN_ID + " = " + insertId, null, null, null, null);
+	public Alarm getById(long id) {
+		Alarm alarm = null;
+		Cursor cursor = database.query(AlarmTable.TABLE_ALARM, allColumns, AlarmTable.COLUMN_ID + " = " + id, null, null, null, null);
 		try {
 			cursor.moveToFirst();
-			newAlarm = cursorToAlarm(cursor);
+			alarm = cursorToAlarm(cursor);
 		}
 		finally {
 			if (cursor != null) {
 				cursor.close();
 			}
 		}
-		return newAlarm;
+		return alarm;
 	}
-
+	
 	public void delete(Alarm item) {
 		long id = item.getId();
 		
