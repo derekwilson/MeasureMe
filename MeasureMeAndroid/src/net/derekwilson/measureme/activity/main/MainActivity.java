@@ -12,16 +12,23 @@ import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 
 import roboguice.activity.RoboActivity;
+import roboguice.inject.InjectResource;
 import roboguice.inject.InjectView;
 
 import com.google.inject.Inject;
 
 import android.os.Bundle;
 import android.content.Intent;
+import android.view.ContextMenu;
 import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ContextMenu.ContextMenuInfo;
+import android.view.View.OnCreateContextMenuListener;
 import android.widget.AdapterView;
+import android.widget.AdapterView.AdapterContextMenuInfo;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -42,7 +49,7 @@ public class MainActivity extends RoboActivity {
 	
 	@InjectView(R.id.lvAlarms)
 	private ListView lvAlarms;
-	
+
 	private boolean alarmsEnabled;
 	
 	private List<Alarm> alarms;
@@ -60,7 +67,7 @@ public class MainActivity extends RoboActivity {
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		logger.getCurrentApplicationLogger().debug("MainActivity started");
+		logger.getCurrentApplicationLogger().debug("MainActivity started - dead app 1");
 		setContentView(R.layout.activity_main);
 
 		alarms = new ArrayList<Alarm>();
@@ -71,16 +78,25 @@ public class MainActivity extends RoboActivity {
     	adapter = new AlarmArrayAdapter(this,alarms); 
 
     	lvAlarms.setAdapter(adapter);
+    	lvAlarms.setLongClickable(true);
     	lvAlarms.setOnItemClickListener(new AdapterView.OnItemClickListener() {
     		@Override
     		public void onItemClick(AdapterView<?> l, View v, int position, long id) {
+    			// dont let the adapter change the order of the items
     			long alarmId = alarms.get(position).getId();
     			logger.getCurrentApplicationLogger().debug("click on item {} id {}",position,alarmId);
 				EditAlarm(alarmId);
 			};
     	});
+    	lvAlarms.setOnCreateContextMenuListener(new OnCreateContextMenuListener() {
+            @Override 
+            public void onCreateContextMenu(ContextMenu menu, View v, ContextMenuInfo menuInfo) { 
+                MenuInflater inflater = getMenuInflater();
+                inflater.inflate(R.menu.alarm_row, menu);
+            }
+        });
 	}
-
+	
 	@Override
 	public boolean onCreateOptionsMenu(Menu menu) {
 		// Inflate the menu; this adds items to the action bar if it is present.
@@ -154,6 +170,28 @@ public class MainActivity extends RoboActivity {
 				ToggleAlarmsEnabled();
 				break;
 		}
+	}
+
+	@Override
+	public boolean onContextItemSelected(MenuItem item) {
+		AdapterContextMenuInfo menuInfo = (AdapterContextMenuInfo) item.getMenuInfo(); 
+	    switch (item.getItemId()) {
+	    	case R.id.alarm_row_delete:
+    			// dont let the adapter change the order of the items
+    			long alarmId = alarms.get(menuInfo.position).getId();
+	    		logger.getCurrentApplicationLogger().debug("context delete at pos {} id {}", menuInfo.position, alarmId);
+				try {
+					alarmRepo.open();
+				    alarmRepo.deleteById(alarmId);
+				}
+				finally {
+					alarmRepo.close();
+				}
+				RefreshData();
+	    		return true;
+	    	default:
+	    		return super.onContextItemSelected(item);
+	    }
 	}
 	
 	private void SetAlarms(boolean on)

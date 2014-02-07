@@ -58,8 +58,10 @@ public class AlarmRepository extends BaseRepository implements IRepository<Alarm
 	}
 	
 	public void delete(Alarm item) {
-		long id = item.getId();
-		
+		deleteById(item.getId());
+	}
+
+	public void deleteById(long id) {
 		logger.getCurrentApplicationLogger().debug("Alarms deleted with id {}.", id);
 
 		database.delete(AlarmTable.TABLE_ALARM, AlarmTable.COLUMN_ID + " = " + id, null);
