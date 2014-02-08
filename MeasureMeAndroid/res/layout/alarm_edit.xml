@@ -4,21 +4,22 @@
     android:layout_height="match_parent"
     android:orientation="vertical" >
 
+    <DatePicker
+        android:id="@+id/dtStartTime"
+        android:calendarViewShown="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <TimePicker
+        android:id="@+id/tmStartTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
 	<Button
-        android:id="@+id/bnSaveAlarm2"
+        android:id="@+id/bnSaveAlarm"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:onClick="onClick"
         android:text="@string/save_alarm" />
     
-    <DatePicker
-        android:id="@+id/dtStartTime2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
-
-    <TimePicker
-        android:id="@+id/tmStartTime2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
-
 </LinearLayout>

@@ -30,13 +30,13 @@ public class EditAlarmActivity extends RoboActivity {
 
 	private Alarm alarm;
 
-	//@InjectView(R.id.dtStartTime)
+	@InjectView(R.id.dtStartTime)
 	private DatePicker startDate;
 
-	//@InjectView(R.id.tmStartTime)
+	@InjectView(R.id.tmStartTime)
 	private TimePicker startTime;
 
-	//@InjectView(R.id.bnSaveAlarm2)
+	@InjectView(R.id.bnSaveAlarm)
 	private Button saveAlarm;
 
 	@Override
@@ -45,9 +45,9 @@ public class EditAlarmActivity extends RoboActivity {
 
 		setContentView(R.layout.alarm_edit);
 
-		startDate = (DatePicker) findViewById(R.id.dtStartTime2);
-		startTime = (TimePicker) findViewById(R.id.tmStartTime2);
-		saveAlarm = (Button) findViewById(R.id.bnSaveAlarm2);
+		//startDate = (DatePicker) findViewById(R.id.dtStartTime);
+		//startTime = (TimePicker) findViewById(R.id.tmStartTime);
+		//saveAlarm = (Button) findViewById(R.id.bnSaveAlarm);
 		
 		long id = getIntent().getLongExtra("alarmId", 0);
 		logger.getCurrentApplicationLogger().debug("EditAlarmActivity started - {}", id);
@@ -111,7 +111,7 @@ public class EditAlarmActivity extends RoboActivity {
 	
 	public void onClick(View view) {
 		switch(view.getId()) {
-			case R.id.bnSaveAlarm2:
+			case R.id.bnSaveAlarm:
 				logger.getCurrentApplicationLogger().debug("Save Alaerm - id {}", alarm.getId());
 				CopyLayoutToAlarm();
 				SaveAlarm(false);
