@@ -17,7 +17,10 @@ import android.content.IntentFilter;
 public class AlarmService extends RoboIntentService {
 	@Inject
     private ILoggerFactory logger;
-	     
+
+	@Inject
+	private AlarmManager alarmManager;
+	
 	public static final String TAG = "MeasureMe.AlarmService";
 	public static final String CREATE = "CREATE";
 	public static final String CANCEL = "CANCEL";
@@ -34,8 +37,6 @@ public class AlarmService extends RoboIntentService {
 	 
     @Override
     protected void onHandleIntent(Intent intent) {
-		logger.getCurrentApplicationLogger().debug("AlarmService onHandleIntent");
-    	
     	String action = intent.getAction();
         String notificationId = intent.getStringExtra("notificationId");
 
@@ -47,8 +48,6 @@ public class AlarmService extends RoboIntentService {
     }
 
 	private void execute(String action, String notificationId) {
-	    AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
-
 	    // TODO: use the notificationId to get the other details from a DB
 	    
 	    Intent intent = new Intent(this, AlarmReceiver.class);
@@ -62,9 +61,11 @@ public class AlarmService extends RoboIntentService {
 	    
         if (CREATE.equals(action)) {
             //am.set(AlarmManager.RTC_WAKEUP, time, operation);
-            am.setInexactRepeating(AlarmManager.RTC_WAKEUP, triggerAtMillis, intervalMillis, operation);
+            alarmManager.setInexactRepeating(AlarmManager.RTC_WAKEUP, triggerAtMillis, intervalMillis, operation);
         } else if (CANCEL.equals(action)) {
-            am.cancel(operation);
+            alarmManager.cancel(operation);
         }
+
+		logger.getCurrentApplicationLogger().debug("AlarmService complete - {}",action);
 	}
 }
