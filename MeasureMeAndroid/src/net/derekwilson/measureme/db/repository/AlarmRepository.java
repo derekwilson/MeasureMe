@@ -31,10 +31,7 @@ public class AlarmRepository extends BaseRepository implements IRepository<Alarm
 	}
 
 	public Alarm create(Alarm newItem) {
-		ContentValues values = new ContentValues();
-		values.put(AlarmTable.COLUMN_START, newItem.getStartTimeAsLong());
-		values.put(AlarmTable.COLUMN_INTERVAL, newItem.getInterval());
-		values.put(AlarmTable.COLUMN_ACTIVE, (newItem.getActive() ? 1 : 0));
+		ContentValues values = alarmToContentValues(newItem);
 		
 		long insertId = database.insert(AlarmTable.TABLE_ALARM, null,values);
 
@@ -42,19 +39,12 @@ public class AlarmRepository extends BaseRepository implements IRepository<Alarm
 		return(getById(insertId));
 	}
 
-	public Alarm getById(long id) {
-		Alarm alarm = null;
-		Cursor cursor = database.query(AlarmTable.TABLE_ALARM, allColumns, AlarmTable.COLUMN_ID + " = " + id, null, null, null, null);
-		try {
-			cursor.moveToFirst();
-			alarm = cursorToAlarm(cursor);
-		}
-		finally {
-			if (cursor != null) {
-				cursor.close();
-			}
-		}
-		return alarm;
+	public Alarm update(Alarm item) {
+		ContentValues values = alarmToContentValues(item);
+	 
+		logger.getCurrentApplicationLogger().debug("Alarms updated with id {}.", item.getId());
+	    database.update(AlarmTable.TABLE_ALARM, values, AlarmTable.COLUMN_ID + " = " + item.getId(), null);
+		return(getById(item.getId()));
 	}
 	
 	public void delete(Alarm item) {
@@ -71,6 +61,21 @@ public class AlarmRepository extends BaseRepository implements IRepository<Alarm
 		logger.getCurrentApplicationLogger().debug("Delete all alarms.");
 
 		database.delete(AlarmTable.TABLE_ALARM, null, null);
+	}
+
+	public Alarm getById(long id) {
+		Alarm alarm = null;
+		Cursor cursor = database.query(AlarmTable.TABLE_ALARM, allColumns, AlarmTable.COLUMN_ID + " = " + id, null, null, null, null);
+		try {
+			cursor.moveToFirst();
+			alarm = cursorToAlarm(cursor);
+		}
+		finally {
+			if (cursor != null) {
+				cursor.close();
+			}
+		}
+		return alarm;
 	}
 
 	// can only use this as long as there is only a small number of rows in the table
@@ -97,6 +102,14 @@ public class AlarmRepository extends BaseRepository implements IRepository<Alarm
 		return alarms;
 	}
 
+	private ContentValues alarmToContentValues(Alarm alarm) {
+		ContentValues values = new ContentValues();
+		values.put(AlarmTable.COLUMN_START, alarm.getStartTimeAsLong());
+		values.put(AlarmTable.COLUMN_INTERVAL, alarm.getInterval());
+		values.put(AlarmTable.COLUMN_ACTIVE, (alarm.getActive() ? 1 : 0));
+		return values;
+	}
+	
 	private Alarm cursorToAlarm(Cursor cursor) {
 		Alarm alarm = new Alarm();
 		alarm.setId(cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_ID))));

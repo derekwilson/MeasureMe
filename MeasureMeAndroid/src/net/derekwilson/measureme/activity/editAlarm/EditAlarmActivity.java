@@ -10,6 +10,7 @@ import net.derekwilson.measureme.model.Alarm;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.TextView;
 import android.widget.TimePicker;
@@ -27,21 +28,28 @@ public class EditAlarmActivity extends RoboActivity {
 	private IRepository<Alarm> alarmRepo;
 
 	private Alarm alarm;
-	
-	@InjectView(R.id.start_date)
+
+	//@InjectView(R.id.dtStartTime)
 	private DatePicker startDate;
 
-	@InjectView(R.id.start_time)
+	//@InjectView(R.id.tmStartTime)
 	private TimePicker startTime;
+
+	//@InjectView(R.id.bnSaveAlarm2)
+	private Button saveAlarm;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 
+		setContentView(R.layout.alarm_edit);
+
+		startDate = (DatePicker) findViewById(R.id.dtStartTime2);
+		startTime = (TimePicker) findViewById(R.id.tmStartTime2);
+		saveAlarm = (Button) findViewById(R.id.bnSaveAlarm2);
+		
 		long id = getIntent().getLongExtra("alarmId", 0);
 		logger.getCurrentApplicationLogger().debug("EditAlarmActivity started - {}", id);
-
-		setContentView(R.layout.alarm_edit);
 
 		LoadAlarm(id);
 		CopyAlarmToLayout();
@@ -52,6 +60,22 @@ public class EditAlarmActivity extends RoboActivity {
 		try {
 			alarmRepo.open();
 			alarm = alarmRepo.getById(id);
+		}
+		finally {
+			alarmRepo.close();
+		}
+	}
+
+	private void SaveAlarm(boolean isNew)
+	{
+		try {
+			alarmRepo.open();
+			if (isNew) {
+				alarmRepo.create(alarm);
+			}
+			else {
+				alarmRepo.update(alarm);
+			}
 		}
 		finally {
 			alarmRepo.close();
@@ -71,10 +95,26 @@ public class EditAlarmActivity extends RoboActivity {
 		startTime.setCurrentHour(cal.get(Calendar.HOUR_OF_DAY));
 		startTime.setCurrentMinute(cal.get(Calendar.MINUTE));
 	}
+
+	private void CopyLayoutToAlarm()
+	{
+		Calendar cal = alarm.getStartTime();
+		cal.set(
+				startDate.getYear(),
+				startDate.getMonth(),
+				startDate.getDayOfMonth(),
+				startTime.getCurrentHour(),
+				startTime.getCurrentMinute(),
+				0);
+	}
 	
 	public void onClick(View view) {
 		switch(view.getId()) {
-			case R.id.bnSaveAlarm:
+			case R.id.bnSaveAlarm2:
+				logger.getCurrentApplicationLogger().debug("Save Alaerm - id {}", alarm.getId());
+				CopyLayoutToAlarm();
+				SaveAlarm(false);
+				finish();
 				break;
 		}
 	}
