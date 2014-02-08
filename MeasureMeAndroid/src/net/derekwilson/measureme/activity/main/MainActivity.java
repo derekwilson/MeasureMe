@@ -57,13 +57,6 @@ public class MainActivity extends RoboActivity {
 	//ArrayAdapter<Alarm> adapter;
 	AlarmArrayAdapter adapter; 
 
-	private void EditAlarm(long id)
-	{
-		Intent i = new Intent(this, EditAlarmActivity.class);
-		i.putExtra("alarmId",id);
-		startActivity(i);
-	}
-	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -72,7 +65,6 @@ public class MainActivity extends RoboActivity {
 
 		alarms = new ArrayList<Alarm>();
 		LoadAlarms();
-    	tvStatus.setText(alarms.size() + " alarms defined ");
     	
     	//adapter = new ArrayAdapter<Alarm>(this, android.R.layout.simple_list_item_1, alarms);
     	adapter = new AlarmArrayAdapter(this,alarms); 
@@ -97,6 +89,23 @@ public class MainActivity extends RoboActivity {
         });
 	}
 	
+	private void EditAlarm(long id)
+	{
+		Intent intent = new Intent(this, EditAlarmActivity.class);
+		intent.putExtra("alarmId",id);
+		//startActivity(intent);
+		startActivityForResult(intent, 1);
+	}
+
+	@Override
+	protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+		super.onActivityResult(requestCode, resultCode, data);
+		logger.getCurrentApplicationLogger().debug("Activity Result code {}", resultCode);
+		if (resultCode==RESULT_OK) {
+			RefreshData();
+		}
+	}
+
 	@Override
 	public boolean onCreateOptionsMenu(Menu menu) {
 		// Inflate the menu; this adds items to the action bar if it is present.

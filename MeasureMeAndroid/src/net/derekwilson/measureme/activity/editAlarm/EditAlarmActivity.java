@@ -8,6 +8,7 @@ import net.derekwilson.measureme.db.repository.IRepository;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -114,6 +115,9 @@ public class EditAlarmActivity extends RoboActivity {
 				logger.getCurrentApplicationLogger().debug("Save Alaerm - id {}", alarm.getId());
 				CopyLayoutToAlarm();
 				SaveAlarm(false);
+				Intent returnIntent = new Intent();
+				returnIntent.putExtra("alarmId",alarm.getId());
+				setResult(RESULT_OK,returnIntent);     
 				finish();
 				break;
 		}
