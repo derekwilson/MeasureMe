@@ -7,6 +7,7 @@ import java.util.List;
 import net.derekwilson.measureme.AlarmService;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
+import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.db.repository.IRepository;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
@@ -92,8 +93,8 @@ public class MainActivity extends RoboActivity {
 	private void EditAlarm(long id)
 	{
 		Intent intent = new Intent(this, EditAlarmActivity.class);
+//		Intent intent = new Intent(this, ShowAlarmActivity.class);
 		intent.putExtra("alarmId",id);
-		//startActivity(intent);
 		startActivityForResult(intent, 1);
 	}
 

@@ -20,7 +20,7 @@
         android:label="@string/app_name"
         android:theme="@style/AppTheme" >
         <activity
-            android:name="net.derekwilson.measureme.activity.main.MainActivity"
+            android:name=".activity.main.MainActivity"
             android:label="@string/app_name" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -28,10 +28,10 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity">
+            android:name=".activity.editAlarm.EditAlarmActivity">
         </activity>
         <activity
-            android:name="net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity"
+            android:name=".activity.showAlarm.ShowAlarmActivity"
             android:label="@string/title_activity_show_alarm" >
         </activity>
         <receiver android:name=".AlarmReceiver"></receiver>
