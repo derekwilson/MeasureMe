@@ -19,7 +19,7 @@ public class AlarmArrayAdapter extends ArrayAdapter<Alarm> {
 
 	  @Inject
 	  public AlarmArrayAdapter(Context context, List<Alarm> alarms) {
-		    super(context, R.layout.alarm_row, alarms);
+		    super(context, R.layout.list_item_alarm, alarms);
 		    this.context = context;
 		    this.values = alarms;
 		  }
@@ -27,7 +27,7 @@ public class AlarmArrayAdapter extends ArrayAdapter<Alarm> {
 	  @Override
 	  public View getView(int position, View convertView, ViewGroup parent) {
 	    LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-	    View rowView = inflater.inflate(R.layout.alarm_row, parent, false);
+	    View rowView = inflater.inflate(R.layout.list_item_alarm, parent, false);
 	    TextView label = (TextView) rowView.findViewById(R.id.alarm_row_label);
 	    label.setText((values.get(position).toString()));
 

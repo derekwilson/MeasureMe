@@ -14,5 +14,13 @@
     <string name="dismiss_alarm">Dismiss</string>
     <string name="turn_alarms_on">Turn Alarms On</string>
     <string name="turn_alarms_off">Turn Alarms Off</string>
+ 	<string name="repeat_stride_prompt">Interval Type</string>
+ 
+     <string-array name="repeat_stride_array">
+        <item>Minute</item>
+        <item>Hour</item>
+        <item>Day</item>
+        <item>Week</item>
+    </string-array>
     
 </resources>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/RelativeLayout1"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical" >
+
+    <TextView
+        android:id="@+id/start_date_label"
+        style="?android:attr/listSeparatorTextViewStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentTop="true"
+        android:text="Start Date" />
+
+    <TextView
+        android:id="@+id/txtStartDate"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_below="@+id/start_date_label"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:onClick="onClick"
+		android:clickable="true"
+        android:text="dd/mm/yyyy"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/start_time_label"
+        style="?android:attr/listSeparatorTextViewStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_below="@+id/txtStartDate"
+        android:layout_marginTop="15dp"
+        android:text="Start Time" />
+
+    <TextView
+        android:id="@+id/txtStartTime"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_below="@+id/start_time_label"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:onClick="onClick"
+		android:clickable="true"
+        android:text="hh:mm"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/repeat_label"
+        style="?android:attr/listSeparatorTextViewStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_below="@+id/txtStartTime"
+        android:layout_marginTop="15dp"
+        android:text="Repeat" />
+
+    <Button
+        android:id="@+id/bnSaveAlarm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:onClick="onClick"
+        android:text="@string/save_alarm" />
+
+    <EditText
+        android:id="@+id/txtRepeat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignLeft="@+id/txtStartTime"
+        android:layout_below="@+id/repeat_label"
+        android:layout_toLeftOf="@+id/bnSaveAlarm"
+        android:ems="10"
+        android:inputType="number" >
+    </EditText>
+
+     <Spinner
+         android:id="@+id/spnRepeatStride"
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         android:layout_alignBottom="@+id/txtRepeat"
+         android:layout_alignLeft="@+id/bnSaveAlarm"
+         android:layout_alignTop="@+id/txtRepeat"
+         android:layout_marginLeft="20dp"
+         android:entries="@array/repeat_stride_array"
+         android:prompt="@string/repeat_stride_prompt" />
+ 
+</RelativeLayout>

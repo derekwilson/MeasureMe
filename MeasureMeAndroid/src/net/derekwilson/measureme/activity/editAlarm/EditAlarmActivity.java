@@ -16,10 +16,13 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.support.v4.app.FragmentManager;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.DatePicker;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.TimePicker;
+import android.widget.Toast;
 
 import com.google.inject.Inject;
 
@@ -42,17 +45,20 @@ public class EditAlarmActivity extends RoboFragmentActivity implements OnDateSet
 	@InjectView(R.id.txtStartTime)
 	private TextView startTime;
 
+	@InjectView(R.id.txtRepeat)
+	private TextView repeatNumber;
+
+	@InjectView(R.id.spnRepeatStride)
+	private Spinner repeatSpinner;
+
 	@InjectView(R.id.bnSaveAlarm)
 	private Button saveAlarm;
-
-	@InjectView(R.id.bnSetDate)
-	private Button setDate;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 
-		setContentView(R.layout.alarm_edit);
+		setContentView(R.layout.activity_edit_alarm);
 
 		long id = getIntent().getLongExtra("alarmId", 0);
 		logger.getCurrentApplicationLogger().debug("EditAlarmActivity started - {}", id);
@@ -97,20 +103,70 @@ public class EditAlarmActivity extends RoboFragmentActivity implements OnDateSet
 
 		DateFormat time_format = SimpleDateFormat.getTimeInstance();
 		startTime.setText(time_format.format(cal.getTime()));
+		
+		long interval = alarm.getInterval();
+		int repeat = 0;
+		int stride = 0;
+		if (interval < (1000 * 60) * 60) {
+			// less than an hour
+			// the repeat is in minutes
+			repeat = Math.round(interval / (1000 * 60));
+			stride = 0;
+		}
+		else if (interval < ((1000 * 60) * 60) * 24) {
+			// less than a day
+			// the repeat is in hours
+			repeat = Math.round(interval / ((1000 * 60) * 60));
+			stride = 1;
+		}
+		else if (interval < (((1000 * 60) * 60) * 24) * 7) {
+			// less than a week
+			// the repeat is in days
+			repeat = Math.round(interval / (((1000 * 60) * 60) * 24));
+			stride = 2;
+		}
+		else {
+			// the repeat is in weeks
+			repeat = Math.round(interval / ((((1000 * 60) * 60) * 24) * 7));
+			stride = 3;
+		}
+
+		repeatNumber.setText(String.valueOf(repeat));
+		repeatSpinner.setSelection(stride);
 	}
 
-	private void CopyLayoutToAlarm()
+	private boolean CopyLayoutToAlarm()
 	{
-/*
-		Calendar cal = alarm.getStartTime();
-		cal.set(
-				startDate.getYear(),
-				startDate.getMonth(),
-				startDate.getDayOfMonth(),
-				startTime.getCurrentHour(),
-				startTime.getCurrentMinute(),
-				0);
-*/
+		int repeat = 0;
+
+		try {
+			repeat = Integer.parseInt(repeatNumber.getText().toString());
+		} catch(NumberFormatException nfe) {
+			 Toast.makeText(this, "Invalid repeat number", Toast.LENGTH_SHORT).show();
+			 return false;
+		}
+		
+		int stride = 0;
+		switch (repeatSpinner.getSelectedItemPosition()) {
+			case AdapterView.INVALID_POSITION:
+				 Toast.makeText(this, "Invalid repeat number", Toast.LENGTH_SHORT).show();
+				 return false;
+			case 0:	// minute
+				stride = (1000 * 60);
+				break;
+			case 1:	// hour
+				stride = (1000 * 60) * 60;
+				break;
+			case 2:	// day
+				stride = ((1000 * 60) * 60) * 24;
+				break;
+			case 3:	// week
+				stride = (((1000 * 60) * 60) * 24) * 7;
+				break;
+		}
+		
+		alarm.setInterval(repeat * stride);
+		return true;
 	}
 	
 	public void onClick(View view) {
@@ -118,18 +174,19 @@ public class EditAlarmActivity extends RoboFragmentActivity implements OnDateSet
 		switch(view.getId()) {
 			case R.id.bnSaveAlarm:
 				logger.getCurrentApplicationLogger().debug("Save Alaerm - id {}", alarm.getId());
-				CopyLayoutToAlarm();
-				SaveAlarm(false);
-				Intent returnIntent = new Intent();
-				returnIntent.putExtra("alarmId",alarm.getId());
-				setResult(RESULT_OK,returnIntent);     
-				finish();
+				if (CopyLayoutToAlarm()) {
+					SaveAlarm(false);
+					Intent returnIntent = new Intent();
+					returnIntent.putExtra("alarmId",alarm.getId());
+					setResult(RESULT_OK,returnIntent);     
+					finish();
+				}
 				break;
-			case R.id.bnSetDate:
+			case R.id.txtStartDate:
 		        DatePickerFragment dateFragment = new DatePickerFragment(this,alarm.getStartTime());
 		        dateFragment.show(fm, "date_picker");
 		        break;
-			case R.id.bnSetTime:
+			case R.id.txtStartTime:
 		        TimePickerFragment timeFragment = new TimePickerFragment(this,alarm.getStartTime());
 		        timeFragment.show(fm, "time_picker");
 		}
