@@ -4,6 +4,7 @@
     <string name="app_name">MeasureMe</string>
     <string name="action_settings">Settings</string>
     <string name="action_deleteAll">Delete All</string>
+    <string name="action_addAlarm">Add Alarm</string>
     <string name="context_delete">Delete</string>
     <string name="main_status">Main Status</string>
     <string name="new_alarm">Add</string>
