@@ -60,34 +60,25 @@
         android:layout_marginTop="15dp"
         android:text="Repeat" />
 
-    <Button
-        android:id="@+id/bnSaveAlarm"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:onClick="onClick"
-        android:text="@string/save_alarm" />
+     <EditText
+         android:id="@+id/txtRepeat"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         android:layout_below="@+id/repeat_label"
+         android:layout_marginTop="15dp"
+         android:ems="10"
+         android:inputType="number" >
 
-    <EditText
-        android:id="@+id/txtRepeat"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignLeft="@+id/txtStartTime"
-        android:layout_below="@+id/repeat_label"
-        android:layout_toLeftOf="@+id/bnSaveAlarm"
-        android:ems="10"
-        android:inputType="number" >
-    </EditText>
+         <requestFocus />
+     </EditText>
 
      <Spinner
          android:id="@+id/spnRepeatStride"
          android:layout_width="match_parent"
          android:layout_height="wrap_content"
-         android:layout_alignBottom="@+id/txtRepeat"
-         android:layout_alignLeft="@+id/bnSaveAlarm"
+         android:layout_alignParentRight="true"
          android:layout_alignTop="@+id/txtRepeat"
-         android:layout_marginLeft="20dp"
+         android:layout_toRightOf="@+id/txtRepeat"
          android:entries="@array/repeat_stride_array"
          android:prompt="@string/repeat_stride_prompt" />
  

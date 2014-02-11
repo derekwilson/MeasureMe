@@ -12,6 +12,7 @@ import net.derekwilson.measureme.db.repository.IRepository;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 
+import roboguice.RoboGuice;
 import roboguice.activity.RoboActivity;
 import roboguice.inject.InjectResource;
 import roboguice.inject.InjectView;
@@ -20,6 +21,7 @@ import com.google.inject.Inject;
 
 import android.os.Bundle;
 import android.content.Intent;
+import android.support.v7.app.ActionBarActivity;
 import android.view.ContextMenu;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -32,9 +34,11 @@ import android.widget.AdapterView.AdapterContextMenuInfo;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.Spinner;
 import android.widget.TextView;
 
-public class MainActivity extends RoboActivity {
+//public class MainActivity extends RoboActivity {
+public class MainActivity extends ActionBarActivity {
 
 	@Inject
     private ILoggerFactory logger;
@@ -42,27 +46,37 @@ public class MainActivity extends RoboActivity {
 	@Inject
 	private IRepository<Alarm> alarmRepo;
 
-	@InjectView(R.id.txtStatus)
-	private TextView tvStatus;
+	AlarmArrayAdapter adapter; 
+	//ArrayAdapter<Alarm> adapter;
 
-	@InjectView(R.id.bnToggleAlarms)
+	//@InjectView(R.id.bnToggleAlarms)
 	private Button bnToggleAlarms;
 	
-	@InjectView(R.id.lvAlarms)
+	//@InjectView(R.id.lvAlarms)
 	private ListView lvAlarms;
 
 	private boolean alarmsEnabled;
 	
 	private List<Alarm> alarms;
 
-	//ArrayAdapter<Alarm> adapter;
-	AlarmArrayAdapter adapter; 
-
+	private void HookupControls() {
+		// to get the ActionBar I have to give up the InjectView until RoboGuice 3
+		// Inject is OK but its just too fiddley to get the view to work
+		// we can override this for testing - cheesy but gets us out of a hole
+		
+		lvAlarms = (ListView)findViewById(R.id.lvAlarms);
+		bnToggleAlarms = (Button)findViewById(R.id.bnToggleAlarms);
+	}
+	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		logger.getCurrentApplicationLogger().debug("MainActivity started - dead app 1");
 		setContentView(R.layout.activity_main);
+
+		// this will inject non view dependencies
+		RoboGuice.getInjector(this.getApplicationContext()).injectMembers(this);		
+		logger.getCurrentApplicationLogger().debug("MainActivity started");
+		HookupControls();
 
 		alarms = new ArrayList<Alarm>();
 		LoadAlarms();
@@ -110,7 +124,7 @@ public class MainActivity extends RoboActivity {
 	@Override
 	public boolean onCreateOptionsMenu(Menu menu) {
 		// Inflate the menu; this adds items to the action bar if it is present.
-		getMenuInflater().inflate(R.menu.main, menu);
+		getMenuInflater().inflate(R.menu.action_main, menu);
 		return true;
 	}
 
@@ -147,7 +161,6 @@ public class MainActivity extends RoboActivity {
 	private void RefreshData()
 	{
 		LoadAlarms();
-    	tvStatus.setText(alarms.size() + " alarms defined ");
     	
     	adapter.notifyDataSetChanged();
 	}
@@ -166,16 +179,16 @@ public class MainActivity extends RoboActivity {
 				}
 				RefreshData();
 				return true;
+			case R.id.action_addAlarm:
+				SetupAlarm();
+				RefreshData();
+				break;
 		}
 		return super.onOptionsItemSelected(item);
 	}
 	  
 	public void onClick(View view) {
 		switch(view.getId()) {
-			case R.id.bnAddAlarm:
-				SetupAlarm();
-				RefreshData();
-				break;
 			case R.id.bnToggleAlarms:
 				ToggleAlarmsEnabled();
 				break;

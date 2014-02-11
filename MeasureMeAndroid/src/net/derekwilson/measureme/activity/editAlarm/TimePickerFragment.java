@@ -2,9 +2,7 @@ package net.derekwilson.measureme.activity.editAlarm;
 
 import java.util.Calendar;
 
-import android.app.DatePickerDialog;
 import android.app.Dialog;
-import android.app.DatePickerDialog.OnDateSetListener;
 import android.app.TimePickerDialog;
 import android.os.Bundle;
 import android.support.v4.app.DialogFragment;

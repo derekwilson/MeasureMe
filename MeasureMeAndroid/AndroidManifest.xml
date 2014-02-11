@@ -20,6 +20,7 @@
         android:label="@string/app_name"
         android:theme="@style/AppTheme" >
         <activity
+            android:theme="@style/Theme.AppCompat.Light.DarkActionBar"
             android:name=".activity.main.MainActivity"
             android:label="@string/app_name" >
             <intent-filter>
@@ -28,7 +29,13 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".activity.editAlarm.EditAlarmActivity">
+            android:theme="@style/Theme.AppCompat.Light.DarkActionBar"
+            android:name=".activity.editAlarm.EditAlarmActivity"
+            android:parentActivityName=".activity.main.MainActivity">
+            <!-- Parent activity meta-data to support API level 7+ -->
+        	<meta-data
+            	android:name="android.support.PARENT_ACTIVITY"
+            	android:value=".activity.main.MainActivity" />
         </activity>
         <activity
             android:name=".activity.showAlarm.ShowAlarmActivity"

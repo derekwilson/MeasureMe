@@ -9,12 +9,19 @@ import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.db.repository.IRepository;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
+import net.derekwilson.measureme.model.Interval;
+import net.derekwilson.measureme.utility.IIntervalConverter;
 
 import android.app.DatePickerDialog.OnDateSetListener;
 import android.app.TimePickerDialog.OnTimeSetListener;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.support.v4.app.FragmentManager;
+import android.support.v7.app.ActionBar;
+import android.support.v7.app.ActionBarActivity;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.Button;
@@ -26,46 +33,93 @@ import android.widget.Toast;
 
 import com.google.inject.Inject;
 
+import roboguice.RoboGuice;
 import roboguice.activity.RoboActivity;
 import roboguice.activity.RoboFragmentActivity;
 import roboguice.inject.InjectView;
 
-public class EditAlarmActivity extends RoboFragmentActivity implements OnDateSetListener, OnTimeSetListener {
+//public class EditAlarmActivity extends RoboActionBarActivity implements OnDateSetListener, OnTimeSetListener {
+public class EditAlarmActivity extends ActionBarActivity implements OnDateSetListener, OnTimeSetListener {
 	@Inject
     private ILoggerFactory logger;
 	
 	@Inject
 	private IRepository<Alarm> alarmRepo;
 
+	@Inject
+	private IIntervalConverter intervalConverter;
+
 	private Alarm alarm;
 
-	@InjectView(R.id.txtStartDate)
+	//@InjectView(R.id.txtStartDate)
 	private TextView startDate;
 
-	@InjectView(R.id.txtStartTime)
+	//@InjectView(R.id.txtStartTime)
 	private TextView startTime;
 
-	@InjectView(R.id.txtRepeat)
+	//@InjectView(R.id.txtRepeat)
 	private TextView repeatNumber;
 
-	@InjectView(R.id.spnRepeatStride)
+	//@InjectView(R.id.spnRepeatStride)
 	private Spinner repeatSpinner;
 
-	@InjectView(R.id.bnSaveAlarm)
-	private Button saveAlarm;
-
+	private void HookupControls() {
+		// to get the ActionBar I have to give up the InjectView until RoboGuice 3
+		// Inject is OK but its just too fiddley to get the view to work
+		// we can override this for testing - cheesy but gets us out of a hole
+		
+		startDate = (TextView)findViewById(R.id.txtStartDate);
+		startTime = (TextView)findViewById(R.id.txtStartTime);
+		repeatNumber = (TextView)findViewById(R.id.txtRepeat);
+		repeatSpinner = (Spinner)findViewById(R.id.spnRepeatStride);
+	}
+	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 
 		setContentView(R.layout.activity_edit_alarm);
 
+		// this will inject non view dependencies
+		RoboGuice.getInjector(this.getApplicationContext()).injectMembers(this);		
+		HookupControls();
+
+		ActionBar actionBar = getSupportActionBar();
+		actionBar.setDisplayHomeAsUpEnabled(true);
+		
 		long id = getIntent().getLongExtra("alarmId", 0);
 		logger.getCurrentApplicationLogger().debug("EditAlarmActivity started - {}", id);
 
 		LoadAlarm(id);
 		CopyAlarmToLayout();
 	}
+
+	@Override
+	public boolean onCreateOptionsMenu(Menu menu) {
+		// Inflate the menu; this adds items to the action bar if it is present.
+		getMenuInflater().inflate(R.menu.action_edit_alarm, menu);
+		return true;
+	}
+
+	// Reaction to the menu selection
+	@Override
+	public boolean onOptionsItemSelected(MenuItem item) {
+		switch (item.getItemId()) {
+			case R.id.action_saveAlarm:
+				logger.getCurrentApplicationLogger().debug("Save Alaerm - id {}", alarm.getId());
+				if (CopyLayoutToAlarm()) {
+					SaveAlarm(false);
+					Intent returnIntent = new Intent();
+					returnIntent.putExtra("alarmId",alarm.getId());
+					setResult(RESULT_OK,returnIntent);     
+					finish();
+				}
+				break;
+		}
+		return super.onOptionsItemSelected(item);
+	}
+	  
+
 	
 	private void LoadAlarm(long id)
 	{
@@ -104,35 +158,9 @@ public class EditAlarmActivity extends RoboFragmentActivity implements OnDateSet
 		DateFormat time_format = SimpleDateFormat.getTimeInstance();
 		startTime.setText(time_format.format(cal.getTime()));
 		
-		long interval = alarm.getInterval();
-		int repeat = 0;
-		int stride = 0;
-		if (interval < (1000 * 60) * 60) {
-			// less than an hour
-			// the repeat is in minutes
-			repeat = Math.round(interval / (1000 * 60));
-			stride = 0;
-		}
-		else if (interval < ((1000 * 60) * 60) * 24) {
-			// less than a day
-			// the repeat is in hours
-			repeat = Math.round(interval / ((1000 * 60) * 60));
-			stride = 1;
-		}
-		else if (interval < (((1000 * 60) * 60) * 24) * 7) {
-			// less than a week
-			// the repeat is in days
-			repeat = Math.round(interval / (((1000 * 60) * 60) * 24));
-			stride = 2;
-		}
-		else {
-			// the repeat is in weeks
-			repeat = Math.round(interval / ((((1000 * 60) * 60) * 24) * 7));
-			stride = 3;
-		}
-
-		repeatNumber.setText(String.valueOf(repeat));
-		repeatSpinner.setSelection(stride);
+		Interval interval = intervalConverter.ConvertFromMiliseconds(alarm.getInterval());
+		repeatNumber.setText(String.valueOf(interval.getValue()));
+		repeatSpinner.setSelection(interval.getStride());
 	}
 
 	private boolean CopyLayoutToAlarm()
@@ -146,42 +174,22 @@ public class EditAlarmActivity extends RoboFragmentActivity implements OnDateSet
 			 return false;
 		}
 		
-		int stride = 0;
-		switch (repeatSpinner.getSelectedItemPosition()) {
-			case AdapterView.INVALID_POSITION:
-				 Toast.makeText(this, "Invalid repeat number", Toast.LENGTH_SHORT).show();
-				 return false;
-			case 0:	// minute
-				stride = (1000 * 60);
-				break;
-			case 1:	// hour
-				stride = (1000 * 60) * 60;
-				break;
-			case 2:	// day
-				stride = ((1000 * 60) * 60) * 24;
-				break;
-			case 3:	// week
-				stride = (((1000 * 60) * 60) * 24) * 7;
-				break;
+		Interval interval = new Interval();
+		interval.setValue(repeat);
+		interval.setStride(repeatSpinner.getSelectedItemPosition());
+		long intervalInMs = intervalConverter.ConvertToMilliseconds(interval);
+		if (intervalInMs < 0) {
+			 Toast.makeText(this, "Cannot convert interval", Toast.LENGTH_SHORT).show();
+			 return false;
 		}
 		
-		alarm.setInterval(repeat * stride);
+		alarm.setInterval(intervalInMs);
 		return true;
 	}
 	
 	public void onClick(View view) {
         FragmentManager fm = getSupportFragmentManager();
 		switch(view.getId()) {
-			case R.id.bnSaveAlarm:
-				logger.getCurrentApplicationLogger().debug("Save Alaerm - id {}", alarm.getId());
-				if (CopyLayoutToAlarm()) {
-					SaveAlarm(false);
-					Intent returnIntent = new Intent();
-					returnIntent.putExtra("alarmId",alarm.getId());
-					setResult(RESULT_OK,returnIntent);     
-					finish();
-				}
-				break;
 			case R.id.txtStartDate:
 		        DatePickerFragment dateFragment = new DatePickerFragment(this,alarm.getStartTime());
 		        dateFragment.show(fm, "date_picker");
