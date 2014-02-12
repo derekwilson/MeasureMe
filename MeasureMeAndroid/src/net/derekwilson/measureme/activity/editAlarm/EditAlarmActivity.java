@@ -115,11 +115,28 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 					finish();
 				}
 				break;
+			case R.id.action_deleteAlarm:
+				logger.getCurrentApplicationLogger().debug("Delete Alaerm - id {}", alarm.getId());
+				DeleteAlarm(alarm.getId());
+				Intent returnIntent = new Intent();
+				returnIntent.putExtra("alarmId",alarm.getId());
+				setResult(RESULT_OK,returnIntent);     
+				finish();
+				break;
 		}
 		return super.onOptionsItemSelected(item);
 	}
 	  
-
+	private void DeleteAlarm(long id)
+	{
+		try {
+			alarmRepo.open();
+		    alarmRepo.deleteById(id);
+		}
+		finally {
+			alarmRepo.close();
+		}
+	}
 	
 	private void LoadAlarm(long id)
 	{

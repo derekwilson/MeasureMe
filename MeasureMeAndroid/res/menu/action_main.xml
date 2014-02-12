@@ -5,6 +5,7 @@
 
     <item
         android:id="@+id/action_addAlarm"
+		android:icon="@drawable/ic_action_new" 
         android:orderInCategory="100"
         yourapp:showAsAction="ifRoom"
         android:title="@string/action_addAlarm"/>

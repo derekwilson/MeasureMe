@@ -6,6 +6,7 @@
     <string name="action_deleteAll">Delete All</string>
     <string name="action_addAlarm">Add Alarm</string>
     <string name="action_saveAlarm">Save</string>
+    <string name="action_deleteAlarm">Delete</string>
     <string name="context_delete">Delete</string>
     <string name="main_status">Main Status</string>
     <string name="new_alarm">Add</string>

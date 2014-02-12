@@ -6,8 +6,16 @@
 
     <item
         android:id="@+id/action_saveAlarm"
+		android:icon="@drawable/ic_action_accept" 
         android:orderInCategory="100"
         yourapp:showAsAction="ifRoom"
         android:title="@string/action_saveAlarm"/>
+    
+    <item
+        android:id="@+id/action_deleteAlarm"
+		android:icon="@drawable/ic_action_discard" 
+        android:orderInCategory="100"
+        yourapp:showAsAction="ifRoom"
+        android:title="@string/action_deleteAlarm"/>
     
 </menu>
