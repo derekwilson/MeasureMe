@@ -1,7 +1,7 @@
 package net.derekwilson.measureme.ioc;
 
-import net.derekwilson.measureme.db.repository.IRepository;
-import net.derekwilson.measureme.db.repository.AlarmRepository;
+import net.derekwilson.measureme.data.repository.AlarmRepository;
+import net.derekwilson.measureme.data.repository.IRepository;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.logging.SlfLoggerFactory;
 import net.derekwilson.measureme.model.Alarm;

@@ -1,4 +1,5 @@
-package net.derekwilson.measureme.db.repository;
+package net.derekwilson.measureme.data.repository;
+
 
 public interface IBaseRepository {
 	void open();

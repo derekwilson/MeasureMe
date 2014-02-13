@@ -1,12 +1,12 @@
-package net.derekwilson.measureme.db.repository;
+package net.derekwilson.measureme.data.repository;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import com.google.inject.Inject;
 
-import net.derekwilson.measureme.db.MeasureMeDatabaseHelper;
-import net.derekwilson.measureme.db.schema.AlarmTable;
+import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
+import net.derekwilson.measureme.data.schema.AlarmTable;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import android.content.ContentValues;

@@ -8,8 +8,8 @@ import net.derekwilson.measureme.AlarmService;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
-import net.derekwilson.measureme.db.repository.IRepository;
-import net.derekwilson.measureme.db.repository.IRepositoryAction;
+import net.derekwilson.measureme.data.repository.IRepository;
+import net.derekwilson.measureme.data.repository.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 

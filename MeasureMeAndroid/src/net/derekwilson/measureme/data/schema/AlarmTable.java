@@ -1,4 +1,4 @@
-package net.derekwilson.measureme.db.schema;
+package net.derekwilson.measureme.data.schema;
 
 import android.database.sqlite.SQLiteDatabase;
 

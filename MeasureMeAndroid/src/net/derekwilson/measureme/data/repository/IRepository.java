@@ -1,6 +1,7 @@
-package net.derekwilson.measureme.db.repository;
+package net.derekwilson.measureme.data.repository;
 
 import java.util.List;
+
 
 public interface IRepository<T> extends IBaseRepository {
 	T create(T newItem);

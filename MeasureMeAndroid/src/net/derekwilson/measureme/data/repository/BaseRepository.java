@@ -1,8 +1,8 @@
-package net.derekwilson.measureme.db.repository;
+package net.derekwilson.measureme.data.repository;
 
 import com.google.inject.Inject;
 
-import net.derekwilson.measureme.db.MeasureMeDatabaseHelper;
+import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import android.database.SQLException;
