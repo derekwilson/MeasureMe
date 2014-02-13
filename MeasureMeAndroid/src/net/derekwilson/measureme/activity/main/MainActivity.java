@@ -9,6 +9,7 @@ import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.db.repository.IRepository;
+import net.derekwilson.measureme.db.repository.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 
@@ -75,7 +76,7 @@ public class MainActivity extends ActionBarActivity {
 
 		// this will inject non view dependencies
 		RoboGuice.getInjector(this.getApplicationContext()).injectMembers(this);		
-		logger.getCurrentApplicationLogger().debug("MainActivity started");
+		logger.getCurrentApplicationLogger().debug("MainActivity started - test db context");
 		HookupControls();
 
 		alarms = new ArrayList<Alarm>();
@@ -130,31 +131,27 @@ public class MainActivity extends ActionBarActivity {
 
 	private void SetupAlarm()
 	{
-		try {
-			alarmRepo.open();
-		    Alarm newAlarm = new Alarm();
-			Calendar calendar = Calendar.getInstance();
-		    newAlarm.setStartTimeFromLong(calendar.getTimeInMillis());
-		    newAlarm.setInterval(1000 * 60 * 2);
-		    newAlarm.setActive(true);
-		    alarmRepo.create(newAlarm);
-		}
-		finally {
-			alarmRepo.close();
-		}
+		alarmRepo.executeInOpenContext(new IRepositoryAction () {
+			@Override public void execute() {
+			    Alarm newAlarm = new Alarm();
+				Calendar calendar = Calendar.getInstance();
+			    newAlarm.setStartTimeFromLong(calendar.getTimeInMillis());
+			    newAlarm.setInterval(1000 * 60 * 2);
+			    newAlarm.setActive(true);
+			    alarmRepo.create(newAlarm);
+			}
+		});
 	}
 	
 	private void LoadAlarms()
 	{
 		alarms.clear();
-		try {
-			alarmRepo.open();
-			List<Alarm> loaded_alarms = alarmRepo.getAll();
-			alarms.addAll(loaded_alarms);
-		}
-		finally {
-			alarmRepo.close();
-		}
+		alarmRepo.executeInOpenContext(new IRepositoryAction () {
+			@Override public void execute() {
+				List<Alarm> loaded_alarms = alarmRepo.getAll();
+				alarms.addAll(loaded_alarms);
+			}
+		});
 		logger.getCurrentApplicationLogger().debug("{} alarms are in the DB.", alarms.size());
 	}
 	
@@ -170,13 +167,11 @@ public class MainActivity extends ActionBarActivity {
 	public boolean onOptionsItemSelected(MenuItem item) {
 		switch (item.getItemId()) {
 			case R.id.action_deleteAll:
-				try {
-					alarmRepo.open();
-				    alarmRepo.deleteAll();
-				}
-				finally {
-					alarmRepo.close();
-				}
+				alarmRepo.executeInOpenContext(new IRepositoryAction () {
+					@Override public void execute() {
+					    alarmRepo.deleteAll();
+					}
+				});
 				RefreshData();
 				return true;
 			case R.id.action_addAlarm:
@@ -201,15 +196,13 @@ public class MainActivity extends ActionBarActivity {
 	    switch (item.getItemId()) {
 	    	case R.id.alarm_row_delete:
     			// dont let the adapter change the order of the items
-    			long alarmId = alarms.get(menuInfo.position).getId();
+    			final long alarmId = alarms.get(menuInfo.position).getId();
 	    		logger.getCurrentApplicationLogger().debug("context delete at pos {} id {}", menuInfo.position, alarmId);
-				try {
-					alarmRepo.open();
-				    alarmRepo.deleteById(alarmId);
-				}
-				finally {
-					alarmRepo.close();
-				}
+				alarmRepo.executeInOpenContext(new IRepositoryAction () {
+					@Override public void execute() {
+					    alarmRepo.deleteById(alarmId);
+					}
+				});
 				RefreshData();
 	    		return true;
 	    	default:

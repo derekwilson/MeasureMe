@@ -7,6 +7,7 @@ import java.util.List;
 
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.db.repository.IRepository;
+import net.derekwilson.measureme.db.repository.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Interval;
@@ -127,42 +128,36 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		return super.onOptionsItemSelected(item);
 	}
 	  
-	private void DeleteAlarm(long id)
+	private void DeleteAlarm(final long id)
 	{
-		try {
-			alarmRepo.open();
-		    alarmRepo.deleteById(id);
-		}
-		finally {
-			alarmRepo.close();
-		}
+		alarmRepo.executeInOpenContext(new IRepositoryAction () {
+			@Override public void execute() {
+				alarmRepo.deleteById(id);
+			}
+		});
 	}
 	
-	private void LoadAlarm(long id)
+	private void LoadAlarm(final long id)
 	{
-		try {
-			alarmRepo.open();
-			alarm = alarmRepo.getById(id);
-		}
-		finally {
-			alarmRepo.close();
-		}
+		alarmRepo.executeInOpenContext(new IRepositoryAction () {
+			@Override public void execute() {
+				alarm = alarmRepo.getById(id);
+			}
+		});
 	}
 
-	private void SaveAlarm(boolean isNew)
+	private void SaveAlarm(final boolean isNew)
 	{
-		try {
-			alarmRepo.open();
-			if (isNew) {
-				alarmRepo.create(alarm);
+		alarmRepo.executeInOpenContext(new IRepositoryAction () {
+			@Override public void execute() {
+				if (isNew) {
+					alarmRepo.create(alarm);
+				}
+				else {
+					alarmRepo.update(alarm);
+				}
 			}
-			else {
-				alarmRepo.update(alarm);
-			}
-		}
-		finally {
-			alarmRepo.close();
-		}
+		});
 	}
 
 	private void CopyAlarmToLayout()

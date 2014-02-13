@@ -14,7 +14,7 @@ import android.content.Context;
 import android.database.Cursor;
 
 public class AlarmRepository extends BaseRepository implements IRepository<Alarm> {
-
+	
 	@Inject
     private ILoggerFactory logger;
 
