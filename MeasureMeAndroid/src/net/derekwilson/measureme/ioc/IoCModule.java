@@ -1,7 +1,14 @@
 package net.derekwilson.measureme.ioc;
 
+import net.derekwilson.measureme.data.repository.AlarmMeasurementRepository;
 import net.derekwilson.measureme.data.repository.AlarmRepository;
+import net.derekwilson.measureme.data.repository.IAlarmMeasurementRepository;
+import net.derekwilson.measureme.data.repository.IAlarmRepository;
+import net.derekwilson.measureme.data.repository.IMeasurementRepository;
+import net.derekwilson.measureme.data.repository.IMeasurementScaleRepository;
 import net.derekwilson.measureme.data.repository.IRepository;
+import net.derekwilson.measureme.data.repository.MeasurementRepository;
+import net.derekwilson.measureme.data.repository.MeasurementScaleRepository;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.logging.SlfLoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
@@ -21,7 +28,11 @@ public class IoCModule implements Module {
     	binder.bind(IIntervalConverter.class).toInstance(new IntervalConverter());
 
     	// reops
-    	binder.bind(new TypeLiteral<IRepository<Alarm>>() {}).to(AlarmRepository.class);
+    	//binder.bind(new TypeLiteral<IRepository<Alarm>>() {}).to(AlarmRepository.class);
+    	binder.bind(IAlarmRepository.class).to(AlarmRepository.class);
+    	binder.bind(IMeasurementRepository.class).to(MeasurementRepository.class);
+    	binder.bind(IMeasurementScaleRepository.class).to(MeasurementScaleRepository.class);
+    	binder.bind(IAlarmMeasurementRepository.class).to(AlarmMeasurementRepository.class);
     	
     	// logic
     }

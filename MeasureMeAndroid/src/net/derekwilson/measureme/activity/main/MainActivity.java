@@ -8,10 +8,13 @@ import net.derekwilson.measureme.AlarmService;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
+import net.derekwilson.measureme.data.repository.IAlarmRepository;
+import net.derekwilson.measureme.data.repository.IMeasurementRepository;
 import net.derekwilson.measureme.data.repository.IRepository;
 import net.derekwilson.measureme.data.repository.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
+import net.derekwilson.measureme.model.Measurement;
 
 import roboguice.RoboGuice;
 import roboguice.activity.RoboActivity;
@@ -45,7 +48,10 @@ public class MainActivity extends ActionBarActivity {
     private ILoggerFactory logger;
 	
 	@Inject
-	private IRepository<Alarm> alarmRepo;
+	private IAlarmRepository alarmRepo;
+
+	@Inject
+	private IMeasurementRepository measurementRepo;
 
 	AlarmArrayAdapter adapter; 
 	//ArrayAdapter<Alarm> adapter;
@@ -59,6 +65,7 @@ public class MainActivity extends ActionBarActivity {
 	private boolean alarmsEnabled;
 	
 	private List<Alarm> alarms;
+	private List<Measurement> measurements;
 
 	private void HookupControls() {
 		// to get the ActionBar I have to give up the InjectView until RoboGuice 3
@@ -81,6 +88,8 @@ public class MainActivity extends ActionBarActivity {
 
 		alarms = new ArrayList<Alarm>();
 		LoadAlarms();
+		measurements = new ArrayList<Measurement>();
+		LoadMeasurements();
     	
     	//adapter = new ArrayAdapter<Alarm>(this, android.R.layout.simple_list_item_1, alarms);
     	adapter = new AlarmArrayAdapter(this,alarms); 
@@ -138,6 +147,8 @@ public class MainActivity extends ActionBarActivity {
 			    newAlarm.setStartTimeFromLong(calendar.getTimeInMillis());
 			    newAlarm.setInterval(1000 * 60 * 2);
 			    newAlarm.setActive(true);
+			    // TODO need to clone
+			    newAlarm.getMeasurements().add(measurements.get(0));
 			    alarmRepo.create(newAlarm);
 			}
 		});
@@ -153,6 +164,18 @@ public class MainActivity extends ActionBarActivity {
 			}
 		});
 		logger.getCurrentApplicationLogger().debug("{} alarms are in the DB.", alarms.size());
+	}
+	
+	private void LoadMeasurements()
+	{
+		measurements.clear();
+		measurementRepo.executeInOpenContext(new IRepositoryAction () {
+			@Override public void execute() {
+				List<Measurement> loaded_measurements = measurementRepo.getAll();
+				measurements.addAll(loaded_measurements);
+			}
+		});
+		logger.getCurrentApplicationLogger().debug("{} measurements are in the DB.", measurements.size());
 	}
 	
 	private void RefreshData()

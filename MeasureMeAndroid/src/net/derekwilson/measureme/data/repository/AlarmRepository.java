@@ -9,14 +9,18 @@ import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
 import net.derekwilson.measureme.data.schema.AlarmTable;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
+import net.derekwilson.measureme.model.Measurement;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 
-public class AlarmRepository extends BaseRepository implements IRepository<Alarm> {
+public class AlarmRepository extends BaseRepository implements IAlarmRepository {
 	
 	@Inject
     private ILoggerFactory logger;
+
+	@Inject
+    private IAlarmMeasurementRepository alarmMeasurementRepo;
 
 	private String[] allColumns = {
 			AlarmTable.COLUMN_ID,
@@ -27,13 +31,17 @@ public class AlarmRepository extends BaseRepository implements IRepository<Alarm
 
 	@Inject
 	public AlarmRepository(Context context) {
-		dbHelper = new MeasureMeDatabaseHelper(context);
+		super(context);
 	}
 
 	public Alarm create(Alarm newItem) {
 		ContentValues values = alarmToContentValues(newItem);
 		
+		// TODO need a transaction
 		long insertId = database.insert(AlarmTable.TABLE_ALARM, null,values);
+		for(Measurement measure : newItem.getMeasurements()){
+			alarmMeasurementRepo.create(insertId, measure.getId());
+		}
 
 		logger.getCurrentApplicationLogger().debug("Alarms created with id {}.", insertId);
 		return(getById(insertId));
@@ -41,19 +49,35 @@ public class AlarmRepository extends BaseRepository implements IRepository<Alarm
 
 	public Alarm update(Alarm item) {
 		ContentValues values = alarmToContentValues(item);
-	 
 		logger.getCurrentApplicationLogger().debug("Alarms updated with id {}.", item.getId());
 	    database.update(AlarmTable.TABLE_ALARM, values, AlarmTable.COLUMN_ID + " = " + item.getId(), null);
 		return(getById(item.getId()));
 	}
-	
+
+	@Override
+	public Alarm updateWithMeasurement(Alarm item) {
+		// TODO need a transaction
+		alarmMeasurementRepo.deleteByAlarmId(item.getId());
+		ContentValues values = alarmToContentValues(item);
+		logger.getCurrentApplicationLogger().debug("Alarms updated with id {}.", item.getId());
+	    database.update(AlarmTable.TABLE_ALARM, values, AlarmTable.COLUMN_ID + " = " + item.getId(), null);
+		for(Measurement measure : item.getMeasurements()){
+			alarmMeasurementRepo.create(item.getId(), measure.getId());
+		}
+		return(getById(item.getId()));
+	}
+
 	public void delete(Alarm item) {
+		// TODO need a transaction
+		alarmMeasurementRepo.deleteByAlarmId(item.getId());
 		deleteById(item.getId());
 	}
 
 	public void deleteById(long id) {
 		logger.getCurrentApplicationLogger().debug("Alarms deleted with id {}.", id);
 
+		// TODO need a transaction
+		alarmMeasurementRepo.deleteByAlarmId(id);
 		database.delete(AlarmTable.TABLE_ALARM, AlarmTable.COLUMN_ID + " = " + id, null);
 	}
 
@@ -75,6 +99,7 @@ public class AlarmRepository extends BaseRepository implements IRepository<Alarm
 				cursor.close();
 			}
 		}
+		alarm.setMeasurements(alarmMeasurementRepo.getByAlarmId(alarm.getId()));
 		return alarm;
 	}
 
@@ -88,7 +113,15 @@ public class AlarmRepository extends BaseRepository implements IRepository<Alarm
 			cursor.moveToFirst();
 			while (!cursor.isAfterLast()) {
 				Alarm alarm = cursorToAlarm(cursor);
-				alarms.add(alarm);
+				List<Measurement> measures = alarmMeasurementRepo.getByAlarmId(alarm.getId());
+				if (measures.size() > 0) {
+					// Don't add the alarm if we cannot find the measure
+					alarm.setMeasurements(measures);
+					alarms.add(alarm);
+				}
+				else {
+					logger.getCurrentApplicationLogger().warn("Cannot find the measures for an alarm id {}.", alarm.getId());
+				}
 				cursor.moveToNext();
 			}
 		}

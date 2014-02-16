@@ -2,15 +2,19 @@ package net.derekwilson.measureme.activity.editAlarm;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
 import net.derekwilson.measureme.R;
+import net.derekwilson.measureme.data.repository.IAlarmRepository;
+import net.derekwilson.measureme.data.repository.IMeasurementRepository;
 import net.derekwilson.measureme.data.repository.IRepository;
 import net.derekwilson.measureme.data.repository.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Interval;
+import net.derekwilson.measureme.model.Measurement;
 import net.derekwilson.measureme.utility.IIntervalConverter;
 
 import android.app.DatePickerDialog.OnDateSetListener;
@@ -25,6 +29,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.Spinner;
@@ -45,12 +50,16 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
     private ILoggerFactory logger;
 	
 	@Inject
-	private IRepository<Alarm> alarmRepo;
+	private IAlarmRepository alarmRepo;
+
+	@Inject
+	private IMeasurementRepository measurementRepo;
 
 	@Inject
 	private IIntervalConverter intervalConverter;
 
 	private Alarm alarm;
+	private List<Measurement> measurements;
 
 	//@InjectView(R.id.txtStartDate)
 	private TextView startDate;
@@ -64,6 +73,11 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 	//@InjectView(R.id.spnRepeatStride)
 	private Spinner repeatSpinner;
 
+	//@InjectView(R.id.spnMeasure)
+	private Spinner measureSpinner;
+
+	ArrayAdapter<Measurement> measureArrayAdapter;
+	
 	private void HookupControls() {
 		// to get the ActionBar I have to give up the InjectView until RoboGuice 3
 		// Inject is OK but its just too fiddley to get the view to work
@@ -73,6 +87,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		startTime = (TextView)findViewById(R.id.txtStartTime);
 		repeatNumber = (TextView)findViewById(R.id.txtRepeat);
 		repeatSpinner = (Spinner)findViewById(R.id.spnRepeatStride);
+		measureSpinner = (Spinner)findViewById(R.id.spnMeasure);
 	}
 	
 	@Override
@@ -91,10 +106,25 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		long id = getIntent().getLongExtra("alarmId", 0);
 		logger.getCurrentApplicationLogger().debug("EditAlarmActivity started - {}", id);
 
+		LoadMeasurements();
+		measureArrayAdapter = new ArrayAdapter<Measurement>(this,android.R.layout.simple_spinner_item, measurements);
+		measureArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item); // The drop down view
+		measureSpinner.setAdapter(measureArrayAdapter);
+		
 		LoadAlarm(id);
 		CopyAlarmToLayout();
 	}
 
+	private void LoadMeasurements()
+	{
+		measurementRepo.executeInOpenContext(new IRepositoryAction () {
+			@Override public void execute() {
+				measurements = measurementRepo.getAll();
+			}
+		});
+		logger.getCurrentApplicationLogger().debug("{} measurements are in the DB.", measurements.size());
+	}
+	
 	@Override
 	public boolean onCreateOptionsMenu(Menu menu) {
 		// Inflate the menu; this adds items to the action bar if it is present.
@@ -154,7 +184,8 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 					alarmRepo.create(alarm);
 				}
 				else {
-					alarmRepo.update(alarm);
+					// TODO optimise - spot when the measure has not changed
+					alarmRepo.updateWithMeasurement(alarm);
 				}
 			}
 		});
@@ -173,8 +204,22 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		Interval interval = intervalConverter.ConvertFromMiliseconds(alarm.getInterval());
 		repeatNumber.setText(String.valueOf(interval.getValue()));
 		repeatSpinner.setSelection(interval.getStride());
+		
+		// TODO fix for multiple measurements
+		measureSpinner.setSelection(MeasureIdToPosition(alarm.getMeasurements().get(0).getId()));
 	}
 
+	private int MeasureIdToPosition(long id) {
+		int position = 0;
+		for(Measurement measure : measurements) {
+			if (measure.getId() == id) {
+				return position;
+			}
+			position++;
+		}
+		return 0;
+	}
+	
 	private boolean CopyLayoutToAlarm()
 	{
 		int repeat = 0;
@@ -196,6 +241,11 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		}
 		
 		alarm.setInterval(intervalInMs);
+		
+		List<Measurement> measures = new ArrayList<Measurement>();
+		measures.add(measurements.get(measureSpinner.getSelectedItemPosition()));
+		alarm.setMeasurements(measures);
+		
 		return true;
 	}
 	

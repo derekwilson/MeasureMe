@@ -1,7 +1,9 @@
 package net.derekwilson.measureme.model;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 
 public class Alarm {
 
@@ -9,9 +11,11 @@ public class Alarm {
 	private Calendar starttime;
 	private long interval;
 	private boolean active;
+	private List<Measurement> measurements;
 
 	public Alarm() {
 		this.starttime = Calendar.getInstance();
+		measurements = new ArrayList<Measurement>();
 	}
 	
 	public long getId() {
@@ -52,6 +56,14 @@ public class Alarm {
 
 	public void setActive(boolean active) {
 		this.active = active;
+	}
+
+	public List<Measurement> getMeasurements() {
+		return measurements;
+	}
+
+	public void setMeasurements(List<Measurement> measurements) {
+		this.measurements = measurements;
 	}
 
 	// Will be used by the ArrayAdapter in the ListView

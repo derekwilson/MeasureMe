@@ -73,7 +73,7 @@
          <requestFocus />
      </EditText>
 
-     <Spinner
+    <Spinner
          android:id="@+id/spnRepeatStride"
          android:layout_width="match_parent"
          android:layout_height="wrap_content"
@@ -83,4 +83,26 @@
          android:entries="@array/repeat_stride_array"
          android:prompt="@string/repeat_stride_prompt" />
  
+	<TextView
+        android:id="@+id/measure_label"
+        style="?android:attr/listSeparatorTextViewStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_below="@+id/txtRepeat"
+        android:layout_marginTop="15dp"
+        android:text="Measure" />
+
+	<Spinner
+        android:id="@+id/spnMeasure"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:layout_below="@+id/measure_label"
+        android:prompt="@string/repeat_stride_prompt" />
+ 
+	
+     
 </RelativeLayout>

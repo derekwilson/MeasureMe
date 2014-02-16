@@ -43,7 +43,9 @@ public class AlarmArrayAdapter extends ArrayAdapter<Alarm> {
 		Interval interval = intervalConverter.ConvertFromMiliseconds(thisAlarm.getInterval());
 		
 		TextView label = (TextView) rowView.findViewById(R.id.alarm_row_label);
-		label.setText("Every " + interval.getValue() + " " + interval.getStrideText(this.context.getResources()));
+		label.setText("Every " + interval.getValue() + " " + interval.getStrideText(this.context.getResources()) +
+					" measure " + thisAlarm.getMeasurements().get(0).getName()
+				);
 		//label.setText(thisAlarm.toString());
 
 		DateFormat date_format = SimpleDateFormat.getDateInstance();

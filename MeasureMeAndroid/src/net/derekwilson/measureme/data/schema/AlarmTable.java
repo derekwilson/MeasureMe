@@ -30,5 +30,4 @@ public class AlarmTable {
 		database.execSQL("DROP TABLE IF EXISTS " + TABLE_ALARM);
 		onCreate(database);
 	}	
-
 }
