@@ -84,6 +84,7 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 	public void deleteAll() {
 		logger.getCurrentApplicationLogger().debug("Delete all alarms.");
 
+		alarmMeasurementRepo.deleteAll();
 		database.delete(AlarmTable.TABLE_ALARM, null, null);
 	}
 
