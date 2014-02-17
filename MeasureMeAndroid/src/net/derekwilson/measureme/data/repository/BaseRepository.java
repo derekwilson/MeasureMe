@@ -10,6 +10,7 @@ import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 
 public abstract class BaseRepository implements IBaseRepository {
+	// there can be only one - if we want to share the open context across repos
 	protected static SQLiteDatabase database;
 
 	@Inject

@@ -48,7 +48,7 @@ public class AlarmMeasurementRepository  extends BaseRepository implements IAlar
 	}
 	
 	@Override
-	public List<Measurement> getByAlarmId(long id) {
+	public List<Measurement> getByAlarmId(long id, boolean getScale) {
 		List<Measurement> measurements = new ArrayList<Measurement>();
 
 		Cursor cursor = database.query(AlarmMeasurementTable.TABLE_ALARM_MEASUREMENT, allColumns, AlarmMeasurementTable.COLUMN_ALARM_ID + " = " + id, null, null, null, null);
@@ -58,7 +58,7 @@ public class AlarmMeasurementRepository  extends BaseRepository implements IAlar
 			while (!cursor.isAfterLast()) {
 				int measurementId = cursor.getInt((cursor.getColumnIndex(AlarmMeasurementTable.COLUMN_MEASUREMENT_ID)));
 				// only get the measurement not the scale
-				measurements.add(measurementRepo.getById(measurementId,false));
+				measurements.add(measurementRepo.getById(measurementId,getScale));
 				cursor.moveToNext();
 			}
 		}

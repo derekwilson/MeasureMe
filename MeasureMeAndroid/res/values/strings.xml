@@ -16,6 +16,7 @@
     <string name="set_alarm_time">Set Time</string>
     <string name="title_activity_show_alarm">ShowAlarmActivity</string>
     <string name="dismiss_alarm">Dismiss</string>
+    <string name="snooze_alarm">+1 Hour</string>
     <string name="turn_alarms_on">Turn Alarms On</string>
     <string name="turn_alarms_off">Turn Alarms Off</string>
  	<string name="repeat_stride_prompt">Interval Type</string>

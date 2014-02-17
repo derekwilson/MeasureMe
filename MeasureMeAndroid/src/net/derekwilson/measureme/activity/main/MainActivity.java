@@ -65,7 +65,6 @@ public class MainActivity extends ActionBarActivity {
 	private boolean alarmsEnabled;
 	
 	private List<Alarm> alarms;
-	private List<Measurement> measurements;
 
 	private void HookupControls() {
 		// to get the ActionBar I have to give up the InjectView until RoboGuice 3
@@ -88,8 +87,6 @@ public class MainActivity extends ActionBarActivity {
 
 		alarms = new ArrayList<Alarm>();
 		LoadAlarms();
-		measurements = new ArrayList<Measurement>();
-		LoadMeasurements();
     	
     	//adapter = new ArrayAdapter<Alarm>(this, android.R.layout.simple_list_item_1, alarms);
     	adapter = new AlarmArrayAdapter(this,alarms); 
@@ -142,7 +139,10 @@ public class MainActivity extends ActionBarActivity {
 	{
 		alarmRepo.executeInOpenContext(new IRepositoryAction () {
 			@Override public void execute() {
-			    Alarm newAlarm = new Alarm();
+				List<Measurement> measurements = measurementRepo.getAll();
+				logger.getCurrentApplicationLogger().debug("{} measurements are in the DB.", measurements.size());
+
+				Alarm newAlarm = new Alarm();
 				Calendar calendar = Calendar.getInstance();
 			    newAlarm.setStartTimeFromLong(calendar.getTimeInMillis());
 			    newAlarm.setInterval(1000 * 60 * 2);
@@ -164,18 +164,6 @@ public class MainActivity extends ActionBarActivity {
 			}
 		});
 		logger.getCurrentApplicationLogger().debug("{} alarms are in the DB.", alarms.size());
-	}
-	
-	private void LoadMeasurements()
-	{
-		measurements.clear();
-		measurementRepo.executeInOpenContext(new IRepositoryAction () {
-			@Override public void execute() {
-				List<Measurement> loaded_measurements = measurementRepo.getAll();
-				measurements.addAll(loaded_measurements);
-			}
-		});
-		logger.getCurrentApplicationLogger().debug("{} measurements are in the DB.", measurements.size());
 	}
 	
 	private void RefreshData()
@@ -237,7 +225,7 @@ public class MainActivity extends ActionBarActivity {
 	{
 		logger.getCurrentApplicationLogger().debug("Alarms set to {}.", on);
     	Intent operation = new Intent(this, AlarmService.class);
-    	operation.putExtra("notificationId","1");
+    	operation.putExtra("alarmId",(long) -1);
 
 		if (on) {
 	        // Enable alarms

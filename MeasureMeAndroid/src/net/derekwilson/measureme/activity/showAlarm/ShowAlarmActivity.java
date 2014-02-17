@@ -3,33 +3,100 @@ package net.derekwilson.measureme.activity.showAlarm;
 import com.google.inject.Inject;
 
 import roboguice.activity.RoboActivity;
+import net.derekwilson.measureme.AlarmService;
 import net.derekwilson.measureme.R;
+import net.derekwilson.measureme.data.repository.IAlarmRepository;
+import net.derekwilson.measureme.data.repository.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
+import net.derekwilson.measureme.model.Alarm;
+import net.derekwilson.measureme.model.Measurement;
+import net.derekwilson.measureme.model.MeasurementScaleValue;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 public class ShowAlarmActivity extends RoboActivity {
 
 	@Inject
     private ILoggerFactory logger;
 
+	@Inject
+	private IAlarmRepository alarmRepo;
+
+	private Alarm alarm;
+
+	private void LoadAlarm(final long id)
+	{
+		alarmRepo.executeInOpenContext(new IRepositoryAction () {
+			@Override public void execute() {
+				alarm = alarmRepo.getById(id,true);
+			}
+		});
+	}
+
+	private void RenderMeasure(LinearLayout layout, Measurement measure) {
+		logger.getCurrentApplicationLogger().debug("RenderMeasure Name: {}, With {} scale values", measure.getName(), measure.getScale().size());
+
+		TextView txtTitle = new TextView(this);
+		txtTitle.setText(measure.getName());
+        layout.addView(txtTitle);
+		
+		for (MeasurementScaleValue scaleValue : measure.getScale()) {
+	        Button btnScaleValue = new Button(this);
+	        btnScaleValue.setText(scaleValue.getDisplayText());
+	        btnScaleValue.setId((int) scaleValue.getId());	// the DB ID is unique
+	        layout.addView(btnScaleValue);
+		}
+	}
+	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onCreate()");
 		setContentView(R.layout.activity_show_alarm);
-		
+
+		final long id = getIntent().getLongExtra("alarmId", -1);
+		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity started - {}", id);
+
+		LoadAlarm(id);
+		if (alarm == null) {
+			logger.getCurrentApplicationLogger().debug("ShowAlarmActivity cannot find alarm with id {}", id);
+			// if the alarm data is damaged in the DB lets try and delete it
+			alarmRepo.executeInOpenContext(new IRepositoryAction () {
+				@Override public void execute() {
+				    alarmRepo.deleteById(id);
+				}
+			});
+
+	        // leave this commented out so that the turn alarms on button works on the main activity
+
+			// now we need to remove the pending intent so the broken alarms stops ringing
+			/*
+	    	Intent operation = new Intent(this, AlarmService.class);
+	    	operation.putExtra("alarmId",id);
+	    	operation.setAction(AlarmService.CANCEL);
+	        startService(operation);
+			finish();
+			*/
+
+			return;
+		}
+
+		if (alarm.getMeasurements() == null || alarm.getMeasurements().size() < 1) {
+			logger.getCurrentApplicationLogger().debug("ShowAlarmActivity no measurments specified for alarm id {}", id);
+
+	        // leave this commented out so that the turn alarms on button works on the main activity
+			//finish();
+			return;
+		}
+
+		// TODO: support multiple measurements
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
-	    for (int i = 1; i < 3; i++) {
-	        Button btnTag = new Button(this);
-	        //btnTag.setLayoutParams(new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
-	        btnTag.setText("ProgButton " + i);
-	        btnTag.setId(i);
-	        layout.addView(btnTag);
-	    }		
+		RenderMeasure(layout,alarm.getMeasurements().get(0));
 	}
 
 	@Override

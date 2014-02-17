@@ -38,21 +38,20 @@ public class AlarmService extends RoboIntentService {
     @Override
     protected void onHandleIntent(Intent intent) {
     	String action = intent.getAction();
-        String notificationId = intent.getStringExtra("notificationId");
+        long alarmId = intent.getLongExtra("alarmId", -1);
 
-		logger.getCurrentApplicationLogger().debug("AlarmService onHandleIntent {} {}", action, notificationId);
+		logger.getCurrentApplicationLogger().debug("AlarmService onHandleIntent {} {}", action, alarmId);
 
 	    if (matcher.matchAction(action)) {          
-	        execute(action, notificationId);
+	        execute(action, alarmId);
 	    }
     }
 
-	private void execute(String action, String notificationId) {
-	    // TODO: use the notificationId to get the other details from a DB
+	private void execute(String action, long alarmId) {
+	    // TODO: special case id == -1 means do all alarms, either cancel or create
 	    
 	    Intent intent = new Intent(this, AlarmReceiver.class);
-	    intent.putExtra("id", notificationId);
-	    intent.putExtra("msg", "Hello Alarm");
+	    intent.putExtra("alarmId", alarmId);
 	         
 	    PendingIntent operation = PendingIntent.getBroadcast(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
 

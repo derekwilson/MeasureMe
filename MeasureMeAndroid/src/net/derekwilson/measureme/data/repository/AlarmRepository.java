@@ -88,7 +88,13 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 		database.delete(AlarmTable.TABLE_ALARM, null, null);
 	}
 
+	@Override
 	public Alarm getById(long id) {
+		// the default load is shallow - without the scale values
+		return getById(id,false);
+	}
+
+	public Alarm getById(long id, boolean getScale) {
 		Alarm alarm = null;
 		Cursor cursor = database.query(AlarmTable.TABLE_ALARM, allColumns, AlarmTable.COLUMN_ID + " = " + id, null, null, null, null);
 		try {
@@ -100,12 +106,18 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 				cursor.close();
 			}
 		}
-		alarm.setMeasurements(alarmMeasurementRepo.getByAlarmId(alarm.getId()));
+		alarm.setMeasurements(alarmMeasurementRepo.getByAlarmId(alarm.getId(), getScale));
 		return alarm;
 	}
 
-	// can only use this as long as there is only a small number of rows in the table
+	@Override
 	public List<Alarm> getAll() {
+		// the default load is shallow - without the scale values
+		return getAll(false);
+	}
+
+	// can only use this as long as there is only a small number of rows in the table
+	public List<Alarm> getAll(boolean getScales) {
 		List<Alarm> alarms = new ArrayList<Alarm>();
 
 		Cursor cursor = database.query(AlarmTable.TABLE_ALARM, allColumns, null, null, null, null, null);
@@ -114,7 +126,8 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 			cursor.moveToFirst();
 			while (!cursor.isAfterLast()) {
 				Alarm alarm = cursorToAlarm(cursor);
-				List<Measurement> measures = alarmMeasurementRepo.getByAlarmId(alarm.getId());
+				// do not get the scale values when we are getting a collection of alarms
+				List<Measurement> measures = alarmMeasurementRepo.getByAlarmId(alarm.getId(), getScales);
 				if (measures.size() > 0) {
 					// Don't add the alarm if we cannot find the measure
 					alarm.setMeasurements(measures);

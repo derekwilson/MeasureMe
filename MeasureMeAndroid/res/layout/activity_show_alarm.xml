@@ -8,19 +8,35 @@
     android:paddingTop="@dimen/activity_vertical_margin"
     tools:context=".ShowAlarmActivity" >
 
-    <Button
-        android:id="@+id/dismissAlarm"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:id="@+id/layAlarmButtons"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:onClick="onClick"
-        android:text="@string/dismiss_alarm" />
+        android:layout_marginTop="18dp"
+        android:orientation="horizontal" >
+
+		<Button
+	        android:id="@+id/snoozeAlarm"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content"
+	        android:onClick="onClick"
+	        android:text="@string/snooze_alarm" />
+        
+		<Button
+	        android:id="@+id/dismissAlarm"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content"
+	        android:onClick="onClick"
+	        android:text="@string/dismiss_alarm" />
+        
+		</LinearLayout>
 
     <LinearLayout
         android:id="@+id/layButtonParent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignLeft="@+id/dismissAlarm"
-        android:layout_below="@+id/dismissAlarm"
+        android:layout_alignLeft="@+id/layAlarmButtons"
+        android:layout_below="@+id/layAlarmButtons"
         android:layout_marginTop="18dp"
         android:orientation="vertical" >
 
