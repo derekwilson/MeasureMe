@@ -19,11 +19,9 @@ public class AlarmReceiver extends RoboBroadcastReceiver {
     public void handleReceive(Context context, Intent intent) {
 		logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive");
 
-		//long id = intent.getLongExtra("id", 0);
-		String id = intent.getStringExtra("id");
-        String msg = intent.getStringExtra("msg");
+		long id = intent.getLongExtra("id", -1);
 
-		logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive {} {}", id, msg);
+		logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive {}", id);
         
 	    showAlarm(context);
        

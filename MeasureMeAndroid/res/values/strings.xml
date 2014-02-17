@@ -14,7 +14,7 @@
     <string name="save_alarm">Save</string>
     <string name="set_alarm_date">Set Date</string>
     <string name="set_alarm_time">Set Time</string>
-    <string name="title_activity_show_alarm">ShowAlarmActivity</string>
+    <string name="title_activity_show_alarm">MeasureMe - Measurement</string>
     <string name="dismiss_alarm">Dismiss</string>
     <string name="snooze_alarm">+1 Hour</string>
     <string name="turn_alarms_on">Turn Alarms On</string>

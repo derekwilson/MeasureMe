@@ -37,6 +37,7 @@
             	android:name="android.support.PARENT_ACTIVITY"
             	android:value=".activity.main.MainActivity" />
         </activity>
+		<!-- android:launchMode="singleTask" -->
         <activity
             android:name=".activity.showAlarm.ShowAlarmActivity"
             android:label="@string/title_activity_show_alarm" >

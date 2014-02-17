@@ -42,7 +42,7 @@ public class ShowAlarmActivity extends RoboActivity {
 		logger.getCurrentApplicationLogger().debug("RenderMeasure Name: {}, With {} scale values", measure.getName(), measure.getScale().size());
 
 		TextView txtTitle = new TextView(this);
-		txtTitle.setText(measure.getName());
+		txtTitle.setText("Measure " + measure.getName());
         layout.addView(txtTitle);
 		
 		for (MeasurementScaleValue scaleValue : measure.getScale()) {
