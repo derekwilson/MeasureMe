@@ -18,4 +18,10 @@
         yourapp:showAsAction="ifRoom"
         android:title="@string/action_deleteAlarm"/>
     
+    <item
+        android:id="@+id/action_measureNow"
+        android:orderInCategory="100"
+        yourapp:showAsAction="never"
+        android:title="@string/action_measureNow"/>
+    
 </menu>

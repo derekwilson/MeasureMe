@@ -15,4 +15,15 @@
         android:onClick="onClick"
         android:text="@string/dismiss_alarm" />
 
+    <LinearLayout
+        android:id="@+id/layButtonParent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignLeft="@+id/dismissAlarm"
+        android:layout_below="@+id/dismissAlarm"
+        android:layout_marginTop="18dp"
+        android:orientation="vertical" >
+
+    </LinearLayout>
+
 </RelativeLayout>

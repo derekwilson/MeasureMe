@@ -8,6 +8,8 @@ import net.derekwilson.measureme.logging.ILoggerFactory;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.LinearLayout;
 
 public class ShowAlarmActivity extends RoboActivity {
 
@@ -19,6 +21,15 @@ public class ShowAlarmActivity extends RoboActivity {
 		super.onCreate(savedInstanceState);
 		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onCreate()");
 		setContentView(R.layout.activity_show_alarm);
+		
+		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
+	    for (int i = 1; i < 3; i++) {
+	        Button btnTag = new Button(this);
+	        //btnTag.setLayoutParams(new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
+	        btnTag.setText("ProgButton " + i);
+	        btnTag.setId(i);
+	        layout.addView(btnTag);
+	    }		
 	}
 
 	@Override
@@ -38,5 +49,4 @@ public class ShowAlarmActivity extends RoboActivity {
 				break;
 		}
 	}
-
 }

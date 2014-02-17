@@ -7,6 +7,7 @@ import java.util.Calendar;
 import java.util.List;
 
 import net.derekwilson.measureme.R;
+import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.data.repository.IAlarmRepository;
 import net.derekwilson.measureme.data.repository.IMeasurementRepository;
 import net.derekwilson.measureme.data.repository.IRepository;
@@ -153,6 +154,12 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 				returnIntent.putExtra("alarmId",alarm.getId());
 				setResult(RESULT_OK,returnIntent);     
 				finish();
+				break;
+			case R.id.action_measureNow:
+				logger.getCurrentApplicationLogger().debug("Measure Now - id {}", alarm.getId());
+				Intent intent = new Intent(this, ShowAlarmActivity.class);
+				intent.putExtra("alarmId",alarm.getId());
+				startActivityForResult(intent, 1);
 				break;
 		}
 		return super.onOptionsItemSelected(item);
