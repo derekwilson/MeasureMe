@@ -22,8 +22,6 @@ public class AlarmArrayAdapter extends ArrayAdapter<Alarm> {
 	private final Context context;
 	private final List<Alarm> values;
 
-	private IIntervalConverter intervalConverter;
-	  
 	@Inject
 	public AlarmArrayAdapter(Context context, List<Alarm> alarms) {
 		super(context, R.layout.list_item_alarm, alarms);
@@ -33,17 +31,15 @@ public class AlarmArrayAdapter extends ArrayAdapter<Alarm> {
 
 	@Override
 	public View getView(int position, View convertView, ViewGroup parent) {
-		// TODO need to get injected constructor to work properly so I can inject this
-		intervalConverter = new IntervalConverter();
 		
 		LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 		View rowView = inflater.inflate(R.layout.list_item_alarm, parent, false);
 
 		Alarm thisAlarm = values.get(position);
-		Interval interval = intervalConverter.ConvertFromMiliseconds(thisAlarm.getInterval());
 		
 		TextView label = (TextView) rowView.findViewById(R.id.alarm_row_label);
-		label.setText("Every " + interval.getValue() + " " + interval.getStrideText(this.context.getResources()) +
+		label.setText("Every " + thisAlarm.getInterval().getValue() +
+					" " + thisAlarm.getInterval().getStrideText(this.context.getResources()) +
 					" measure " + thisAlarm.getMeasurements().get(0).getName()
 				);
 		//label.setText(thisAlarm.toString());

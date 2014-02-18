@@ -9,13 +9,14 @@ public class Alarm {
 
 	private long id;
 	private Calendar starttime;
-	private long interval;
+	private Interval interval;
 	private boolean active;
 	private List<Measurement> measurements;
 
 	public Alarm() {
 		this.starttime = Calendar.getInstance();
 		measurements = new ArrayList<Measurement>();
+		this.interval = new Interval(1,Interval.STRIDE_DAY);
 	}
 	
 	public long getId() {
@@ -42,11 +43,11 @@ public class Alarm {
 		this.starttime.setTimeInMillis(milliseconds);
 	}
 	
-	public long getInterval() {
+	public Interval getInterval() {
 		return interval;
 	}
 
-	public void setInterval(long interval) {
+	public void setInterval(Interval interval) {
 		this.interval = interval;
 	}
 

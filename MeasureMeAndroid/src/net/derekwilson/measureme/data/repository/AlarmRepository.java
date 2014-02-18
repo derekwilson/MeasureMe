@@ -9,6 +9,7 @@ import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
 import net.derekwilson.measureme.data.schema.AlarmTable;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
+import net.derekwilson.measureme.model.Interval;
 import net.derekwilson.measureme.model.Measurement;
 import android.content.ContentValues;
 import android.content.Context;
@@ -26,6 +27,7 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 			AlarmTable.COLUMN_ID,
 			AlarmTable.COLUMN_START,
 			AlarmTable.COLUMN_INTERVAL,
+			AlarmTable.COLUMN_INTERVAL_STRIDE,
 			AlarmTable.COLUMN_ACTIVE
 			};
 
@@ -152,7 +154,8 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 	private ContentValues alarmToContentValues(Alarm alarm) {
 		ContentValues values = new ContentValues();
 		values.put(AlarmTable.COLUMN_START, alarm.getStartTimeAsLong());
-		values.put(AlarmTable.COLUMN_INTERVAL, alarm.getInterval());
+		values.put(AlarmTable.COLUMN_INTERVAL, alarm.getInterval().getValue());
+		values.put(AlarmTable.COLUMN_INTERVAL_STRIDE, alarm.getInterval().getStride());
 		values.put(AlarmTable.COLUMN_ACTIVE, (alarm.getActive() ? 1 : 0));
 		return values;
 	}
@@ -161,7 +164,9 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 		Alarm alarm = new Alarm();
 		alarm.setId(cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_ID))));
 		alarm.setStartTimeFromLong(cursor.getLong((cursor.getColumnIndex(AlarmTable.COLUMN_START))));
-		alarm.setInterval(cursor.getLong((cursor.getColumnIndex(AlarmTable.COLUMN_INTERVAL))));
+		int interval = cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_INTERVAL)));
+		int intervalStride = cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_INTERVAL_STRIDE)));
+		alarm.setInterval(new Interval(interval,intervalStride));
 		alarm.setActive((cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_ACTIVE))) == 0 ? false : true ));
 		return alarm;
 	}

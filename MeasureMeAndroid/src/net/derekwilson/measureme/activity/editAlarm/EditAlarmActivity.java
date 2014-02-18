@@ -56,9 +56,6 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 	@Inject
 	private IMeasurementRepository measurementRepo;
 
-	@Inject
-	private IIntervalConverter intervalConverter;
-
 	private Alarm alarm;
 	private List<Measurement> measurements;
 
@@ -156,10 +153,16 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 				finish();
 				break;
 			case R.id.action_measureNow:
-				logger.getCurrentApplicationLogger().debug("Measure Now - id {}", alarm.getId());
+				int selectedMeasurePosition = measureSpinner.getSelectedItemPosition();
+				if (selectedMeasurePosition == AdapterView.INVALID_POSITION) {
+					 Toast.makeText(this, "Invalid measurement selected", Toast.LENGTH_SHORT).show();
+				}
+				long measurementId = measurements.get(selectedMeasurePosition).getId();
+						
+				logger.getCurrentApplicationLogger().debug("Measure Now - measurement id {}", measurementId);
 				Intent intent = new Intent(this, ShowAlarmActivity.class);
-				intent.putExtra("alarmId",alarm.getId());
-				startActivityForResult(intent, 1);
+				intent.putExtra("measurementId",measurementId);
+				startActivity(intent);
 				break;
 		}
 		return super.onOptionsItemSelected(item);
@@ -208,9 +211,8 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		DateFormat time_format = SimpleDateFormat.getTimeInstance();
 		startTime.setText(time_format.format(cal.getTime()));
 		
-		Interval interval = intervalConverter.ConvertFromMiliseconds(alarm.getInterval());
-		repeatNumber.setText(String.valueOf(interval.getValue()));
-		repeatSpinner.setSelection(interval.getStride());
+		repeatNumber.setText(String.valueOf(alarm.getInterval().getValue()));
+		repeatSpinner.setSelection(alarm.getInterval().getStride());
 		
 		// TODO fix for multiple measurements
 		measureSpinner.setSelection(MeasureIdToPosition(alarm.getMeasurements().get(0).getId()));
@@ -238,16 +240,8 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 			 return false;
 		}
 		
-		Interval interval = new Interval();
-		interval.setValue(repeat);
-		interval.setStride(repeatSpinner.getSelectedItemPosition());
-		long intervalInMs = intervalConverter.ConvertToMilliseconds(interval);
-		if (intervalInMs < 0) {
-			 Toast.makeText(this, "Cannot convert interval", Toast.LENGTH_SHORT).show();
-			 return false;
-		}
-		
-		alarm.setInterval(intervalInMs);
+		alarm.getInterval().setValue(repeat);
+		alarm.getInterval().setStride(repeatSpinner.getSelectedItemPosition());
 		
 		List<Measurement> measures = new ArrayList<Measurement>();
 		measures.add(measurements.get(measureSpinner.getSelectedItemPosition()));

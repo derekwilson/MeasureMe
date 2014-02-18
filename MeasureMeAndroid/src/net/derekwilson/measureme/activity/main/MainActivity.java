@@ -14,6 +14,7 @@ import net.derekwilson.measureme.data.repository.IRepository;
 import net.derekwilson.measureme.data.repository.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
+import net.derekwilson.measureme.model.Interval;
 import net.derekwilson.measureme.model.Measurement;
 
 import roboguice.RoboGuice;
@@ -145,7 +146,7 @@ public class MainActivity extends ActionBarActivity {
 				Alarm newAlarm = new Alarm();
 				Calendar calendar = Calendar.getInstance();
 			    newAlarm.setStartTimeFromLong(calendar.getTimeInMillis());
-			    newAlarm.setInterval(1000 * 60 * 2);
+			    newAlarm.setInterval(new Interval(3,Interval.STRIDE_MINUTES));
 			    newAlarm.setActive(true);
 			    // TODO need to clone
 			    newAlarm.getMeasurements().add(measurements.get(0));

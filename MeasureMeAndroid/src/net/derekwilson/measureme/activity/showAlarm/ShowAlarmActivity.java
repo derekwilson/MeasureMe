@@ -6,6 +6,7 @@ import roboguice.activity.RoboActivity;
 import net.derekwilson.measureme.AlarmService;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.data.repository.IAlarmRepository;
+import net.derekwilson.measureme.data.repository.IMeasurementRepository;
 import net.derekwilson.measureme.data.repository.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
@@ -27,18 +28,31 @@ public class ShowAlarmActivity extends RoboActivity {
 	@Inject
 	private IAlarmRepository alarmRepo;
 
-	private Alarm alarm;
+	@Inject
+	private IMeasurementRepository measurmentRepo;
+
+	private Alarm _alarm;
+	private Measurement _measure;
 
 	private void LoadAlarm(final long id)
 	{
 		alarmRepo.executeInOpenContext(new IRepositoryAction () {
 			@Override public void execute() {
-				alarm = alarmRepo.getById(id,true);
+				_alarm = alarmRepo.getById(id,true);
 			}
 		});
 	}
 
-	private void RenderMeasure(LinearLayout layout, Measurement measure) {
+	private void LoadMeasurement(final long id)
+	{
+		measurmentRepo.executeInOpenContext(new IRepositoryAction () {
+			@Override public void execute() {
+				_measure = measurmentRepo.getById(id,true);
+			}
+		});
+	}
+
+	private void RenderMeasurementScale(LinearLayout layout, Measurement measure) {
 		logger.getCurrentApplicationLogger().debug("RenderMeasure Name: {}, With {} scale values", measure.getName(), measure.getScale().size());
 
 		TextView txtTitle = new TextView(this);
@@ -52,18 +66,10 @@ public class ShowAlarmActivity extends RoboActivity {
 	        layout.addView(btnScaleValue);
 		}
 	}
-	
-	@Override
-	protected void onCreate(Bundle savedInstanceState) {
-		super.onCreate(savedInstanceState);
-		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onCreate()");
-		setContentView(R.layout.activity_show_alarm);
 
-		final long id = getIntent().getLongExtra("alarmId", -1);
-		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity started - {}", id);
-
+	private void RenderAlarm(final long id) {
 		LoadAlarm(id);
-		if (alarm == null) {
+		if (_alarm == null) {
 			logger.getCurrentApplicationLogger().debug("ShowAlarmActivity cannot find alarm with id {}", id);
 			// if the alarm data is damaged in the DB lets try and delete it
 			alarmRepo.executeInOpenContext(new IRepositoryAction () {
@@ -86,7 +92,7 @@ public class ShowAlarmActivity extends RoboActivity {
 			return;
 		}
 
-		if (alarm.getMeasurements() == null || alarm.getMeasurements().size() < 1) {
+		if (_alarm.getMeasurements() == null || _alarm.getMeasurements().size() < 1) {
 			logger.getCurrentApplicationLogger().debug("ShowAlarmActivity no measurments specified for alarm id {}", id);
 
 	        // leave this commented out so that the turn alarms on button works on the main activity
@@ -96,7 +102,39 @@ public class ShowAlarmActivity extends RoboActivity {
 
 		// TODO: support multiple measurements
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
-		RenderMeasure(layout,alarm.getMeasurements().get(0));
+		RenderMeasurementScale(layout,_alarm.getMeasurements().get(0));
+	}
+
+	private void RenderMeasurment(final long id) {
+		LoadMeasurement(id);
+		if (_measure == null) {
+			logger.getCurrentApplicationLogger().debug("ShowAlarmActivity cannot find measurement with id {}", id);
+			finish();
+			return;
+		}
+		
+		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
+		RenderMeasurementScale(layout,_measure);
+	}
+	
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+		super.onCreate(savedInstanceState);
+		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onCreate()");
+		setContentView(R.layout.activity_show_alarm);
+
+		long measurmentId = getIntent().getLongExtra("measurementId", -1);
+		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity started, MeasurmentId:  {}", measurmentId);
+
+		long alarmId = getIntent().getLongExtra("alarmId", -1);
+		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity started, AlarmId {}", alarmId);
+
+		if (alarmId != -1) {
+			RenderAlarm(alarmId);
+		}
+		else if (measurmentId != -1) {
+			RenderMeasurment(measurmentId);
+		}
 	}
 
 	@Override
