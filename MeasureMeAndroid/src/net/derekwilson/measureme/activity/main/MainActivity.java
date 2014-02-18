@@ -7,6 +7,7 @@ import java.util.List;
 import net.derekwilson.measureme.AlarmService;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
+import net.derekwilson.measureme.activity.settings.SettingsActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.data.repository.IAlarmRepository;
 import net.derekwilson.measureme.data.repository.IMeasurementRepository;
@@ -25,7 +26,9 @@ import roboguice.inject.InjectView;
 import com.google.inject.Inject;
 
 import android.os.Bundle;
+import android.preference.PreferenceManager;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.support.v7.app.ActionBarActivity;
 import android.view.ContextMenu;
 import android.view.Menu;
@@ -85,12 +88,16 @@ public class MainActivity extends ActionBarActivity {
 
 		// this will inject non view dependencies
 		RoboGuice.getInjector(this.getApplicationContext()).injectMembers(this);		
-		logger.getCurrentApplicationLogger().debug("MainActivity started - test db context");
+		logger.getCurrentApplicationLogger().debug("MainActivity started");
 		HookupControls();
 
 		alarms = new ArrayList<Alarm>();
 		LoadAlarms();
-    	
+
+		SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
+		boolean alarmsEnabled = sharedPrefs.getBoolean("prefs_alarms_enabled",true);
+		logger.getCurrentApplicationLogger().debug("Prefs: Alarms {}",alarmsEnabled);
+		
     	//adapter = new ArrayAdapter<Alarm>(this, android.R.layout.simple_list_item_1, alarms);
     	adapter = new AlarmArrayAdapter(this,alarms); 
 
@@ -191,6 +198,9 @@ public class MainActivity extends ActionBarActivity {
 				SetupAlarm();
 				RefreshData();
 				break;
+			case R.id.action_settings:
+				Intent intent = new Intent(this, SettingsActivity.class);
+				startActivity(intent);
 		}
 		return super.onOptionsItemSelected(item);
 	}
@@ -208,7 +218,7 @@ public class MainActivity extends ActionBarActivity {
 		AdapterContextMenuInfo menuInfo = (AdapterContextMenuInfo) item.getMenuInfo(); 
 	    switch (item.getItemId()) {
 	    	case R.id.alarm_row_delete:
-    			// dont let the adapter change the order of the items
+    			// Don't let the adapter change the order of the items
     			final long alarmId = alarms.get(menuInfo.position).getId();
 	    		logger.getCurrentApplicationLogger().debug("context delete at pos {} id {}", menuInfo.position, alarmId);
 				alarmRepo.executeInOpenContext(new IRepositoryAction () {

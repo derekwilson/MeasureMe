@@ -37,13 +37,15 @@
             	android:name="android.support.PARENT_ACTIVITY"
             	android:value=".activity.main.MainActivity" />
         </activity>
-		<!-- android:launchMode="singleTask" -->
         <activity
             android:name=".activity.showAlarm.ShowAlarmActivity"
             android:launchMode="singleTask"
             android:label="@string/title_activity_show_alarm" >
         </activity>
-        <receiver android:name=".AlarmReceiver"></receiver>
+        <activity
+            android:name=".activity.settings.SettingsActivity">
+        </activity>
+		<receiver android:name=".AlarmReceiver"></receiver>
 		<service android:name=".AlarmService"></service>
     </application>
 
