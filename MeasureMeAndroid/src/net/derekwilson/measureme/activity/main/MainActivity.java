@@ -44,6 +44,8 @@ import android.widget.TextView;
 
 //public class MainActivity extends RoboActivity {
 public class MainActivity extends ActionBarActivity {
+	public static final String ACTIVITY_PARAM_ALARM_ID = "alarmId";
+	public static final String ACTIVITY_PARAM_MEASUREMENT_ID = "measurementId";
 
 	@Inject
     private ILoggerFactory logger;
@@ -97,7 +99,7 @@ public class MainActivity extends ActionBarActivity {
     	lvAlarms.setOnItemClickListener(new AdapterView.OnItemClickListener() {
     		@Override
     		public void onItemClick(AdapterView<?> l, View v, int position, long id) {
-    			// dont let the adapter change the order of the items
+    			// Don't let the adapter change the order of the items
     			long alarmId = alarms.get(position).getId();
     			logger.getCurrentApplicationLogger().debug("click on item {} id {}",position,alarmId);
 				EditAlarm(alarmId);
@@ -115,8 +117,7 @@ public class MainActivity extends ActionBarActivity {
 	private void EditAlarm(long id)
 	{
 		Intent intent = new Intent(this, EditAlarmActivity.class);
-//		Intent intent = new Intent(this, ShowAlarmActivity.class);
-		intent.putExtra("alarmId",id);
+		intent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID,id);
 		startActivityForResult(intent, 1);
 	}
 
@@ -146,7 +147,7 @@ public class MainActivity extends ActionBarActivity {
 				Alarm newAlarm = new Alarm();
 				Calendar calendar = Calendar.getInstance();
 			    newAlarm.setStartTimeFromLong(calendar.getTimeInMillis());
-			    newAlarm.setInterval(new Interval(3,Interval.STRIDE_MINUTES));
+			    newAlarm.setInterval(new Interval(1,Interval.STRIDE_DAY));
 			    newAlarm.setActive(true);
 			    // TODO need to clone
 			    newAlarm.getMeasurements().add(measurements.get(0));
@@ -226,7 +227,7 @@ public class MainActivity extends ActionBarActivity {
 	{
 		logger.getCurrentApplicationLogger().debug("Alarms set to {}.", on);
     	Intent operation = new Intent(this, AlarmService.class);
-    	operation.putExtra("alarmId",(long) -1);
+    	operation.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID,(long) -2);
 
 		if (on) {
 	        // Enable alarms

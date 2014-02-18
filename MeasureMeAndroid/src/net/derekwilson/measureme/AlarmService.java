@@ -2,6 +2,7 @@ package net.derekwilson.measureme;
 
 import java.util.Calendar;
 
+import net.derekwilson.measureme.activity.main.MainActivity;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 
 import com.google.inject.Inject;
@@ -38,7 +39,7 @@ public class AlarmService extends RoboIntentService {
     @Override
     protected void onHandleIntent(Intent intent) {
     	String action = intent.getAction();
-        long alarmId = intent.getLongExtra("alarmId", -1);
+        long alarmId = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
 
 		logger.getCurrentApplicationLogger().debug("AlarmService onHandleIntent {} {}", action, alarmId);
 
@@ -51,7 +52,7 @@ public class AlarmService extends RoboIntentService {
 	    // TODO: special case id == -1 means do all alarms, either cancel or create
 	    
 	    Intent intent = new Intent(this, AlarmReceiver.class);
-	    intent.putExtra("alarmId", alarmId);
+	    intent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, alarmId);
 	         
 	    PendingIntent operation = PendingIntent.getBroadcast(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
 

@@ -7,6 +7,7 @@ import java.util.Calendar;
 import java.util.List;
 
 import net.derekwilson.measureme.R;
+import net.derekwilson.measureme.activity.main.MainActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.data.repository.IAlarmRepository;
 import net.derekwilson.measureme.data.repository.IMeasurementRepository;
@@ -101,8 +102,8 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		ActionBar actionBar = getSupportActionBar();
 		actionBar.setDisplayHomeAsUpEnabled(true);
 		
-		long id = getIntent().getLongExtra("alarmId", 0);
-		logger.getCurrentApplicationLogger().debug("EditAlarmActivity started - {}", id);
+		long id = getIntent().getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
+		logger.getCurrentApplicationLogger().debug("EditAlarmActivity started id: {}", id);
 
 		LoadMeasurements();
 		measureArrayAdapter = new ArrayAdapter<Measurement>(this,android.R.layout.simple_spinner_item, measurements);
@@ -139,16 +140,16 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 				if (CopyLayoutToAlarm()) {
 					SaveAlarm(false);
 					Intent returnIntent = new Intent();
-					returnIntent.putExtra("alarmId",alarm.getId());
+					returnIntent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID,alarm.getId());
 					setResult(RESULT_OK,returnIntent);     
 					finish();
 				}
 				break;
 			case R.id.action_deleteAlarm:
-				logger.getCurrentApplicationLogger().debug("Delete Alaerm - id {}", alarm.getId());
+				logger.getCurrentApplicationLogger().debug("Delete Alaerm id {}", alarm.getId());
 				DeleteAlarm(alarm.getId());
 				Intent returnIntent = new Intent();
-				returnIntent.putExtra("alarmId",alarm.getId());
+				returnIntent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID,alarm.getId());
 				setResult(RESULT_OK,returnIntent);     
 				finish();
 				break;
@@ -161,7 +162,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 						
 				logger.getCurrentApplicationLogger().debug("Measure Now - measurement id {}", measurementId);
 				Intent intent = new Intent(this, ShowAlarmActivity.class);
-				intent.putExtra("measurementId",measurementId);
+				intent.putExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_ID,measurementId);
 				startActivity(intent);
 				break;
 		}

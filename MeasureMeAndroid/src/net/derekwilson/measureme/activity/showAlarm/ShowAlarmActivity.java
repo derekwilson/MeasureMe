@@ -5,6 +5,7 @@ import com.google.inject.Inject;
 import roboguice.activity.RoboActivity;
 import net.derekwilson.measureme.AlarmService;
 import net.derekwilson.measureme.R;
+import net.derekwilson.measureme.activity.main.MainActivity;
 import net.derekwilson.measureme.data.repository.IAlarmRepository;
 import net.derekwilson.measureme.data.repository.IMeasurementRepository;
 import net.derekwilson.measureme.data.repository.IRepositoryAction;
@@ -22,6 +23,11 @@ import android.widget.TextView;
 
 public class ShowAlarmActivity extends RoboActivity {
 
+	class MeasurementType {
+		public boolean alarm;
+		public long id;
+	}
+	
 	@Inject
     private ILoggerFactory logger;
 
@@ -54,7 +60,7 @@ public class ShowAlarmActivity extends RoboActivity {
 
 	private void RenderMeasurementScale(LinearLayout layout, Measurement measure) {
 		logger.getCurrentApplicationLogger().debug("RenderMeasure Name: {}, With {} scale values", measure.getName(), measure.getScale().size());
-
+		
 		TextView txtTitle = new TextView(this);
 		txtTitle.setText("Measure " + measure.getName());
         layout.addView(txtTitle);
@@ -116,6 +122,38 @@ public class ShowAlarmActivity extends RoboActivity {
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
 		RenderMeasurementScale(layout,_measure);
 	}
+
+	MeasurementType ProcessIntent(Intent intent) {
+		long measurmentId = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_ID, 0);
+		logger.getCurrentApplicationLogger().debug("ProcessIntent, MeasurmentId: {}", measurmentId);
+
+		long alarmId = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
+		logger.getCurrentApplicationLogger().debug("ProcessIntent, AlarmId {}", alarmId);
+
+		MeasurementType returnValue = new MeasurementType();
+		returnValue.alarm = true;
+		returnValue.id = -1;
+		
+		if (alarmId != 0) {
+			returnValue.alarm = true;
+			returnValue.id = alarmId;
+			return returnValue;
+		} else if (measurmentId != 0) {
+			returnValue.alarm = false;
+			returnValue.id = measurmentId;
+		}
+		
+		return returnValue;
+	}
+
+	void Render(MeasurementType measurement) {
+		if (measurement.alarm) {
+			RenderAlarm(measurement.id);
+		}
+		else  {
+			RenderMeasurment(measurement.id);
+		}
+	}
 	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -123,18 +161,7 @@ public class ShowAlarmActivity extends RoboActivity {
 		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onCreate()");
 		setContentView(R.layout.activity_show_alarm);
 
-		long measurmentId = getIntent().getLongExtra("measurementId", -1);
-		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity started, MeasurmentId:  {}", measurmentId);
-
-		long alarmId = getIntent().getLongExtra("alarmId", -1);
-		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity started, AlarmId {}", alarmId);
-
-		if (alarmId != -1) {
-			RenderAlarm(alarmId);
-		}
-		else if (measurmentId != -1) {
-			RenderMeasurment(measurmentId);
-		}
+		Render(ProcessIntent(getIntent()));
 	}
 
 	@Override
@@ -144,6 +171,20 @@ public class ShowAlarmActivity extends RoboActivity {
 	            WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | 
 	            WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON;
 	    this.getWindow().setFlags(flags, flags);
+	}
+
+	@Override
+	protected void onNewIntent (Intent intent) {
+		super.onNewIntent(intent);
+		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onNewIntent()");
+		MeasurementType originalParameter = ProcessIntent(getIntent());
+		MeasurementType thisParameter = ProcessIntent(intent);
+		
+		// TODO: record a skip over the original intent
+		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
+		layout.removeAllViews();
+		
+		setIntent(intent);
 	}
 	
 	public void onClick(View view) {

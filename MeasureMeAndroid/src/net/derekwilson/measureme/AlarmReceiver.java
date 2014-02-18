@@ -1,5 +1,6 @@
 package net.derekwilson.measureme;
 
+import net.derekwilson.measureme.activity.main.MainActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 
@@ -19,17 +20,18 @@ public class AlarmReceiver extends RoboBroadcastReceiver {
     public void handleReceive(Context context, Intent intent) {
 		logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive");
 
-		long id = intent.getLongExtra("id", -1);
+		long id = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
 
 		logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive {}", id);
         
-	    showAlarm(context);
+	    showAlarm(context,id);
        
     }
 
-	private void showAlarm(Context context) {
+	private void showAlarm(Context context, long id) {
 		Intent showAlarmIntent = new Intent(context, ShowAlarmActivity.class);
 	    showAlarmIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+	    showAlarmIntent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, id);
 	    context.startActivity(showAlarmIntent);
 	}
  
