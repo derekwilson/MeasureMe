@@ -1,20 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
      
-    <PreferenceCategory android:title="Alarm Settings">
+	<PreferenceCategory android:title="Alarm">
          
-        <CheckBoxPreference android:key="prefs_alarms_enabled"
-            android:title="Enable Alarms"
-            android:summary="Enable/disable all alarms"
-            android:defaultValue="true" />               
+		<CheckBoxPreference android:key="prefs_alarms_enabled"
+			android:title="Enable Alarms"
+			android:summary="Enable/disable all alarms"
+			android:defaultValue="true" />               
+
+		<CheckBoxPreference android:key="prefs_alarms_vibrate_enabled"
+			android:title="Enable Alarm Vibrate"
+			android:summary="Vibrate when an alarm is triggered"
+			android:defaultValue="true" />               
+
+		<CheckBoxPreference android:key="prefs_alarms_sound_enabled"
+			android:title="Enable Alarm Sound"
+			android:summary="Play sound when an alarm is triggered"
+			android:defaultValue="true" />               
 
 		<RingtonePreference android:key="prefs_ringtone"
-            android:title="Set Alarm Sound"
-            android:summary="Default"
-            android:ringtoneType="all"
-            android:showDefault="true"
-            android:showSilent="false" />            
-        
+			android:title="Set Alarm Sound"
+			android:summary="Played when the alarm is triggered"
+			android:ringtoneType="all"
+			android:showDefault="true"
+			android:showSilent="false" />            
+
     </PreferenceCategory>    
-     
+
+	<PreferenceCategory android:title="About">
+		<Preference android:title="Open-source licences" 
+		    		android:summary="License details for open source software">
+			<intent
+					android:action="android.intent.action.VIEW"
+					android:targetPackage="net.derekwilson.measureme"
+					android:targetClass="net.derekwilson.measureme.activity.settings.OpenSourceLicencesActivity" /> 
+			/>
+		</Preference>
+    			    
+	</PreferenceCategory>    
+	    		
+	
 </PreferenceScreen>

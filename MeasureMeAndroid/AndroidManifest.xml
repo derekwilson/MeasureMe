@@ -43,9 +43,13 @@
             android:label="@string/title_activity_show_alarm" >
         </activity>
         <activity
-            android:name=".activity.settings.SettingsActivity">
+            android:name=".activity.settings.SettingsActivity"
+            android:label="@string/title_activity_settings" >
         </activity>
-		<receiver android:name=".AlarmReceiver"></receiver>
+        <activity
+            android:name=".activity.settings.OpenSourceLicencesActivity">
+        </activity>
+        <receiver android:name=".AlarmReceiver"></receiver>
 		<service android:name=".AlarmService"></service>
     </application>
 
