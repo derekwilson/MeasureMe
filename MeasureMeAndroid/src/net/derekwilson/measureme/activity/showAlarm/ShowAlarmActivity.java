@@ -76,7 +76,14 @@ public class ShowAlarmActivity extends RoboActivity {
 	private void RenderAlarm(final long id) {
 		LoadAlarm(id);
 		if (_alarm == null) {
-			logger.getCurrentApplicationLogger().debug("ShowAlarmActivity cannot find alarm with id {}", id);
+	        logger.getCurrentApplicationLogger().debug("ShowAlarmActivity cannot find alarm with id {}", id);
+
+			// we need to remove the pending intent so the broken alarms stops ringing
+	    	Intent operation = new Intent(this, AlarmService.class);
+	    	operation.putExtra("alarmId",id);
+	    	operation.setAction(AlarmService.CANCEL);
+	        startService(operation);
+
 			// if the alarm data is damaged in the DB lets try and delete it
 			alarmRepo.executeInOpenContext(new IRepositoryAction () {
 				@Override public void execute() {
@@ -84,17 +91,7 @@ public class ShowAlarmActivity extends RoboActivity {
 				}
 			});
 
-	        // leave this commented out so that the turn alarms on button works on the main activity
-
-			// now we need to remove the pending intent so the broken alarms stops ringing
-			/*
-	    	Intent operation = new Intent(this, AlarmService.class);
-	    	operation.putExtra("alarmId",id);
-	    	operation.setAction(AlarmService.CANCEL);
-	        startService(operation);
 			finish();
-			*/
-
 			return;
 		}
 
@@ -102,7 +99,7 @@ public class ShowAlarmActivity extends RoboActivity {
 			logger.getCurrentApplicationLogger().debug("ShowAlarmActivity no measurments specified for alarm id {}", id);
 
 	        // leave this commented out so that the turn alarms on button works on the main activity
-			//finish();
+			finish();
 			return;
 		}
 
@@ -181,10 +178,19 @@ public class ShowAlarmActivity extends RoboActivity {
 		MeasurementType thisParameter = ProcessIntent(intent);
 		
 		// TODO: record a skip over the original intent
+
+		if (originalParameter.alarm == thisParameter.alarm &&
+				originalParameter.id == thisParameter.id) {
+			logger.getCurrentApplicationLogger().debug("new intent is the same as the old one");
+			return;
+		}
+		
+		// the new alarm is different from the old one we need to rerender
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
 		layout.removeAllViews();
 		
 		setIntent(intent);
+		Render(thisParameter);
 	}
 	
 	public void onClick(View view) {

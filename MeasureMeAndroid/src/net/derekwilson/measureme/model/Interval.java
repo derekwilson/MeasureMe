@@ -47,6 +47,28 @@ public class Interval {
 		ValidateStride();
 	}
 
+	public long getMilliseconds() {
+		int stride = 0;
+		switch (this.getStride()) {
+			case Interval.STRIDE_MINUTES:	// minute
+				stride = (1000 * 60);
+				break;
+			case Interval.STRIDE_HOUR:	// hour
+				stride = (1000 * 60) * 60;
+				break;
+			case Interval.STRIDE_DAY:	// day
+				stride = ((1000 * 60) * 60) * 24;
+				break;
+			case Interval.STRIDE_WEEK:	// week
+				stride = (((1000 * 60) * 60) * 24) * 7;
+				break;
+			default:
+				return -1;
+		}
+
+		return stride * this.getValue();
+	}
+	
 	public String getStrideText(Resources resources) {
 		String text = resources.getStringArray(R.array.repeat_stride_array)[stride];
 		if (value > 1) {

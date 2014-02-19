@@ -17,6 +17,7 @@ import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Interval;
 import net.derekwilson.measureme.model.Measurement;
+import net.derekwilson.measureme.utility.IPreferencesHelper;
 
 import roboguice.RoboGuice;
 import roboguice.activity.RoboActivity;
@@ -54,6 +55,9 @@ public class MainActivity extends ActionBarActivity {
     private ILoggerFactory logger;
 	
 	@Inject
+    private IPreferencesHelper preferences;
+	
+	@Inject
 	private IAlarmRepository alarmRepo;
 
 	@Inject
@@ -62,9 +66,6 @@ public class MainActivity extends ActionBarActivity {
 	AlarmArrayAdapter adapter; 
 	//ArrayAdapter<Alarm> adapter;
 
-	//@InjectView(R.id.bnToggleAlarms)
-	private Button bnToggleAlarms;
-	
 	//@InjectView(R.id.lvAlarms)
 	private ListView lvAlarms;
 
@@ -78,7 +79,6 @@ public class MainActivity extends ActionBarActivity {
 		// we can override this for testing - cheesy but gets us out of a hole
 		
 		lvAlarms = (ListView)findViewById(R.id.lvAlarms);
-		bnToggleAlarms = (Button)findViewById(R.id.bnToggleAlarms);
 	}
 	
 	@Override
@@ -94,9 +94,8 @@ public class MainActivity extends ActionBarActivity {
 		alarms = new ArrayList<Alarm>();
 		LoadAlarms();
 
-		SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
-		boolean alarmsEnabled = sharedPrefs.getBoolean("prefs_alarms_enabled",true);
-		logger.getCurrentApplicationLogger().debug("Prefs: Alarms {}",alarmsEnabled);
+		// there should be no need for this
+		preferences.RefreshAllAlarmsInAlarmManager();
 		
     	//adapter = new ArrayAdapter<Alarm>(this, android.R.layout.simple_list_item_1, alarms);
     	adapter = new AlarmArrayAdapter(this,alarms); 
@@ -131,7 +130,8 @@ public class MainActivity extends ActionBarActivity {
 	@Override
 	protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 		super.onActivityResult(requestCode, resultCode, data);
-		logger.getCurrentApplicationLogger().debug("Activity Result code {}", resultCode);
+        final long alarmId = data.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
+		logger.getCurrentApplicationLogger().debug("Activity Result code {} ID {}", resultCode, alarmId);
 		if (resultCode==RESULT_OK) {
 			RefreshData();
 		}
@@ -158,7 +158,10 @@ public class MainActivity extends ActionBarActivity {
 			    newAlarm.setActive(true);
 			    // TODO need to clone
 			    newAlarm.getMeasurements().add(measurements.get(0));
-			    alarmRepo.create(newAlarm);
+			    Alarm createdAlarm = alarmRepo.create(newAlarm);
+			    if (createdAlarm != null) {
+			    	preferences.SetupAlarmInAlarmManager(createdAlarm.getId(),true);
+			    }
 			}
 		});
 	}
@@ -187,6 +190,8 @@ public class MainActivity extends ActionBarActivity {
 	public boolean onOptionsItemSelected(MenuItem item) {
 		switch (item.getItemId()) {
 			case R.id.action_deleteAll:
+				// disable them before we delete them
+		    	preferences.SetupAlarmInAlarmManager(-1,false);
 				alarmRepo.executeInOpenContext(new IRepositoryAction () {
 					@Override public void execute() {
 					    alarmRepo.deleteAll();
@@ -206,11 +211,6 @@ public class MainActivity extends ActionBarActivity {
 	}
 	  
 	public void onClick(View view) {
-		switch(view.getId()) {
-			case R.id.bnToggleAlarms:
-				ToggleAlarmsEnabled();
-				break;
-		}
 	}
 
 	@Override
@@ -226,37 +226,12 @@ public class MainActivity extends ActionBarActivity {
 					    alarmRepo.deleteById(alarmId);
 					}
 				});
+				preferences.SetupAlarmInAlarmManager(alarmId,false);
 				RefreshData();
 	    		return true;
 	    	default:
 	    		return super.onContextItemSelected(item);
 	    }
 	}
-	
-	private void SetAlarms(boolean on)
-	{
-		logger.getCurrentApplicationLogger().debug("Alarms set to {}.", on);
-    	Intent operation = new Intent(this, AlarmService.class);
-    	operation.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID,(long) -2);
 
-		if (on) {
-	        // Enable alarms
-	    	operation.setAction(AlarmService.CREATE);
-	    } else {
-	        // Disable alarm
-	    	operation.setAction(AlarmService.CANCEL);
-	    }
-
-        startService(operation);
-	}
-	
-	private void ToggleAlarmsEnabled()
-	{
-		alarmsEnabled = !alarmsEnabled;
-		
-		SetAlarms(alarmsEnabled);
-		
-		int buttonText = (alarmsEnabled ? R.string.turn_alarms_off : R.string.turn_alarms_on);
-		bnToggleAlarms.setText(buttonText);
-	}
 }

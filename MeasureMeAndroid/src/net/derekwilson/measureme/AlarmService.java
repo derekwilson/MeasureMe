@@ -1,9 +1,15 @@
 package net.derekwilson.measureme;
 
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 
 import net.derekwilson.measureme.activity.main.MainActivity;
+import net.derekwilson.measureme.data.repository.IAlarmRepository;
+import net.derekwilson.measureme.data.repository.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
+import net.derekwilson.measureme.model.Alarm;
+import net.derekwilson.measureme.model.Measurement;
 
 import com.google.inject.Inject;
 
@@ -20,6 +26,9 @@ public class AlarmService extends RoboIntentService {
     private ILoggerFactory logger;
 
 	@Inject
+    private IAlarmRepository alarmRepo;
+
+	@Inject
 	private AlarmManager alarmManager;
 	
 	public static final String TAG = "MeasureMe.AlarmService";
@@ -27,7 +36,7 @@ public class AlarmService extends RoboIntentService {
 	public static final String CANCEL = "CANCEL";
 	public final Calendar calendar = Calendar.getInstance();
 	
-    private IntentFilter matcher;
+	private IntentFilter matcher;
 	 
     public AlarmService() {
         super(TAG);
@@ -39,33 +48,83 @@ public class AlarmService extends RoboIntentService {
     @Override
     protected void onHandleIntent(Intent intent) {
     	String action = intent.getAction();
-        long alarmId = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
+        final long alarmId = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
 
 		logger.getCurrentApplicationLogger().debug("AlarmService onHandleIntent {} {}", action, alarmId);
 
-	    if (matcher.matchAction(action)) {          
-	        execute(action, alarmId);
-	    }
+		if (alarmId == 0) {
+			// no id passed so we are going to ignore
+			logger.getCurrentApplicationLogger().warn("AlarmService onHandleIntent No ID passed");
+		}
+
+		final List<Alarm> alarms = new ArrayList<Alarm>();
+		alarmRepo.executeInOpenContext(new IRepositoryAction () {
+			@Override public void execute() {
+				if (alarmId == -1) {
+					List<Alarm> loaded_alarms = alarmRepo.getAll();
+					alarms.addAll(loaded_alarms);
+				}
+				else {
+					Alarm alarm = alarmRepo.getById(alarmId);
+					if (alarm != null) {
+						alarms.add(alarm);
+					}
+				}
+			}
+		});
+
+        if (CREATE.equals(action)) {
+			for(Alarm thisAlarm : alarms){
+				enableAlarm(thisAlarm);
+			}
+    	} else if (CANCEL.equals(action)) { 
+    		if (alarmId == -1) {
+    			for(Alarm thisAlarm : alarms){
+    				disableAlarm(thisAlarm.getId());
+    			}
+    		}
+    		else {
+    			// the alarm may not be in the DB any more
+    			disableAlarm(alarmId);
+    		}
+    	}
+        
+
+		logger.getCurrentApplicationLogger().debug("AlarmService complete: {}",action);
     }
 
-	private void execute(String action, long alarmId) {
-	    // TODO: special case id == -1 means do all alarms, either cancel or create
-	    
+    private PendingIntent GetAlarmOperation(long id) {
 	    Intent intent = new Intent(this, AlarmReceiver.class);
-	    intent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, alarmId);
+	    intent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, id);
 	         
 	    PendingIntent operation = PendingIntent.getBroadcast(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
-
-	    long intervalMillis = ((1000 * 60) * 1);
-	    long triggerAtMillis = calendar.getTimeInMillis() + intervalMillis;
 	    
-        if (CREATE.equals(action)) {
-            //am.set(AlarmManager.RTC_WAKEUP, time, operation);
-            alarmManager.setInexactRepeating(AlarmManager.RTC_WAKEUP, triggerAtMillis, intervalMillis, operation);
-        } else if (CANCEL.equals(action)) {
-            alarmManager.cancel(operation);
-        }
+	    return operation;
+    }
+    
+	private void enableAlarm(Alarm alarm) {
+	    
+		PendingIntent operation = GetAlarmOperation(alarm.getId());
 
-		logger.getCurrentApplicationLogger().debug("AlarmService complete - {}",action);
+		long trigger = alarm.getStartTimeInMillis();
+		Calendar calendar = Calendar.getInstance();
+		if (alarm.getStartTimeInMillis() < calendar.getTimeInMillis()) {
+			// start is in the past
+			// just start the alarms from now otherwise it will trigger immediately
+			trigger = calendar.getTimeInMillis() + alarm.getIntervalMilliseconds();
+		}
+		
+    	long interval = alarm.getIntervalMilliseconds();
+		logger.getCurrentApplicationLogger().debug("AlarmService enable: {} start {} interval {}",alarm.getId(),trigger,interval);
+
+		//am.set(AlarmManager.RTC_WAKEUP, time, operation);
+		alarmManager.setInexactRepeating(AlarmManager.RTC_WAKEUP, trigger, interval, operation);
+	}
+
+	private void disableAlarm(long id) {
+		PendingIntent operation = GetAlarmOperation(id);
+
+		logger.getCurrentApplicationLogger().debug("AlarmService disable: {}",id);
+        alarmManager.cancel(operation);
 	}
 }

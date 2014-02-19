@@ -31,7 +31,7 @@ public class Alarm {
 		return starttime;
 	}
 
-	public long getStartTimeAsLong() {
+	public long getStartTimeInMillis() {
 		return starttime.getTimeInMillis();
 	}
 
@@ -67,6 +67,10 @@ public class Alarm {
 		this.measurements = measurements;
 	}
 
+	public long getIntervalMilliseconds() {
+		return this.interval.getMilliseconds();
+	}
+	
 	// Will be used by the ArrayAdapter in the ListView
 	@Override
 	public String toString() {

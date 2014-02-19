@@ -17,7 +17,7 @@ import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Interval;
 import net.derekwilson.measureme.model.Measurement;
-import net.derekwilson.measureme.utility.IIntervalConverter;
+import net.derekwilson.measureme.utility.IPreferencesHelper;
 
 import android.app.DatePickerDialog.OnDateSetListener;
 import android.app.TimePickerDialog.OnTimeSetListener;
@@ -56,6 +56,9 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 
 	@Inject
 	private IMeasurementRepository measurementRepo;
+
+	@Inject
+    private IPreferencesHelper preferences;
 
 	private Alarm alarm;
 	private List<Measurement> measurements;
@@ -139,6 +142,8 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 				logger.getCurrentApplicationLogger().debug("Save Alaerm - id {}", alarm.getId());
 				if (CopyLayoutToAlarm()) {
 					SaveAlarm(false);
+					// really we only need to do this is something in the alarm time has changed
+					preferences.SetupAlarmInAlarmManager(alarm.getId(), true);
 					Intent returnIntent = new Intent();
 					returnIntent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID,alarm.getId());
 					setResult(RESULT_OK,returnIntent);     
@@ -148,6 +153,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 			case R.id.action_deleteAlarm:
 				logger.getCurrentApplicationLogger().debug("Delete Alaerm id {}", alarm.getId());
 				DeleteAlarm(alarm.getId());
+				preferences.SetupAlarmInAlarmManager(alarm.getId(), false);
 				Intent returnIntent = new Intent();
 				returnIntent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID,alarm.getId());
 				setResult(RESULT_OK,returnIntent);     

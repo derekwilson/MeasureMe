@@ -9,8 +9,6 @@ import com.google.inject.Inject;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Interval;
-import net.derekwilson.measureme.utility.IIntervalConverter;
-import net.derekwilson.measureme.utility.IntervalConverter;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;

@@ -153,7 +153,7 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 
 	private ContentValues alarmToContentValues(Alarm alarm) {
 		ContentValues values = new ContentValues();
-		values.put(AlarmTable.COLUMN_START, alarm.getStartTimeAsLong());
+		values.put(AlarmTable.COLUMN_START, alarm.getStartTimeInMillis());
 		values.put(AlarmTable.COLUMN_INTERVAL, alarm.getInterval().getValue());
 		values.put(AlarmTable.COLUMN_INTERVAL_STRIDE, alarm.getInterval().getStride());
 		values.put(AlarmTable.COLUMN_ACTIVE, (alarm.getActive() ? 1 : 0));
