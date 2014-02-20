@@ -18,6 +18,7 @@ import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Interval;
 import net.derekwilson.measureme.model.Measurement;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
+import net.derekwilson.measureme.utility.ISystemTime;
 
 import roboguice.RoboGuice;
 import roboguice.activity.RoboActivity;
@@ -53,7 +54,10 @@ public class MainActivity extends ActionBarActivity {
 
 	@Inject
     private ILoggerFactory logger;
-	
+
+	@Inject
+    private ISystemTime systemTime;
+
 	@Inject
     private IPreferencesHelper preferences;
 	
@@ -153,7 +157,7 @@ public class MainActivity extends ActionBarActivity {
 				List<Measurement> measurements = measurementRepo.getAll();
 				logger.getCurrentApplicationLogger().debug("{} measurements are in the DB.", measurements.size());
 
-				Alarm newAlarm = new Alarm();
+				Alarm newAlarm = new Alarm(systemTime.getCurrentTime());
 				Calendar calendar = Calendar.getInstance();
 			    newAlarm.setStartTimeFromLong(calendar.getTimeInMillis());
 			    newAlarm.setInterval(new Interval(1,Interval.STRIDE_DAY));

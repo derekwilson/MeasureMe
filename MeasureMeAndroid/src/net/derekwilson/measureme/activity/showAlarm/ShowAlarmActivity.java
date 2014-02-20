@@ -74,6 +74,9 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 
 	private void RenderMeasurementScale(LinearLayout layout, Measurement measure) {
 		logger.getCurrentApplicationLogger().debug("RenderMeasure Name: {}, With {} scale values", measure.getName(), measure.getScale().size());
+
+		// remove any existing layout
+		layout.removeAllViews();
 		
 		TextView txtTitle = new TextView(this);
 		txtTitle.setText("Measure " + measure.getName());
@@ -122,6 +125,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		// TODO: support multiple measurements
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
 		RenderMeasurementScale(layout,_alarm.getMeasurements().get(0));
+		RenderNonvisualPrompt();
 	}
 
 	private void RenderMeasurment(final long id) {
@@ -134,20 +138,24 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
 		RenderMeasurementScale(layout,_measure);
+		RenderNonvisualPrompt();
 	}
 
-	void Render(MeasurementType measurement) {
+	private void RenderNonvisualPrompt() {
+		_ringtone = preferences.GetAlarmSound(false);
+		if (_ringtone != null) {
+			_ringtone.play();
+		}
+		preferences.AlarmVibrate();
+	}
+	
+	private void Render(MeasurementType measurement) {
 		if (measurement.alarm) {
 			RenderAlarm(measurement.id);
 		}
 		else  {
 			RenderMeasurment(measurement.id);
 		}
-		_ringtone = preferences.GetAlarmSound(false);
-		if (_ringtone != null) {
-			_ringtone.play();
-		}
-		preferences.AlarmVibrate();
 	}
 	
 	MeasurementType ProcessIntent(Intent intent) {
@@ -184,6 +192,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
     protected void onResume() {
         super.onResume();
 		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onResume()");
+
 		Render(ProcessIntent(getIntent()));
     }    
 
@@ -221,11 +230,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 		
 		// the new alarm is different from the old one we need to rerender
-		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
-		layout.removeAllViews();
-		
 		setIntent(intent);
-		Render(thisParameter);
 	}
 	
 	public void onClick(View view) {

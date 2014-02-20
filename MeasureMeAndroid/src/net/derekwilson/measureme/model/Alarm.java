@@ -13,8 +13,8 @@ public class Alarm {
 	private boolean active;
 	private List<Measurement> measurements;
 
-	public Alarm() {
-		this.starttime = Calendar.getInstance();
+	public Alarm(Calendar currentTime) {
+		this.starttime = currentTime;
 		measurements = new ArrayList<Measurement>();
 		this.interval = new Interval(1,Interval.STRIDE_DAY);
 	}
@@ -69,6 +69,18 @@ public class Alarm {
 
 	public long getIntervalMilliseconds() {
 		return this.interval.getMilliseconds();
+	}
+
+	public long getTriggerMilliseconds(Calendar currentTime) {
+		long returnValue = getStartTimeInMillis();
+		// in the past
+		if (returnValue < currentTime.getTimeInMillis()) {
+			// find the next time after the current time
+			while (returnValue < currentTime.getTimeInMillis()) {
+				returnValue += getIntervalMilliseconds();
+			}
+		}
+		return returnValue;
 	}
 	
 	// Will be used by the ArrayAdapter in the ListView

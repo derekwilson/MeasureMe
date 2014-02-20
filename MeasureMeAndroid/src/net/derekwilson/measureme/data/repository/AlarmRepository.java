@@ -11,6 +11,7 @@ import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Interval;
 import net.derekwilson.measureme.model.Measurement;
+import net.derekwilson.measureme.utility.ISystemTime;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
@@ -19,6 +20,9 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 	
 	@Inject
     private ILoggerFactory logger;
+
+	@Inject
+    private ISystemTime systemTime;
 
 	@Inject
     private IAlarmMeasurementRepository alarmMeasurementRepo;
@@ -161,7 +165,7 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 	}
 	
 	private Alarm cursorToAlarm(Cursor cursor) {
-		Alarm alarm = new Alarm();
+		Alarm alarm = new Alarm(systemTime.getCurrentTime());
 		alarm.setId(cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_ID))));
 		alarm.setStartTimeFromLong(cursor.getLong((cursor.getColumnIndex(AlarmTable.COLUMN_START))));
 		int interval = cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_INTERVAL)));
