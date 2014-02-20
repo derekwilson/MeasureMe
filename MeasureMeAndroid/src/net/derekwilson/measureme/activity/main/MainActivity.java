@@ -130,10 +130,12 @@ public class MainActivity extends ActionBarActivity {
 	@Override
 	protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 		super.onActivityResult(requestCode, resultCode, data);
-        final long alarmId = data.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
-		logger.getCurrentApplicationLogger().debug("Activity Result code {} ID {}", resultCode, alarmId);
-		if (resultCode==RESULT_OK) {
-			RefreshData();
+		if (data != null) {
+	        final long alarmId = data.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
+			logger.getCurrentApplicationLogger().debug("Activity Result code {} ID {}", resultCode, alarmId);
+			if (resultCode==RESULT_OK) {
+				RefreshData();
+			}
 		}
 	}
 
@@ -180,7 +182,14 @@ public class MainActivity extends ActionBarActivity {
 	
 	private void RefreshData()
 	{
-		LoadAlarms();
+		try {
+			LoadAlarms();
+		}
+		catch (IllegalStateException e) {
+			// collision with the alarm firing
+			// TODO think of something better
+			LoadAlarms();
+		}
     	
     	adapter.notifyDataSetChanged();
 	}

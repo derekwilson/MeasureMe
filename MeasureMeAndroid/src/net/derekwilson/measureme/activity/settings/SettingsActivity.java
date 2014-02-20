@@ -17,10 +17,11 @@ import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.preference.Preference;
+import android.preference.Preference.OnPreferenceChangeListener;
 import android.preference.PreferenceActivity;
 import android.preference.RingtonePreference;
 
-public class SettingsActivity extends RoboPreferenceActivity implements OnSharedPreferenceChangeListener {
+public class SettingsActivity extends RoboPreferenceActivity implements OnSharedPreferenceChangeListener, OnPreferenceChangeListener {
 	@Inject
     private ILoggerFactory logger;
 
@@ -49,7 +50,12 @@ public class SettingsActivity extends RoboPreferenceActivity implements OnShared
     protected void onResume(){
         super.onResume();
         getPreferenceScreen().getSharedPreferences().registerOnSharedPreferenceChangeListener(this);
-    }
+
+        // A patch to overcome OnSharedPreferenceChange not being called by RingtonePreference bug 
+        RingtonePreference pref = (RingtonePreference) findPreference(PreferencesHelper.PREFS_RINGTONE);
+        pref.setOnPreferenceChangeListener(this);
+        updateRingtoneDisplay(pref, preferences.GetAlarmSound(true));
+	}
  
     @Override
     protected void onPause() {
@@ -63,14 +69,23 @@ public class SettingsActivity extends RoboPreferenceActivity implements OnShared
         updatePreference(key);
     }   
 
+    @Override
+    public boolean onPreferenceChange(Preference preference, Object newValue) {
+    	// just called for preference - and called before the preference is changed
+		logger.getCurrentApplicationLogger().debug("onPreferenceChange: {}", (String) newValue);
+        Ringtone ringtone = RingtoneManager.getRingtone(this, Uri.parse((String) newValue));
+        updateRingtoneDisplay(preference, ringtone);
+		return true;
+    }
+    
+    private void updateRingtoneDisplay(Preference preference, Ringtone ringtone) {
+        if (ringtone != null)
+            preference.setSummary(ringtone.getTitle(this));
+        else
+            preference.setSummary("Silent");
+    }
+    
     private void updatePreference(String key){
-        Preference pref = findPreference(key);
-        if (pref instanceof RingtonePreference) {
-            Uri ringtoneUri = Uri.parse(preferences.GetRingtone());
-    		logger.getCurrentApplicationLogger().debug("onSharedPreferenceChanged ringtoneUri: {}", ringtoneUri.toString());
-            Ringtone ringtone = RingtoneManager.getRingtone(this, ringtoneUri);
-            if (ringtone != null) pref.setSummary(ringtone.getTitle(this));
-        }
         if (PreferencesHelper.PREFS_ALARMS_ENABLED.equals(key)) {
         	preferences.RefreshAllAlarmsInAlarmManager();
         }

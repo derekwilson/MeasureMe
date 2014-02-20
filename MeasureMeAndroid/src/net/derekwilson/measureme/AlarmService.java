@@ -9,15 +9,12 @@ import net.derekwilson.measureme.data.repository.IAlarmRepository;
 import net.derekwilson.measureme.data.repository.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
-import net.derekwilson.measureme.model.Measurement;
-
 import com.google.inject.Inject;
 
 import roboguice.service.RoboIntentService;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
-import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 
@@ -111,7 +108,7 @@ public class AlarmService extends RoboIntentService {
 		if (alarm.getStartTimeInMillis() < calendar.getTimeInMillis()) {
 			// start is in the past
 			// just start the alarms from now otherwise it will trigger immediately
-			trigger = calendar.getTimeInMillis() + alarm.getIntervalMilliseconds();
+			//trigger = calendar.getTimeInMillis() + alarm.getIntervalMilliseconds();
 		}
 		
     	long interval = alarm.getIntervalMilliseconds();

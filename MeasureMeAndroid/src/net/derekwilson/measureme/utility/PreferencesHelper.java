@@ -13,6 +13,10 @@ import com.google.inject.Inject;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.media.Ringtone;
+import android.media.RingtoneManager;
+import android.net.Uri;
+import android.os.Vibrator;
 import android.preference.PreferenceManager;
 
 public class PreferencesHelper implements IPreferencesHelper {
@@ -24,6 +28,9 @@ public class PreferencesHelper implements IPreferencesHelper {
 
 	@Inject
     private ILoggerFactory logger;
+
+	@Inject
+	Vibrator vibrator;
 
 	private final Context context;
 
@@ -53,12 +60,42 @@ public class PreferencesHelper implements IPreferencesHelper {
         context.startService(operation);
 	}
 	
-	public String GetRingtone() {
-        return sharedPrefs.getString(PREFS_RINGTONE, "");
-    }     
-
 	public boolean GetAlarmsEnabled() {
         return sharedPrefs.getBoolean(PREFS_ALARMS_ENABLED,true);
     }     
 
+	public boolean GetAlarmSoundEnabled() {
+        return sharedPrefs.getBoolean(PREFS_ALARM_SOUND_ENABLED,true);
+    }     
+
+	public boolean GetAlarmVibrateEnabled() {
+        return sharedPrefs.getBoolean(PREFS_ALARM_VIBRATE_ENABLED,true);
+    }
+
+	public void AlarmVibrate() {
+		if (GetAlarmVibrateEnabled()) {
+			vibrator.vibrate(1000);
+		}
+	}
+
+	public Uri GetRingtone() {
+		String strRingtonePreference = sharedPrefs.getString(PREFS_RINGTONE, "DEFAULT_SOUND");        
+		return Uri.parse(strRingtonePreference);
+	}
+	
+	public Ringtone GetAlarmSound(boolean ignoreEnabled) {
+		if (GetAlarmSoundEnabled() || ignoreEnabled) {
+			Uri notification = GetRingtone();
+			if (notification == null) {
+				notification = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+			}
+			logger.getCurrentApplicationLogger().debug("Prefs: sound: {}",notification.toString());
+			Ringtone r = RingtoneManager.getRingtone(context, notification);
+			if (r == null) {
+				logger.getCurrentApplicationLogger().warn("Cannot play sound {}",notification.toString());
+			}
+			return r;
+		}
+		return null;
+	}
 }
