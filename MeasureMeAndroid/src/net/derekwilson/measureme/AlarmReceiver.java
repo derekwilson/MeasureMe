@@ -8,24 +8,38 @@ import com.google.inject.Inject;
 
 import roboguice.receiver.RoboBroadcastReceiver;
 
+import android.app.AlarmManager;
 import android.content.Context;
 import android.content.Intent;
+import android.os.PowerManager;
 
 public class AlarmReceiver extends RoboBroadcastReceiver {
 	@Inject
     private ILoggerFactory logger;
-	 
+
+	@Inject
+	private PowerManager powerManager;
+
+	public static final String TAG = "MeasureMe.AlarmReceiver";
+
     // handleReceive is the RoboGuice equivalent of onReceive 
 	@Override
     public void handleReceive(Context context, Intent intent) {
-		logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive");
 
-		long id = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
+		PowerManager.WakeLock lock = acquire();
+		try {
+			logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive");
+			long id = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
+			logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive {}", id);
+		    showAlarm(context,id);
+		}
+		finally {
+			if (lock != null) {
+				lock.release();
+				logger.getCurrentApplicationLogger().debug("AlarmReceiver release wakelock");
+			}
+		}
 
-		logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive {}", id);
-        
-	    showAlarm(context,id);
-       
     }
 
 	private void showAlarm(Context context, long id) {
@@ -34,5 +48,14 @@ public class AlarmReceiver extends RoboBroadcastReceiver {
 	    showAlarmIntent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, id);
 	    context.startActivity(showAlarmIntent);
 	}
- 
+
+	private PowerManager.WakeLock acquire() {
+		PowerManager.WakeLock wakeLock;
+        wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK |
+        									PowerManager.ACQUIRE_CAUSES_WAKEUP |
+        									PowerManager.ON_AFTER_RELEASE,
+        									TAG);
+        wakeLock.acquire();
+        return wakeLock;
+    }
 }

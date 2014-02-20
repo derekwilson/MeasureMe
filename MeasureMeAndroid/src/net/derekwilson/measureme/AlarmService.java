@@ -97,7 +97,7 @@ public class AlarmService extends RoboIntentService {
 	    Intent intent = new Intent(this, AlarmReceiver.class);
 	    intent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, id);
 	         
-	    PendingIntent operation = PendingIntent.getBroadcast(this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+	    PendingIntent operation = PendingIntent.getBroadcast(this, (int) id, intent, PendingIntent.FLAG_UPDATE_CURRENT);
 	    
 	    return operation;
     }
