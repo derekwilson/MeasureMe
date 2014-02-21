@@ -48,7 +48,8 @@
             android:label="@string/title_activity_settings" >
         </activity>
         <activity
-            android:name=".activity.settings.OpenSourceLicencesActivity">
+            android:name=".activity.settings.OpenSourceLicensesActivity"
+            android:label="@string/title_activity_oslicense">
         </activity>
         <receiver android:name=".AlarmReceiver"></receiver>
 		<service android:name=".AlarmService"></service>

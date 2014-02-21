@@ -28,12 +28,12 @@
     </PreferenceCategory>    
 
 	<PreferenceCategory android:title="About">
-		<Preference android:title="Open-source licences" 
+		<Preference android:title="Open-source licenses" 
 		    		android:summary="License details for open source software">
 			<intent
 					android:action="android.intent.action.VIEW"
 					android:targetPackage="net.derekwilson.measureme"
-					android:targetClass="net.derekwilson.measureme.activity.settings.OpenSourceLicencesActivity" /> 
+					android:targetClass="net.derekwilson.measureme.activity.settings.OpenSourceLicensesActivity" /> 
 			/>
 		</Preference>
 
