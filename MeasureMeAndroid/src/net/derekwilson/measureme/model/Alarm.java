@@ -71,7 +71,7 @@ public class Alarm {
 		return this.interval.getMilliseconds();
 	}
 
-	public long getTriggerMilliseconds(Calendar currentTime) {
+	public long getNextTriggerMilliseconds(Calendar currentTime) {
 		long returnValue = getStartTimeInMillis();
 		// in the past
 		if (returnValue < currentTime.getTimeInMillis()) {

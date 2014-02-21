@@ -49,6 +49,11 @@ public class PreferencesHelper implements IPreferencesHelper {
 		SetupAlarmInAlarmManager((long)-1,alarmsEnabled);
 	}
 	
+	public void SetupAlarmInAlarmManager(long alarmId) {
+		boolean alarmsEnabled = GetAlarmsEnabled();
+		SetupAlarmInAlarmManager(alarmId,alarmsEnabled);
+	}
+	
 	public void SetupAlarmInAlarmManager(long alarmId, boolean enabled) {
     	Intent operation = new Intent(this.context, AlarmService.class);
     	operation.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID,(alarmId));

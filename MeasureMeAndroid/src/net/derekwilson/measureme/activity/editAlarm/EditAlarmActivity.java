@@ -143,7 +143,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 				if (CopyLayoutToAlarm()) {
 					SaveAlarm(false);
 					// really we only need to do this is something in the alarm time has changed
-					preferences.SetupAlarmInAlarmManager(alarm.getId(), true);
+					preferences.SetupAlarmInAlarmManager(alarm.getId());
 					Intent returnIntent = new Intent();
 					returnIntent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID,alarm.getId());
 					setResult(RESULT_OK,returnIntent);     

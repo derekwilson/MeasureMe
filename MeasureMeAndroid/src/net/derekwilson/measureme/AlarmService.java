@@ -108,12 +108,12 @@ public class AlarmService extends RoboIntentService {
 	    
 		PendingIntent operation = GetAlarmOperation(alarm.getId());
 
-		long trigger = alarm.getTriggerMilliseconds(systemTime.getCurrentTime());
+		long trigger = alarm.getNextTriggerMilliseconds(systemTime.getCurrentTime());
     	long interval = alarm.getIntervalMilliseconds();
 		logger.getCurrentApplicationLogger().debug("AlarmService enable: {} start {} interval {}",alarm.getId(),trigger,interval);
 
-		//am.set(AlarmManager.RTC_WAKEUP, time, operation);
-		alarmManager.setInexactRepeating(AlarmManager.RTC_WAKEUP, trigger, interval, operation);
+		alarmManager.set(AlarmManager.RTC_WAKEUP, trigger, operation);
+		//alarmManager.setInexactRepeating(AlarmManager.RTC_WAKEUP, trigger, interval, operation);
 	}
 
 	private void disableAlarm(long id) {

@@ -3,6 +3,7 @@ package net.derekwilson.measureme;
 import net.derekwilson.measureme.activity.main.MainActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.logging.ILoggerFactory;
+import net.derekwilson.measureme.utility.IPreferencesHelper;
 
 import com.google.inject.Inject;
 
@@ -18,6 +19,9 @@ public class AlarmReceiver extends RoboBroadcastReceiver {
     private ILoggerFactory logger;
 
 	@Inject
+    private IPreferencesHelper preferences;
+
+	@Inject
 	private PowerManager powerManager;
 
 	public static final String TAG = "MeasureMe.AlarmReceiver";
@@ -31,6 +35,7 @@ public class AlarmReceiver extends RoboBroadcastReceiver {
 			logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive");
 			long id = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
 			logger.getCurrentApplicationLogger().debug("AlarmReceiver handleReceive {}", id);
+			resetAlarm(id);
 		    showAlarm(context,id);
 		}
 		finally {
@@ -42,6 +47,13 @@ public class AlarmReceiver extends RoboBroadcastReceiver {
 
     }
 
+	private void resetAlarm(long id) {
+		// if alarms are not enabled then there is no need to set them up again as we are using one shots
+		if (preferences.GetAlarmsEnabled()) {
+			preferences.SetupAlarmInAlarmManager(id,true);
+		}
+	}
+	
 	private void showAlarm(Context context, long id) {
 		Intent showAlarmIntent = new Intent(context, ShowAlarmActivity.class);
 	    showAlarmIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

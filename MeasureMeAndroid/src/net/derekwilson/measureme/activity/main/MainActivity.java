@@ -233,13 +233,15 @@ public class MainActivity extends ActionBarActivity {
 	    	case R.id.alarm_row_delete:
     			// Don't let the adapter change the order of the items
     			final long alarmId = alarms.get(menuInfo.position).getId();
-	    		logger.getCurrentApplicationLogger().debug("context delete at pos {} id {}", menuInfo.position, alarmId);
+
+				preferences.SetupAlarmInAlarmManager(alarmId,false);
+
+    			logger.getCurrentApplicationLogger().debug("context delete at pos {} id {}", menuInfo.position, alarmId);
 				alarmRepo.executeInOpenContext(new IRepositoryAction () {
 					@Override public void execute() {
 					    alarmRepo.deleteById(alarmId);
 					}
 				});
-				preferences.SetupAlarmInAlarmManager(alarmId,false);
 				RefreshData();
 	    		return true;
 	    	default:
