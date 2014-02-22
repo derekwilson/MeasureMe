@@ -7,6 +7,8 @@ import java.util.List;
 public class Measurement {
 	private long id;
 	private String name;
+	private boolean editable;
+	private boolean recordMissed;
 	private List<MeasurementScaleValue> scale;
 
 	public Measurement() {
@@ -27,6 +29,22 @@ public class Measurement {
 
 	public void setName(String name) {
 		this.name = name;
+	}
+
+	public boolean getEditable() {
+		return editable;
+	}
+
+	public void setEditable(boolean editable) {
+		this.editable = editable;
+	}
+
+	public boolean getRecordMissed() {
+		return recordMissed;
+	}
+
+	public void setRecordMissed(boolean recordMissed) {
+		this.recordMissed = recordMissed;
 	}
 
 	public List<MeasurementScaleValue> getScale() {

@@ -55,7 +55,7 @@ public class OpenSourceLicensesActivity extends RoboActivity {
 			String str;
 			if (inputStream != null) {							
 				while ((str = reader.readLine()) != null) {	
-					buf.append(str + "\\n");
+					buf.append(str + "\n");
 				}				
 			}		
 		} catch (IOException e) {

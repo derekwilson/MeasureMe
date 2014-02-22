@@ -1,4 +1,4 @@
-package net.derekwilson.measureme.data.repository;
+package net.derekwilson.measureme.data.interfaces;
 
 import java.util.List;
 

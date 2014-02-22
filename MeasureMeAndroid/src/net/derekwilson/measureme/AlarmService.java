@@ -5,8 +5,8 @@ import java.util.Calendar;
 import java.util.List;
 
 import net.derekwilson.measureme.activity.main.MainActivity;
-import net.derekwilson.measureme.data.repository.IAlarmRepository;
-import net.derekwilson.measureme.data.repository.IRepositoryAction;
+import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
+import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.utility.ISystemTime;

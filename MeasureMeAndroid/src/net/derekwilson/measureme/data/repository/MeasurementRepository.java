@@ -8,6 +8,8 @@ import com.google.inject.Inject;
 import android.content.Context;
 import android.database.Cursor;
 
+import net.derekwilson.measureme.data.interfaces.IMeasurementRepository;
+import net.derekwilson.measureme.data.interfaces.IMeasurementScaleRepository;
 import net.derekwilson.measureme.data.schema.AlarmTable;
 import net.derekwilson.measureme.data.schema.MeasurementTable;
 import net.derekwilson.measureme.logging.ILoggerFactory;
@@ -25,7 +27,9 @@ public class MeasurementRepository extends BaseRepository implements IMeasuremen
 
 	private String[] allColumns = {
 			MeasurementTable.COLUMN_ID,
-			MeasurementTable.COLUMN_NAME
+			MeasurementTable.COLUMN_NAME,
+			MeasurementTable.COLUMN_EDITABLE,
+			MeasurementTable.COLUMN_RECORD_MISSED
 			};
 
 	@Inject
@@ -118,6 +122,8 @@ public class MeasurementRepository extends BaseRepository implements IMeasuremen
 		Measurement measurement = new Measurement();
 		measurement.setId(cursor.getInt((cursor.getColumnIndex(MeasurementTable.COLUMN_ID))));
 		measurement.setName(cursor.getString((cursor.getColumnIndex(MeasurementTable.COLUMN_NAME))));
+		measurement.setEditable((cursor.getInt((cursor.getColumnIndex(MeasurementTable.COLUMN_EDITABLE))) == 0 ? false : true ));
+		measurement.setRecordMissed((cursor.getInt((cursor.getColumnIndex(MeasurementTable.COLUMN_RECORD_MISSED))) == 0 ? false : true ));
 		return measurement;
 	}
 }

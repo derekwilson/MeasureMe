@@ -16,7 +16,7 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
     private ILoggerFactory logger;
 
 	private static final String DATABASE_NAME = "measureme.db";
-	private static final int DATABASE_VERSION = 7;
+	private static final int DATABASE_VERSION = 8;
 
 	@Inject
 	public MeasureMeDatabaseHelper(Context context) {

@@ -6,6 +6,8 @@ import java.util.List;
 import com.google.inject.Inject;
 
 import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
+import net.derekwilson.measureme.data.interfaces.IAlarmMeasurementRepository;
+import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
 import net.derekwilson.measureme.data.schema.AlarmTable;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
@@ -32,6 +34,8 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 			AlarmTable.COLUMN_START,
 			AlarmTable.COLUMN_INTERVAL,
 			AlarmTable.COLUMN_INTERVAL_STRIDE,
+			AlarmTable.COLUMN_DAYMASK,
+			AlarmTable.COLUMN_HOURMASK,
 			AlarmTable.COLUMN_ACTIVE
 			};
 
@@ -160,17 +164,21 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 		values.put(AlarmTable.COLUMN_START, alarm.getStartTimeInMillis());
 		values.put(AlarmTable.COLUMN_INTERVAL, alarm.getInterval().getValue());
 		values.put(AlarmTable.COLUMN_INTERVAL_STRIDE, alarm.getInterval().getStride());
+		values.put(AlarmTable.COLUMN_DAYMASK, alarm.getDayMask());
+		values.put(AlarmTable.COLUMN_HOURMASK, alarm.getHourMask());
 		values.put(AlarmTable.COLUMN_ACTIVE, (alarm.getActive() ? 1 : 0));
 		return values;
 	}
 	
 	private Alarm cursorToAlarm(Cursor cursor) {
 		Alarm alarm = new Alarm(systemTime.getCurrentTime());
-		alarm.setId(cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_ID))));
+		alarm.setId(cursor.getLong((cursor.getColumnIndex(AlarmTable.COLUMN_ID))));
 		alarm.setStartTimeFromLong(cursor.getLong((cursor.getColumnIndex(AlarmTable.COLUMN_START))));
 		int interval = cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_INTERVAL)));
 		int intervalStride = cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_INTERVAL_STRIDE)));
 		alarm.setInterval(new Interval(interval,intervalStride));
+		alarm.setDayMask(cursor.getLong((cursor.getColumnIndex(AlarmTable.COLUMN_DAYMASK))));
+		alarm.setHourMask(cursor.getLong((cursor.getColumnIndex(AlarmTable.COLUMN_HOURMASK))));
 		alarm.setActive((cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_ACTIVE))) == 0 ? false : true ));
 		return alarm;
 	}

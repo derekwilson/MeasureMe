@@ -8,14 +8,17 @@ import roboguice.activity.RoboActivity;
 import net.derekwilson.measureme.AlarmService;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.main.MainActivity;
-import net.derekwilson.measureme.data.repository.IAlarmRepository;
-import net.derekwilson.measureme.data.repository.IMeasurementRepository;
-import net.derekwilson.measureme.data.repository.IRepositoryAction;
+import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
+import net.derekwilson.measureme.data.interfaces.IMeasurementRepository;
+import net.derekwilson.measureme.data.interfaces.IRecordedMeasurementWriter;
+import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Measurement;
 import net.derekwilson.measureme.model.MeasurementScaleValue;
+import net.derekwilson.measureme.model.RecordedMeasurement;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
+import net.derekwilson.measureme.utility.ISystemTime;
 import android.content.Intent;
 import android.media.Ringtone;
 import android.media.RingtoneManager;
@@ -43,11 +46,17 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
     private IPreferencesHelper preferences;
 
 	@Inject
+    private ISystemTime systemTime;
+
+	@Inject
 	private IAlarmRepository alarmRepo;
 
 	@Inject
 	private IMeasurementRepository measurmentRepo;
 
+	@Inject
+	private IRecordedMeasurementWriter recordedMeasurementWriter;
+	
 	private Alarm _alarm;
 	private Measurement _measure;
 	private Ringtone _ringtone;
@@ -138,7 +147,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
 		RenderMeasurementScale(layout,_measure);
-		RenderNonvisualPrompt();
+		//RenderNonvisualPrompt();
 	}
 
 	private void RenderNonvisualPrompt() {
@@ -220,9 +229,9 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onNewIntent()");
 		MeasurementType originalParameter = ProcessIntent(getIntent());
 		MeasurementType thisParameter = ProcessIntent(intent);
-		
-		// TODO: record a skip over the original intent
 
+		RecordSkip(originalParameter);
+		
 		if (originalParameter.alarm == thisParameter.alarm &&
 				originalParameter.id == thisParameter.id) {
 			logger.getCurrentApplicationLogger().debug("new intent is the same as the old one");
@@ -245,31 +254,75 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 		//Object tag = view.getTag();
 		if (SCALE_BUTTON_TAG.equals(view.getTag())) {
-			RecordMeasurement(view.getId());
+			if (_alarm != null) {
+				RecordAlarmMeasurement(view.getId());
+			}
+			else if (_measure != null) {
+				RecordNowMeasurement(view.getId());
+			}
 			finish();
 		}
 	}
-	
-	private void RecordMeasurement(int buttonId) {
-		if (_alarm == null) {
-			logger.getCurrentApplicationLogger().debug("RecordMeasurement: cannot record as there is no alarm");
+
+	private void RecordSkip(MeasurementType type) {
+		if (!type.alarm || _alarm == null) {
+			logger.getCurrentApplicationLogger().debug("RecordSkip: cannot record as there is no alarm");
 			return;
 		}
 		List<Measurement> measurements = _alarm.getMeasurements();
 		if (measurements == null || measurements.size() < 1) {
-			logger.getCurrentApplicationLogger().debug("RecordMeasurement: cannot record as there are no measurements alarm id {}",_alarm.getId());
+			logger.getCurrentApplicationLogger().debug("RecordSkip: cannot record as there are no measurements alarm id {}",_alarm.getId());
+			return;
+		}
+		
+		for (Measurement measure : measurements) {
+			logger.getCurrentApplicationLogger().debug("RecordSkip: {}",measure.getName());
+			RecordedMeasurement data = new RecordedMeasurement();
+			data.setMeasurement(measure);
+			data.setMeasurementScaleValueId(-1);
+			data.setLabel("skipped");
+			data.setRecordedTime(systemTime.getCurrentTime());
+			recordedMeasurementWriter.Write(data);
+		}
+	}
+
+	private void RecordNowMeasurement(int buttonId) {
+		if (_measure == null) {
+			logger.getCurrentApplicationLogger().debug("RecordNowMeasurement: cannot record as there is no alarm");
+			return;
+		}
+		RecordMeasurement(_measure,buttonId);
+	}
+
+	private void RecordAlarmMeasurement(int buttonId) {
+		if (_alarm == null) {
+			logger.getCurrentApplicationLogger().debug("RecordAlarmMeasurement: cannot record as there is no alarm");
+			return;
+		}
+		List<Measurement> measurements = _alarm.getMeasurements();
+		if (measurements == null || measurements.size() < 1) {
+			logger.getCurrentApplicationLogger().debug("RecordAlarmMeasurement: cannot record as there are no measurements alarm id {}",_alarm.getId());
+			return;
 		}
 
-		for (Measurement measure : measurements){
-			for (MeasurementScaleValue scaleValue : measure.getScale()) {
-				if ((int) scaleValue.getId() == buttonId) {
-					// we have a hit
-					logger.getCurrentApplicationLogger().debug("RecordMeasurement: {} {} {}",
-							measure.getName(),
-							scaleValue.getDisplayText(),
-							scaleValue.getValue());
-				}
+		for (Measurement measure : measurements) {
+			RecordMeasurement(measure,buttonId);
+		}
+	}
+	
+	private void RecordMeasurement(Measurement measure, int buttonId) {
+		for (MeasurementScaleValue scaleValue : measure.getScale()) {
+			if ((int) scaleValue.getId() == buttonId) {
+				// we have a hit
+				logger.getCurrentApplicationLogger().debug("RecordMeasurement: {} {} {}",measure.getName(),scaleValue.getDisplayText(),scaleValue.getValue());
+				RecordedMeasurement data = new RecordedMeasurement();
+				data.setMeasurement(measure);
+				data.setMeasurementScaleValueId(scaleValue.getValue());
+				data.setLabel(scaleValue.getDisplayText());
+				data.setRecordedTime(systemTime.getCurrentTime());
+				recordedMeasurementWriter.Write(data);
 			}
 		}
 	}
+
 }

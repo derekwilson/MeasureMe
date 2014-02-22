@@ -3,6 +3,8 @@ package net.derekwilson.measureme.data.repository;
 import com.google.inject.Inject;
 
 import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
+import net.derekwilson.measureme.data.interfaces.IBaseRepository;
+import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import android.content.Context;
@@ -39,17 +41,19 @@ public abstract class BaseRepository implements IBaseRepository {
 
 	// lack of generic delegates means that this function must be declared here rather than in the base class
 	public void executeInOpenContext(IRepositoryAction action) {
-		try {
-			logger.getCurrentApplicationLogger().debug("DB opened");
-			open();
-		    action.execute();
-		}
-		catch (Exception e) {
-			logger.getCurrentApplicationLogger().error("DB Error ", e);
-		}
-		finally {
-			close();
-			logger.getCurrentApplicationLogger().debug("DB closed");
+		synchronized (this) {
+			try {
+				logger.getCurrentApplicationLogger().debug("DB opened");
+				open();
+			    action.execute();
+			}
+			catch (Exception e) {
+				logger.getCurrentApplicationLogger().error("DB Error ", e);
+			}
+			finally {
+				close();
+				logger.getCurrentApplicationLogger().debug("DB closed");
+			}
 		}
 	}
 }

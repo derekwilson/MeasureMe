@@ -1,12 +1,14 @@
 package net.derekwilson.measureme.ioc;
 
+import net.derekwilson.measureme.data.file.RecordedMeasurementWriter;
+import net.derekwilson.measureme.data.interfaces.IAlarmMeasurementRepository;
+import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
+import net.derekwilson.measureme.data.interfaces.IMeasurementRepository;
+import net.derekwilson.measureme.data.interfaces.IMeasurementScaleRepository;
+import net.derekwilson.measureme.data.interfaces.IRecordedMeasurementWriter;
+import net.derekwilson.measureme.data.interfaces.IRepository;
 import net.derekwilson.measureme.data.repository.AlarmMeasurementRepository;
 import net.derekwilson.measureme.data.repository.AlarmRepository;
-import net.derekwilson.measureme.data.repository.IAlarmMeasurementRepository;
-import net.derekwilson.measureme.data.repository.IAlarmRepository;
-import net.derekwilson.measureme.data.repository.IMeasurementRepository;
-import net.derekwilson.measureme.data.repository.IMeasurementScaleRepository;
-import net.derekwilson.measureme.data.repository.IRepository;
 import net.derekwilson.measureme.data.repository.MeasurementRepository;
 import net.derekwilson.measureme.data.repository.MeasurementScaleRepository;
 import net.derekwilson.measureme.logging.ILoggerFactory;
@@ -35,6 +37,9 @@ public class IoCModule implements Module {
     	binder.bind(IMeasurementRepository.class).to(MeasurementRepository.class);
     	binder.bind(IMeasurementScaleRepository.class).to(MeasurementScaleRepository.class);
     	binder.bind(IAlarmMeasurementRepository.class).to(AlarmMeasurementRepository.class);
+    	
+    	// writers
+    	binder.bind(IRecordedMeasurementWriter.class).to(RecordedMeasurementWriter.class);
     	
     	// logic
     	binder.bind(IPreferencesHelper.class).to(PreferencesHelper.class);

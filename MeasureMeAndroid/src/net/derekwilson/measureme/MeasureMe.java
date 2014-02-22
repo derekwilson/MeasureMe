@@ -10,7 +10,8 @@ import android.app.Application;
 import android.preference.PreferenceManager;
 
 public class MeasureMe extends Application {
-
+	public static final String MEASUREME_FOLDER = "MeasureMe";
+	
 	// Deliberately not using IoC for this - as this class is where IoC is setup
 	final private Logger logger = LoggerFactory.getLogger(MeasureMe.class);
 

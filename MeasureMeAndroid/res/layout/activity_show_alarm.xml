@@ -22,17 +22,22 @@
 	        android:onClick="onClick"
 	        android:text="@string/dismiss_alarm" />
         
-		</LinearLayout>
+	</LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/layButtonParent"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignLeft="@+id/layAlarmButtons"
-        android:layout_below="@+id/layAlarmButtons"
-        android:layout_marginTop="18dp"
-        android:orientation="vertical" >
+      <ScrollView
+    	android:id="@+id/scrollView1"
+   		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+       	android:layout_alignLeft="@+id/layAlarmButtons"
+       	android:layout_below="@+id/layAlarmButtons">
+          
+    	<LinearLayout
+        	android:id="@+id/layButtonParent"
+        	android:layout_width="match_parent"
+        	android:layout_height="wrap_content"
+        	android:layout_marginTop="18dp"
+        	android:orientation="vertical" >
 
-    </LinearLayout>
-
+    	</LinearLayout>
+	</ScrollView>
 </RelativeLayout>

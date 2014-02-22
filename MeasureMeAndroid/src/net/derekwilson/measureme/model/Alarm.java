@@ -12,11 +12,16 @@ public class Alarm {
 	private Interval interval;
 	private boolean active;
 	private List<Measurement> measurements;
+	private long daymask;
+	private long hourmask;
 
 	public Alarm(Calendar currentTime) {
 		this.starttime = currentTime;
 		measurements = new ArrayList<Measurement>();
 		this.interval = new Interval(1,Interval.STRIDE_DAY);
+
+		this.daymask = 0x07F;			// allow every day
+		this.hourmask = 0x0FFFFFF;		// allow every hour
 	}
 	
 	public long getId() {
@@ -82,7 +87,23 @@ public class Alarm {
 		}
 		return returnValue;
 	}
-	
+
+	public long getDayMask() {
+		return daymask;
+	}
+
+	public void setDayMask(long daymask) {
+		this.daymask = daymask;
+	}
+
+	public long getHourMask() {
+		return hourmask;
+	}
+
+	public void setHourMask(long hourmask) {
+		this.hourmask = hourmask;
+	}
+
 	// Will be used by the ArrayAdapter in the ListView
 	@Override
 	public String toString() {

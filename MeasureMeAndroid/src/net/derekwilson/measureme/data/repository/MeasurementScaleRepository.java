@@ -8,6 +8,7 @@ import android.database.Cursor;
 
 import com.google.inject.Inject;
 
+import net.derekwilson.measureme.data.interfaces.IMeasurementScaleRepository;
 import net.derekwilson.measureme.data.schema.AlarmTable;
 import net.derekwilson.measureme.data.schema.MeasurementScaleTable;
 import net.derekwilson.measureme.logging.ILoggerFactory;
