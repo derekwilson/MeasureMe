@@ -28,8 +28,13 @@
     </PreferenceCategory>    
 
 	<PreferenceCategory android:title="About">
-		<Preference android:title="Open-source licenses" 
-		    		android:summary="License details for open source software">
+
+		<Preference 
+		    android:key="prefs_version"
+			android:title="Build Version" />
+	    
+	   	<Preference android:title="Open-source licenses" 
+			android:summary="License details for open source software">
 			<intent
 					android:action="android.intent.action.VIEW"
 					android:targetPackage="net.derekwilson.measureme"
@@ -37,10 +42,6 @@
 			/>
 		</Preference>
 
-		<Preference 
-		    android:key="prefs_version"
-			android:title="Build Version" />
-		
 	</PreferenceCategory>    
 	    		
 	

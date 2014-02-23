@@ -40,7 +40,7 @@
         </activity>
         <activity
             android:name=".activity.showAlarm.ShowAlarmActivity"
-            android:launchMode="singleTask"
+            android:launchMode="singleTop"
             android:label="@string/title_activity_show_alarm" >
         </activity>
         <activity

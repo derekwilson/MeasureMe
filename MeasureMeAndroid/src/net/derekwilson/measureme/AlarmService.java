@@ -1,5 +1,7 @@
 package net.derekwilson.measureme;
 
+import java.sql.Date;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -110,7 +112,10 @@ public class AlarmService extends RoboIntentService {
 
 		long trigger = alarm.getNextTriggerMilliseconds(systemTime.getCurrentTime());
     	long interval = alarm.getIntervalMilliseconds();
-		logger.getCurrentApplicationLogger().debug("AlarmService enable: {} start {} interval {}",alarm.getId(),trigger,interval);
+    	
+    	Date triggerTime = new Date(trigger);
+		SimpleDateFormat format = new SimpleDateFormat("dd/MMM/yyyy 'at' HH:mm");
+		logger.getCurrentApplicationLogger().debug("AlarmService enable: {} trigger {} interval {}",alarm.getId(),format.format(triggerTime),interval);
 
 		alarmManager.set(AlarmManager.RTC_WAKEUP, trigger, operation);
 		//alarmManager.setInexactRepeating(AlarmManager.RTC_WAKEUP, trigger, interval, operation);

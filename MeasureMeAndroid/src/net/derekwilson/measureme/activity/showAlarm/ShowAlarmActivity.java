@@ -195,14 +195,13 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		super.onCreate(savedInstanceState);
 		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onCreate()");
 		setContentView(R.layout.activity_show_alarm);
+		Render(ProcessIntent(getIntent()));
 	}
 
     @Override
     protected void onResume() {
         super.onResume();
 		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onResume()");
-
-		Render(ProcessIntent(getIntent()));
     }    
 
     @Override
@@ -240,6 +239,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		
 		// the new alarm is different from the old one we need to rerender
 		setIntent(intent);
+		Render(ProcessIntent(getIntent()));
 	}
 	
 	public void onClick(View view) {
