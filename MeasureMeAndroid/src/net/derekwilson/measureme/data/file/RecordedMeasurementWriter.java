@@ -10,6 +10,7 @@ import com.google.inject.Inject;
 import net.derekwilson.measureme.MeasureMe;
 import net.derekwilson.measureme.data.interfaces.IRecordedMeasurementWriter;
 import net.derekwilson.measureme.logging.ILoggerFactory;
+import net.derekwilson.measureme.model.Measurement;
 import net.derekwilson.measureme.model.RecordedMeasurement;
 
 public class RecordedMeasurementWriter implements IRecordedMeasurementWriter {
@@ -23,8 +24,8 @@ public class RecordedMeasurementWriter implements IRecordedMeasurementWriter {
 		return String.format(Environment.getExternalStorageDirectory() + "/" + MeasureMe.MEASUREME_FOLDER + "/");
 	}
 
-	private String getSaveFile(RecordedMeasurement data){
-		return String.format(getSavePath() + FILE_PREFIX + data.getMeasurement().getId() + data.getMeasurement().getName() + FILE_SUFFIX);
+	public String getFileFullPathname(Measurement measure){
+		return String.format(getSavePath() + FILE_PREFIX + measure.getId() + measure.getName() + FILE_SUFFIX);
 	}
 
 	private boolean prepareSdCard(RecordedMeasurement data) {
@@ -33,9 +34,9 @@ public class RecordedMeasurementWriter implements IRecordedMeasurementWriter {
 			if (!sDir.exists()) {
 				sDir.mkdirs();
 			}
-			File sFile = new File(getSaveFile(data));
+			File sFile = new File(getFileFullPathname(data.getMeasurement()));
 			if (!sFile.exists()) {
-				writeTextFile(getSaveFile(data), data.getHeaders());
+				writeTextFile(getFileFullPathname(data.getMeasurement()), data.getHeaders());
 			}
 		} else {
 			logger.getCurrentApplicationLogger().error("There is no memory card available. This application requires a memory card to store the files on.");
@@ -63,7 +64,7 @@ public class RecordedMeasurementWriter implements IRecordedMeasurementWriter {
 				return false;
 			}
 
-			writeTextFile(getSaveFile(data), data.toString());
+			writeTextFile(getFileFullPathname(data.getMeasurement()), data.toString());
 			return true;
 		}
 	}

@@ -24,4 +24,10 @@
         yourapp:showAsAction="never"
         android:title="@string/action_measureNow"/>
     
+    <item
+        android:id="@+id/action_sendLog"
+        android:orderInCategory="100"
+        yourapp:showAsAction="never"
+        android:title="@string/action_sendLog"/>
+    
 </menu>
