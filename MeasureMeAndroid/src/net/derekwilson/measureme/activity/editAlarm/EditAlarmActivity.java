@@ -4,12 +4,14 @@ import java.io.File;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
 import net.derekwilson.measureme.MeasureMe;
 import net.derekwilson.measureme.R;
+import net.derekwilson.measureme.activity.editAlarm.MultiselectSpinner.MultiselectSpinnerListener;
 import net.derekwilson.measureme.activity.main.MainActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
@@ -24,6 +26,7 @@ import net.derekwilson.measureme.utility.IPreferencesHelper;
 import android.app.DatePickerDialog.OnDateSetListener;
 import android.app.TimePickerDialog.OnTimeSetListener;
 import android.content.Intent;
+import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
 import android.support.v4.app.FragmentManager;
@@ -45,7 +48,7 @@ import com.google.inject.Inject;
 import roboguice.RoboGuice;
 
 //public class EditAlarmActivity extends RoboActionBarActivity implements OnDateSetListener, OnTimeSetListener {
-public class EditAlarmActivity extends ActionBarActivity implements OnDateSetListener, OnTimeSetListener {
+public class EditAlarmActivity extends ActionBarActivity implements OnDateSetListener, OnTimeSetListener, MultiselectSpinnerListener {
 	@Inject
     private ILoggerFactory logger;
 	
@@ -78,6 +81,9 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 	//@InjectView(R.id.spnMeasure)
 	private Spinner measureSpinner;
 
+	//@InjectView(R.id.spnDayMask)
+	private MultiselectSpinner dayMaskSpinner;
+
 	ArrayAdapter<Measurement> measureArrayAdapter;
 	
 	private void HookupControls() {
@@ -90,8 +96,9 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		repeatNumber = (TextView)findViewById(R.id.txtRepeat);
 		repeatSpinner = (Spinner)findViewById(R.id.spnRepeatStride);
 		measureSpinner = (Spinner)findViewById(R.id.spnMeasure);
+		dayMaskSpinner = (MultiselectSpinner)findViewById(R.id.spnDayMask);
 	}
-	
+
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -262,6 +269,15 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		
 		// TODO fix for multiple measurements
 		measureSpinner.setSelection(MeasureIdToPosition(alarm.getMeasurements().get(0).getId()));
+		PopulateMaskSpinners();
+	}
+
+	private void PopulateMaskSpinners() {
+		Resources res = getResources();
+		String[] days = res.getStringArray(R.array.day_mask_array);
+		String[] days_values = res.getStringArray(R.array.day_mask_value_array);
+
+		dayMaskSpinner.setItemsWithValues(Arrays.asList(days), Arrays.asList(days_values), "1,3", "Every day", this);
 	}
 
 	private int MeasureIdToPosition(long id) {
@@ -336,6 +352,12 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 				minute,
 				0);
 		CopyAlarmToLayout();
+	}
+
+	@Override
+	public void onItemsSelected(boolean[] selected) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

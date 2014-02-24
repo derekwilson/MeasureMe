@@ -1,6 +1,6 @@
 <configuration debug="true">
 
-     <property name="LOG_HOME" value="/sdcard/mm" />
+     <property name="LOG_HOME" value="/sdcard/MeasureMe" />
      
 <!-- <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern> -->
 

@@ -67,21 +67,11 @@ public class MeasureMe extends Application {
 		StringBuilder sysInfo = new StringBuilder();
 		sysInfo.append("\n\n")
 		.append("App Version: ")
-		.append(getVersionName(applicationContext))
-		.append('\n')
-		// .append("System Information")
-		// .append('\n')
-		// .append("Device (Brand): ").append(android.os.Build.DISPLAY).append('(').append(android.os.Build.BRAND).append(')')
+		.append(getVersionName(applicationContext)).append('\n')
+		.append("System Information").append('\n')
 		.append("Device model: ").append(android.os.Build.MODEL).append(" (").append(android.os.Build.DISPLAY).append(')').append('\n')
-		.append("OS version: ").append(android.os.Build.VERSION.RELEASE).append(" (").append(android.os.Build.VERSION.INCREMENTAL).append(')')
-		.append('\n').append("UI language: ").append(Locale.getDefault().getLanguage()).append('\n')
-		.append("Model (Product): ").append(android.os.Build.MODEL).append('(').append(android.os.Build.PRODUCT).append(')')
-		.append("Model: ")
-		.append(android.os.Build.MODEL)
-		.append('\n').append("Manufacturer: ")
-		.append(android.os.Build.MANUFACTURER)
-		.append('\n')
-		.append("Screen Resolution: ").append(android.os.Build.MODEL).append('(').append(android.os.Build.PRODUCT).append(')');
+		.append("OS version: ").append(android.os.Build.VERSION.RELEASE).append(" (").append(android.os.Build.VERSION.INCREMENTAL).append(')').append('\n')
+		.append("UI language: ").append(Locale.getDefault().getLanguage()).append('\n');
 		return sysInfo.toString();
 	}
 }
