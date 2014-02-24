@@ -4,6 +4,7 @@ import roboguice.activity.RoboPreferenceActivity;
 
 import com.google.inject.Inject;
 
+import net.derekwilson.measureme.MeasureMe;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
@@ -33,17 +34,7 @@ public class SettingsActivity extends RoboPreferenceActivity implements OnShared
 	    super.onCreate(savedInstanceState);       
 	    addPreferencesFromResource(R.xml.activity_settings);
 
-        String versionName;
-        final PackageManager packageManager = getApplicationContext().getPackageManager();
-        if (packageManager != null) {
-            try {
-                PackageInfo packageInfo = packageManager.getPackageInfo(getApplicationContext().getPackageName(), 0);
-                versionName = packageInfo.versionName;
-            } catch (PackageManager.NameNotFoundException e) {
-                versionName = null;
-            }
-    	    findPreference(PreferencesHelper.PREFS_VERSION).setSummary("Version " + versionName);
-        }
+	    findPreference(PreferencesHelper.PREFS_VERSION).setSummary("Version " + MeasureMe.getVersionName(getApplicationContext()));
 	}
 
 	@Override

@@ -6,7 +6,9 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 
+import net.derekwilson.measureme.MeasureMe;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.main.MainActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
@@ -203,6 +205,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 					sharingIntent.setType("vnd.android.cursor.dir/email");
 					sharingIntent.putExtra(Intent.EXTRA_STREAM, fileURI);
 					sharingIntent.putExtra(Intent.EXTRA_SUBJECT, "MeasureMe Log Recording - " + selectedMeasurement.getName());
+					sharingIntent.putExtra(Intent.EXTRA_TEXT, MeasureMe.getSystemInformation(getApplicationContext()));
 					startActivity(Intent.createChooser(sharingIntent, "Send email"));
 				}
 				break;
@@ -210,7 +213,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		}
 		return super.onOptionsItemSelected(item);
 	}
-	  
+
 	private void DeleteAlarm(final long id)
 	{
 		alarmRepo.executeInOpenContext(new IRepositoryAction () {

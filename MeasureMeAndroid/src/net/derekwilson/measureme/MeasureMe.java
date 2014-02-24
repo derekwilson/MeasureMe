@@ -1,5 +1,7 @@
 package net.derekwilson.measureme;
 
+import java.util.Locale;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -8,7 +10,11 @@ import roboguice.RoboGuice;
 import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
 import net.derekwilson.measureme.ioc.IoCModule;
 import net.derekwilson.measureme.logging.SlfLoggerFactory;
+import net.derekwilson.measureme.utility.PreferencesHelper;
 import android.app.Application;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.preference.PreferenceManager;
 
 public class MeasureMe extends Application {
@@ -40,6 +46,43 @@ public class MeasureMe extends Application {
 
 	public static MeasureMeDatabaseHelper getDatabaseHelper() {
 		return _dbHelper;
+	}
+
+	public static String getVersionName(Context applicationContext) {
+	    String versionName;
+	    final PackageManager packageManager = applicationContext.getPackageManager();
+	    if (packageManager != null) {
+	        try {
+	            PackageInfo packageInfo = packageManager.getPackageInfo(applicationContext.getPackageName(), 0);
+	            versionName = packageInfo.versionName;
+	        } catch (PackageManager.NameNotFoundException e) {
+	            versionName = "UNKNOWN";
+	        }
+	        return versionName;
+	    }
+	    return "UNKNOWN";
+	}
+	
+	public static String getSystemInformation(Context applicationContext) {
+		StringBuilder sysInfo = new StringBuilder();
+		sysInfo.append("\n\n")
+		.append("App Version: ")
+		.append(getVersionName(applicationContext))
+		.append('\n')
+		// .append("System Information")
+		// .append('\n')
+		// .append("Device (Brand): ").append(android.os.Build.DISPLAY).append('(').append(android.os.Build.BRAND).append(')')
+		.append("Device model: ").append(android.os.Build.MODEL).append(" (").append(android.os.Build.DISPLAY).append(')').append('\n')
+		.append("OS version: ").append(android.os.Build.VERSION.RELEASE).append(" (").append(android.os.Build.VERSION.INCREMENTAL).append(')')
+		.append('\n').append("UI language: ").append(Locale.getDefault().getLanguage()).append('\n')
+		.append("Model (Product): ").append(android.os.Build.MODEL).append('(').append(android.os.Build.PRODUCT).append(')')
+		.append("Model: ")
+		.append(android.os.Build.MODEL)
+		.append('\n').append("Manufacturer: ")
+		.append(android.os.Build.MANUFACTURER)
+		.append('\n')
+		.append("Screen Resolution: ").append(android.os.Build.MODEL).append('(').append(android.os.Build.PRODUCT).append(')');
+		return sysInfo.toString();
 	}
 }
 
