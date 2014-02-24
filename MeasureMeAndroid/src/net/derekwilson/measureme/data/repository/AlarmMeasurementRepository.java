@@ -21,9 +21,6 @@ import net.derekwilson.measureme.model.Measurement;
 public class AlarmMeasurementRepository  extends BaseRepository implements IAlarmMeasurementRepository {
 
 	@Inject
-    private ILoggerFactory logger;
-
-	@Inject
     private IMeasurementRepository measurementRepo;
 
 	private String[] allColumns = {
@@ -42,9 +39,9 @@ public class AlarmMeasurementRepository  extends BaseRepository implements IAlar
 		values.put(AlarmMeasurementTable.COLUMN_ALARM_ID, alarmId);
 		values.put(AlarmMeasurementTable.COLUMN_MEASUREMENT_ID, measurementId);
 		
-		long insertId = database.insert(AlarmMeasurementTable.TABLE_ALARM_MEASUREMENT, null,values);
+		long insertId = getDatabase().insert(AlarmMeasurementTable.TABLE_ALARM_MEASUREMENT, null,values);
 
-		logger.getCurrentApplicationLogger().debug("Alarm measure created with id {}.", insertId);
+		_logger.getCurrentApplicationLogger().debug("Alarm measure created with id {}.", insertId);
 
 		return insertId;
 	}
@@ -53,7 +50,7 @@ public class AlarmMeasurementRepository  extends BaseRepository implements IAlar
 	public List<Measurement> getByAlarmId(long id, boolean getScale) {
 		List<Measurement> measurements = new ArrayList<Measurement>();
 
-		Cursor cursor = database.query(AlarmMeasurementTable.TABLE_ALARM_MEASUREMENT, allColumns, AlarmMeasurementTable.COLUMN_ALARM_ID + " = " + id, null, null, null, null);
+		Cursor cursor = getDatabase().query(AlarmMeasurementTable.TABLE_ALARM_MEASUREMENT, allColumns, AlarmMeasurementTable.COLUMN_ALARM_ID + " = " + id, null, null, null, null);
 
 		try {
 			cursor.moveToFirst();
@@ -76,13 +73,13 @@ public class AlarmMeasurementRepository  extends BaseRepository implements IAlar
 
 	@Override
 	public void deleteByAlarmId(long id) {
-		int deleted = database.delete(AlarmMeasurementTable.TABLE_ALARM_MEASUREMENT, AlarmMeasurementTable.COLUMN_ALARM_ID + " = " + id, null);
-		logger.getCurrentApplicationLogger().debug("Alarms Meaurements deleted with alarm id {}, {} rows deleted.", id, deleted);
+		int deleted = getDatabase().delete(AlarmMeasurementTable.TABLE_ALARM_MEASUREMENT, AlarmMeasurementTable.COLUMN_ALARM_ID + " = " + id, null);
+		_logger.getCurrentApplicationLogger().debug("Alarms Meaurements deleted with alarm id {}, {} rows deleted.", id, deleted);
 	}
 
 	@Override
 	public void deleteAll() {
-		logger.getCurrentApplicationLogger().debug("Delete all alarm measures.");
-		database.delete(AlarmMeasurementTable.TABLE_ALARM_MEASUREMENT, null, null);
+		_logger.getCurrentApplicationLogger().debug("Delete all alarm measures.");
+		getDatabase().delete(AlarmMeasurementTable.TABLE_ALARM_MEASUREMENT, null, null);
 	}
 }

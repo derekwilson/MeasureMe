@@ -17,9 +17,6 @@ import net.derekwilson.measureme.model.MeasurementScaleValue;
 
 public class MeasurementScaleRepository extends BaseRepository implements IMeasurementScaleRepository {
 
-	@Inject
-    private ILoggerFactory logger;
-
 	private String[] allColumns = {
 			MeasurementScaleTable.COLUMN_ID,
 			MeasurementScaleTable.COLUMN_DISPLAY,
@@ -65,7 +62,7 @@ public class MeasurementScaleRepository extends BaseRepository implements IMeasu
 	@Override
 	public MeasurementScaleValue getById(long id) {
 		MeasurementScaleValue scaleValue = null;
-		Cursor cursor = database.query(MeasurementScaleTable.TABLE_MEASUREMENT_SCALE, allColumns, MeasurementScaleTable.COLUMN_ID + " = " + id, null, null, null, null);
+		Cursor cursor = getDatabase().query(MeasurementScaleTable.TABLE_MEASUREMENT_SCALE, allColumns, MeasurementScaleTable.COLUMN_ID + " = " + id, null, null, null, null);
 		try {
 			cursor.moveToFirst();
 			scaleValue = cursorToScaleValue(cursor);
@@ -87,7 +84,7 @@ public class MeasurementScaleRepository extends BaseRepository implements IMeasu
 	@Override
 	public List<MeasurementScaleValue> getByMeasurementId(long id) {
 		List<MeasurementScaleValue> scaleValues = new ArrayList<MeasurementScaleValue>();
-		Cursor cursor = database.query(MeasurementScaleTable.TABLE_MEASUREMENT_SCALE, allColumns, MeasurementScaleTable.COLUMN_MEASUREMENT_ID + " = " + id, null, null, null, null);
+		Cursor cursor = getDatabase().query(MeasurementScaleTable.TABLE_MEASUREMENT_SCALE, allColumns, MeasurementScaleTable.COLUMN_MEASUREMENT_ID + " = " + id, null, null, null, null);
 		try {
 			cursor.moveToFirst();
 			while (!cursor.isAfterLast()) {

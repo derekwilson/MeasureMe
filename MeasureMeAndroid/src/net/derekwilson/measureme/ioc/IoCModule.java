@@ -6,14 +6,12 @@ import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
 import net.derekwilson.measureme.data.interfaces.IMeasurementRepository;
 import net.derekwilson.measureme.data.interfaces.IMeasurementScaleRepository;
 import net.derekwilson.measureme.data.interfaces.IRecordedMeasurementWriter;
-import net.derekwilson.measureme.data.interfaces.IRepository;
 import net.derekwilson.measureme.data.repository.AlarmMeasurementRepository;
 import net.derekwilson.measureme.data.repository.AlarmRepository;
 import net.derekwilson.measureme.data.repository.MeasurementRepository;
 import net.derekwilson.measureme.data.repository.MeasurementScaleRepository;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.logging.SlfLoggerFactory;
-import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
 import net.derekwilson.measureme.utility.ISystemTime;
 import net.derekwilson.measureme.utility.PreferencesHelper;
@@ -21,7 +19,6 @@ import net.derekwilson.measureme.utility.SystemTime;
 
 import com.google.inject.Binder;
 import com.google.inject.Module;
-import com.google.inject.TypeLiteral;
 
 public class IoCModule implements Module {
     @Override

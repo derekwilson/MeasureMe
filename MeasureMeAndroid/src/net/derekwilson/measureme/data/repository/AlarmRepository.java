@@ -21,9 +21,6 @@ import android.database.Cursor;
 public class AlarmRepository extends BaseRepository implements IAlarmRepository {
 	
 	@Inject
-    private ILoggerFactory logger;
-
-	@Inject
     private ISystemTime systemTime;
 
 	@Inject
@@ -48,19 +45,19 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 		ContentValues values = alarmToContentValues(newItem);
 		
 		// TODO need a transaction
-		long insertId = database.insert(AlarmTable.TABLE_ALARM, null,values);
+		long insertId = getDatabase().insert(AlarmTable.TABLE_ALARM, null,values);
 		for(Measurement measure : newItem.getMeasurements()){
 			alarmMeasurementRepo.create(insertId, measure.getId());
 		}
 
-		logger.getCurrentApplicationLogger().debug("Alarms created with id {}.", insertId);
+		_logger.getCurrentApplicationLogger().debug("Alarms created with id {}.", insertId);
 		return(getById(insertId));
 	}
 
 	public Alarm update(Alarm item) {
 		ContentValues values = alarmToContentValues(item);
-		logger.getCurrentApplicationLogger().debug("Alarms updated with id {}.", item.getId());
-	    database.update(AlarmTable.TABLE_ALARM, values, AlarmTable.COLUMN_ID + " = " + item.getId(), null);
+		_logger.getCurrentApplicationLogger().debug("Alarms updated with id {}.", item.getId());
+		getDatabase().update(AlarmTable.TABLE_ALARM, values, AlarmTable.COLUMN_ID + " = " + item.getId(), null);
 		return(getById(item.getId()));
 	}
 
@@ -69,8 +66,8 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 		// TODO need a transaction
 		alarmMeasurementRepo.deleteByAlarmId(item.getId());
 		ContentValues values = alarmToContentValues(item);
-		logger.getCurrentApplicationLogger().debug("Alarms updated with id {}.", item.getId());
-	    database.update(AlarmTable.TABLE_ALARM, values, AlarmTable.COLUMN_ID + " = " + item.getId(), null);
+		_logger.getCurrentApplicationLogger().debug("Alarms updated with id {}.", item.getId());
+		getDatabase().update(AlarmTable.TABLE_ALARM, values, AlarmTable.COLUMN_ID + " = " + item.getId(), null);
 		for(Measurement measure : item.getMeasurements()){
 			alarmMeasurementRepo.create(item.getId(), measure.getId());
 		}
@@ -84,18 +81,18 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 	}
 
 	public void deleteById(long id) {
-		logger.getCurrentApplicationLogger().debug("Alarms deleted with id {}.", id);
+		_logger.getCurrentApplicationLogger().debug("Alarms deleted with id {}.", id);
 
 		// TODO need a transaction
 		alarmMeasurementRepo.deleteByAlarmId(id);
-		database.delete(AlarmTable.TABLE_ALARM, AlarmTable.COLUMN_ID + " = " + id, null);
+		getDatabase().delete(AlarmTable.TABLE_ALARM, AlarmTable.COLUMN_ID + " = " + id, null);
 	}
 
 	public void deleteAll() {
-		logger.getCurrentApplicationLogger().debug("Delete all alarms.");
+		_logger.getCurrentApplicationLogger().debug("Delete all alarms.");
 
 		alarmMeasurementRepo.deleteAll();
-		database.delete(AlarmTable.TABLE_ALARM, null, null);
+		getDatabase().delete(AlarmTable.TABLE_ALARM, null, null);
 	}
 
 	@Override
@@ -106,7 +103,7 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 
 	public Alarm getById(long id, boolean getScale) {
 		Alarm alarm = null;
-		Cursor cursor = database.query(AlarmTable.TABLE_ALARM, allColumns, AlarmTable.COLUMN_ID + " = " + id, null, null, null, null);
+		Cursor cursor = getDatabase().query(AlarmTable.TABLE_ALARM, allColumns, AlarmTable.COLUMN_ID + " = " + id, null, null, null, null);
 		try {
 			cursor.moveToFirst();
 			alarm = cursorToAlarm(cursor);
@@ -130,7 +127,7 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 	public List<Alarm> getAll(boolean getScales) {
 		List<Alarm> alarms = new ArrayList<Alarm>();
 
-		Cursor cursor = database.query(AlarmTable.TABLE_ALARM, allColumns, null, null, null, null, null);
+		Cursor cursor = getDatabase().query(AlarmTable.TABLE_ALARM, allColumns, null, null, null, null, null);
 
 		try {
 			cursor.moveToFirst();
@@ -144,7 +141,7 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 					alarms.add(alarm);
 				}
 				else {
-					logger.getCurrentApplicationLogger().warn("Cannot find the measures for an alarm id {}.", alarm.getId());
+					_logger.getCurrentApplicationLogger().warn("Cannot find the measures for an alarm id {}.", alarm.getId());
 				}
 				cursor.moveToNext();
 			}

@@ -1,27 +1,32 @@
 package net.derekwilson.measureme.data;
 
+import org.slf4j.Logger;
+
 import com.google.inject.Inject;
 
+import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
 import net.derekwilson.measureme.data.schema.AlarmMeasurementTable;
 import net.derekwilson.measureme.data.schema.AlarmTable;
 import net.derekwilson.measureme.data.schema.MeasurementScaleTable;
 import net.derekwilson.measureme.data.schema.MeasurementTable;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import android.content.Context;
+import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
-	@Inject
-    private ILoggerFactory logger;
+    private ILoggerFactory _logger;
+
+	protected SQLiteDatabase _database;
 
 	private static final String DATABASE_NAME = "measureme.db";
 	private static final int DATABASE_VERSION = 8;
 
-	@Inject
-	public MeasureMeDatabaseHelper(Context context) {
+	public MeasureMeDatabaseHelper(Context context, ILoggerFactory logger) {
 	    super(context, DATABASE_NAME, null, DATABASE_VERSION);
-	  }
+		_logger = logger;
+	}
 
 	private void initialiseData(SQLiteDatabase database) {
 		MeasurementTable.onInitialiseData(database);
@@ -30,7 +35,7 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	
 	@Override
 	public void onCreate(SQLiteDatabase database) {
-		logger.getCurrentApplicationLogger().debug("Creating database");
+		_logger.getCurrentApplicationLogger().debug("Creating database");
 		AlarmTable.onCreate(database);
 		MeasurementTable.onCreate(database);
 		MeasurementScaleTable.onCreate(database);
@@ -41,7 +46,7 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	
 	@Override
 	public void onUpgrade(SQLiteDatabase database, int oldVersion, int newVersion) {
-		logger.getCurrentApplicationLogger().debug("Upgrading database from version {} to {}", oldVersion, newVersion);
+		_logger.getCurrentApplicationLogger().debug("Upgrading database from version {} to {}", oldVersion, newVersion);
 		AlarmMeasurementTable.onUpgrade(database, oldVersion, newVersion);
 		MeasurementScaleTable.onUpgrade(database, oldVersion, newVersion);
 		MeasurementTable.onUpgrade(database, oldVersion, newVersion);
@@ -49,4 +54,42 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 
 		initialiseData(database);
 	}
+	
+	public SQLiteDatabase getDatabase() {
+		return _database;
+	}
+	
+	public SQLiteDatabase open() throws SQLException {
+		_database = getWritableDatabase();
+		//database.setForeignKeyConstraintsEnabled(true); 
+		if (!_database.isReadOnly()) {
+			// Enable foreign key constraints
+			_database.execSQL("PRAGMA foreign_keys=ON;");
+		}
+		return _database;
+	}
+
+	public void close() {
+		_database.close();
+	}
+
+	// lack of generic delegates means that this function must be declared here rather than in the base class
+	public void executeInOpenContext(IRepositoryAction action) {
+		synchronized (this) {
+			try {
+				_logger.getCurrentApplicationLogger().debug("DB opened");
+				open();
+			    action.execute();
+			}
+			catch (Exception e) {
+				_logger.getCurrentApplicationLogger().error("DB Error ", e);
+			}
+			finally {
+				close();
+				_logger.getCurrentApplicationLogger().debug("DB closed");
+			}
+		}
+	}
+
+	
 }

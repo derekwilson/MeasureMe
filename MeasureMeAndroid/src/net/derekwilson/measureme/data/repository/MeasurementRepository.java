@@ -20,9 +20,6 @@ import net.derekwilson.measureme.model.MeasurementScaleValue;
 public class MeasurementRepository extends BaseRepository implements IMeasurementRepository {
 
 	@Inject
-    private ILoggerFactory logger;
-
-	@Inject
     private IMeasurementScaleRepository measurementScaleRepo;
 
 	private String[] allColumns = {
@@ -70,7 +67,7 @@ public class MeasurementRepository extends BaseRepository implements IMeasuremen
 	@Override
 	public Measurement getById(long id, boolean getScale) {
 		Measurement measurement = null;
-		Cursor cursor = database.query(MeasurementTable.TABLE_MEASUREMENT, allColumns, MeasurementTable.COLUMN_ID + " = " + id, null, null, null, null);
+		Cursor cursor = getDatabase().query(MeasurementTable.TABLE_MEASUREMENT, allColumns, MeasurementTable.COLUMN_ID + " = " + id, null, null, null, null);
 		try {
 			cursor.moveToFirst();
 			measurement = cursorToMeasurement(cursor);
@@ -97,7 +94,7 @@ public class MeasurementRepository extends BaseRepository implements IMeasuremen
 	public List<Measurement> getAll() {
 		List<Measurement> measures = new ArrayList<Measurement>();
 
-		Cursor cursor = database.query(MeasurementTable.TABLE_MEASUREMENT, allColumns, null, null, null, null, null);
+		Cursor cursor = getDatabase().query(MeasurementTable.TABLE_MEASUREMENT, allColumns, null, null, null, null, null);
 
 		try {
 			cursor.moveToFirst();
