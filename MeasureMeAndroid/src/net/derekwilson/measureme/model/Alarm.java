@@ -1,5 +1,6 @@
 package net.derekwilson.measureme.model;
 
+import java.sql.Date;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -88,6 +89,13 @@ public class Alarm {
 		return returnValue;
 	}
 
+	public String getNextTriggerTimeFormatted(Calendar currentTime) {
+		long trigger = getNextTriggerMilliseconds(currentTime);
+    	Date triggerTime = new Date(trigger);
+		SimpleDateFormat format = new SimpleDateFormat("EEE dd MMM 'at' HH:mm");
+		return format.format(triggerTime);
+	}
+
 	public long getDayMask() {
 		return daymask;
 	}
@@ -96,6 +104,25 @@ public class Alarm {
 		this.daymask = daymask;
 	}
 
+	public String getDayMaskAsValueString(String[] value) {
+		long mask = 0x01;
+		boolean first = true;
+		StringBuilder retValue = new StringBuilder();
+		for (int position=0; position<value.length; position++) {
+			if ((mask & daymask) != 0x00) {
+				if (first) {
+					first = false;
+				}
+				else {
+					retValue.append(",");
+				}
+				retValue.append(value[position]);
+			}
+			mask = mask << 1;
+		}
+		return retValue.toString();
+	}
+	
 	public long getHourMask() {
 		return hourmask;
 	}

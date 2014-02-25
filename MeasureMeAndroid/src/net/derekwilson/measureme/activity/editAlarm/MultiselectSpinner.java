@@ -38,6 +38,15 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 	}
 
 	public void onCancel(DialogInterface dialog) {
+		// nothing
+	}
+
+	private void onOk() {
+		UpdateSelection();
+		listener.onItemsSelected(this,selected);
+	}
+	
+	private void UpdateSelection() {
 		// refresh text on spinner
 		StringBuffer spinnerBuffer = new StringBuffer();
 		boolean someUnselected = false;
@@ -61,9 +70,8 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 				android.R.layout.simple_spinner_item,
 				new String[] { spinnerText });
 		setAdapter(adapter);
-		listener.onItemsSelected(selected);
 	}
-
+	
 	@Override
 	public boolean performClick() {
 		AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
@@ -73,7 +81,7 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 	
 				@Override
 				public void onClick(DialogInterface dialog, int which) {
-					dialog.cancel();
+					onOk();
 				}
 			});
 		builder.setOnCancelListener(this);
@@ -139,6 +147,6 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 	}
 
 	public interface MultiselectSpinnerListener {
-		public void onItemsSelected(boolean[] selected);
+		public void onItemsSelected(MultiselectSpinner control, boolean[] selected);
 	}
 }

@@ -113,9 +113,7 @@ public class AlarmService extends RoboIntentService {
 		long trigger = alarm.getNextTriggerMilliseconds(systemTime.getCurrentTime());
     	long interval = alarm.getIntervalMilliseconds();
     	
-    	Date triggerTime = new Date(trigger);
-		SimpleDateFormat format = new SimpleDateFormat("dd/MMM/yyyy 'at' HH:mm");
-		logger.getCurrentApplicationLogger().debug("AlarmService enable: {} trigger {} interval {}",alarm.getId(),format.format(triggerTime),interval);
+		logger.getCurrentApplicationLogger().debug("AlarmService enable: {} trigger {} interval {}",alarm.getId(),alarm.getNextTriggerTimeFormatted(systemTime.getCurrentTime()),interval);
 
 		alarmManager.set(AlarmManager.RTC_WAKEUP, trigger, operation);
 		//alarmManager.setInexactRepeating(AlarmManager.RTC_WAKEUP, trigger, interval, operation);

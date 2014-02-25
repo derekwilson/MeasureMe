@@ -276,8 +276,8 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		Resources res = getResources();
 		String[] days = res.getStringArray(R.array.day_mask_array);
 		String[] days_values = res.getStringArray(R.array.day_mask_value_array);
-
-		dayMaskSpinner.setItemsWithValues(Arrays.asList(days), Arrays.asList(days_values), "1,3", "Every day", this);
+		String selectedValues = alarm.getDayMaskAsValueString(days_values);
+		dayMaskSpinner.setItemsWithValues(Arrays.asList(days), Arrays.asList(days_values), selectedValues, "Every day", this);
 	}
 
 	private int MeasureIdToPosition(long id) {
@@ -330,6 +330,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 	
 	@Override
     public void onDateSet(DatePicker view, int year, int monthOfYear,int dayOfMonth) {
+		CopyLayoutToAlarm();
 		Calendar cal = alarm.getStartTime();
 		cal.set(
 				year,
@@ -343,6 +344,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 
 	@Override
 	public void onTimeSet(TimePicker view, int hour, int minute) {
+		CopyLayoutToAlarm();
 		Calendar cal = alarm.getStartTime();
 		cal.set(
 				cal.get(Calendar.YEAR),
@@ -355,9 +357,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 	}
 
 	@Override
-	public void onItemsSelected(boolean[] selected) {
-		// TODO Auto-generated method stub
-		
+	public void onItemsSelected(MultiselectSpinner control, boolean[] selected) {
+		logger.getCurrentApplicationLogger().debug("onItemsSelected {} {}", control.getId(),R.id.spnDayMask);
 	}
-
 }
