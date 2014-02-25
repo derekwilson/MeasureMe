@@ -7,10 +7,10 @@ public interface IPreferencesHelper {
 	void RefreshAllAlarmsInAlarmManager();
 	void SetupAlarmInAlarmManager(long alarmId);
 	void SetupAlarmInAlarmManager(long alarmId, boolean enabled);
-	Uri GetRingtone();
-	boolean GetAlarmsEnabled();
-	boolean GetAlarmSoundEnabled();
-	boolean GetAlarmVibrateEnabled();
+	Uri getRingtone();
+	boolean getAlarmsEnabled();
+	boolean getAlarmSoundEnabled();
+	boolean getAlarmVibrateEnabled();
 	void AlarmVibrate();
-	Ringtone GetAlarmSound(boolean ignoreEnabled);
+	Ringtone getAlarmSound(boolean ignoreEnabled);
 }

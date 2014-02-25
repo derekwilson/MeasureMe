@@ -23,7 +23,7 @@
 			<maxFileSize>500KB</maxFileSize>
 		</triggeringPolicy>
 		<encoder>
-			<pattern>%d{HH:mm:ss.SSS} %t %r %logger{15} - %msg%n</pattern>
+			<pattern>%date{yyyy-MMM-dd HH:mm:ss.SSS} %t %r %logger{15} - %msg%n</pattern>
 		</encoder>
 	</appender>
 

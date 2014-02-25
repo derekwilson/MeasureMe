@@ -49,7 +49,7 @@ public class AlarmReceiver extends RoboBroadcastReceiver {
 
 	private void resetAlarm(long id) {
 		// if alarms are not enabled then there is no need to set them up again as we are using one shots
-		if (preferences.GetAlarmsEnabled()) {
+		if (preferences.getAlarmsEnabled()) {
 			preferences.SetupAlarmInAlarmManager(id,true);
 		}
 	}

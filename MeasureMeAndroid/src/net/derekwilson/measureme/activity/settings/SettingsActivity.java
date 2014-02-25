@@ -45,7 +45,7 @@ public class SettingsActivity extends RoboPreferenceActivity implements OnShared
         // A patch to overcome OnSharedPreferenceChange not being called by RingtonePreference bug 
         RingtonePreference pref = (RingtonePreference) findPreference(PreferencesHelper.PREFS_RINGTONE);
         pref.setOnPreferenceChangeListener(this);
-        updateRingtoneDisplay(pref, preferences.GetAlarmSound(true));
+        updateRingtoneDisplay(pref, preferences.getAlarmSound(true));
 	}
  
     @Override

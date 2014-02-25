@@ -101,16 +101,32 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 	}
 
+	private void KillAlarmInManager(long id) {
+		// we need to remove the pending intent so the broken alarms stops ringing
+    	Intent operation = new Intent(this, AlarmService.class);
+    	operation.putExtra("alarmId",id);
+    	operation.setAction(AlarmService.CANCEL);
+        startService(operation);
+	}
+	
 	private void RenderAlarm(final long id) {
+
+		if (!preferences.getAlarmsEnabled()) {
+			// belt and braces 
+			// for some reason the alarm has been triggered despite them being switched off
+	        logger.getCurrentApplicationLogger().warn("ShowAlarmActivity alarm triggered when they are off id {}", id);
+	        KillAlarmInManager(id);
+	        // ignore alarm
+			finish();
+			return;
+		}
+
 		LoadAlarm(id);
+
 		if (_alarm == null) {
 	        logger.getCurrentApplicationLogger().debug("ShowAlarmActivity cannot find alarm with id {}", id);
 
-			// we need to remove the pending intent so the broken alarms stops ringing
-	    	Intent operation = new Intent(this, AlarmService.class);
-	    	operation.putExtra("alarmId",id);
-	    	operation.setAction(AlarmService.CANCEL);
-	        startService(operation);
+	        KillAlarmInManager(id);
 
 			// if the alarm data is damaged in the DB lets try and delete it
 			alarmRepo.executeInOpenContext(new IRepositoryAction () {
@@ -151,7 +167,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 	}
 
 	private void RenderNonvisualPrompt() {
-		_ringtone = preferences.GetAlarmSound(false);
+		_ringtone = preferences.getAlarmSound(false);
 		if (_ringtone != null) {
 			_ringtone.play();
 		}

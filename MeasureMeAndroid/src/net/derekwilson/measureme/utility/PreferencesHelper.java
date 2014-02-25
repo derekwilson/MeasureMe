@@ -43,14 +43,14 @@ public class PreferencesHelper implements IPreferencesHelper {
 	}
 
 	public void RefreshAllAlarmsInAlarmManager() {
-		boolean alarmsEnabled = GetAlarmsEnabled();
+		boolean alarmsEnabled = getAlarmsEnabled();
 		logger.getCurrentApplicationLogger().debug("Prefs: Alarms enabled {}",alarmsEnabled);
 
 		SetupAlarmInAlarmManager((long)-1,alarmsEnabled);
 	}
 	
 	public void SetupAlarmInAlarmManager(long alarmId) {
-		boolean alarmsEnabled = GetAlarmsEnabled();
+		boolean alarmsEnabled = getAlarmsEnabled();
 		SetupAlarmInAlarmManager(alarmId,alarmsEnabled);
 	}
 	
@@ -65,32 +65,32 @@ public class PreferencesHelper implements IPreferencesHelper {
         context.startService(operation);
 	}
 	
-	public boolean GetAlarmsEnabled() {
+	public boolean getAlarmsEnabled() {
         return sharedPrefs.getBoolean(PREFS_ALARMS_ENABLED,true);
     }     
 
-	public boolean GetAlarmSoundEnabled() {
+	public boolean getAlarmSoundEnabled() {
         return sharedPrefs.getBoolean(PREFS_ALARM_SOUND_ENABLED,true);
     }     
 
-	public boolean GetAlarmVibrateEnabled() {
+	public boolean getAlarmVibrateEnabled() {
         return sharedPrefs.getBoolean(PREFS_ALARM_VIBRATE_ENABLED,true);
     }
 
 	public void AlarmVibrate() {
-		if (GetAlarmVibrateEnabled()) {
+		if (getAlarmVibrateEnabled()) {
 			vibrator.vibrate(1000);
 		}
 	}
 
-	public Uri GetRingtone() {
+	public Uri getRingtone() {
 		String strRingtonePreference = sharedPrefs.getString(PREFS_RINGTONE, "DEFAULT_SOUND");        
 		return Uri.parse(strRingtonePreference);
 	}
 	
-	public Ringtone GetAlarmSound(boolean ignoreEnabled) {
-		if (GetAlarmSoundEnabled() || ignoreEnabled) {
-			Uri notification = GetRingtone();
+	public Ringtone getAlarmSound(boolean ignoreEnabled) {
+		if (getAlarmSoundEnabled() || ignoreEnabled) {
+			Uri notification = getRingtone();
 			if (notification == null) {
 				notification = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
 			}
