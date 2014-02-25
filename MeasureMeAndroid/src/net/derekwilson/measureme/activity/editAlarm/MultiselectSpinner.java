@@ -1,5 +1,6 @@
 package net.derekwilson.measureme.activity.editAlarm;
 
+import java.util.Arrays;
 import java.util.List;
 
 import android.app.AlertDialog;
@@ -14,6 +15,7 @@ import android.widget.Spinner;
 public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickListener, OnCancelListener {
 
 	private List<String> items;
+	private boolean[] selected_initial;
 	private boolean[] selected;
 	private String defaultText;
 	private MultiselectSpinnerListener listener;
@@ -38,15 +40,19 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 	}
 
 	public void onCancel(DialogInterface dialog) {
-		// nothing
+		// restore the original position or the new position if OK was pressed
+		System.arraycopy(selected_initial, 0, selected, 0, selected.length);
 	}
 
 	private void onOk() {
-		UpdateSelection();
+		// update our state
+		System.arraycopy(selected, 0, selected_initial, 0, selected_initial.length);
+		UpdateSelectionFromLayout();
 		listener.onItemsSelected(this,selected);
 	}
 	
-	private void UpdateSelection() {
+	private void UpdateSelectionFromLayout() {
+		
 		// refresh text on spinner
 		StringBuffer spinnerBuffer = new StringBuffer();
 		boolean someUnselected = false;
@@ -74,6 +80,9 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 	
 	@Override
 	public boolean performClick() {
+		// keep a copy of the initial state
+		System.arraycopy(selected, 0, selected_initial, 0, selected_initial.length);
+
 		AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
 		builder.setMultiChoiceItems(items.toArray(new CharSequence[items.size()]), selected, this);
 		builder.setPositiveButton(android.R.string.ok,
@@ -89,17 +98,19 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 		return true;
 	}
 
-	public void setItemsWithValues(List<String> items, List<String> itemValues, String selectedList, String allText,MultiselectSpinnerListener listener) {
+	public void setItemsWithValues(List<String> items, List<String> itemValues, String selectedList, String allText, MultiselectSpinnerListener listener) {
 		this.items = items;
 		this.defaultText = allText;
 		this.listener = listener;
 
 		String spinnerText = allText;
 
+		selected_initial = new boolean[itemValues.size()];
 		// Set false by default
 		selected = new boolean[itemValues.size()];
-		for (int j = 0; j < itemValues.size(); j++)
+		for (int j = 0; j < itemValues.size(); j++) {
 			selected[j] = false;
+		}
 
 		if (selectedList != null) {
 			spinnerText = "";
@@ -118,9 +129,16 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 			}
 		}
 
+		boolean someUnselected = false;
+		for (int j = 0; j < selected.length; j++) { 
+			if (!selected[j]) {
+				someUnselected = true;
+			}
+		}
+
 		// Text for the spinner
 		ArrayAdapter<String> adapter = new ArrayAdapter<String>(getContext(),
-				android.R.layout.simple_spinner_item, new String[] { spinnerText });
+				android.R.layout.simple_spinner_item, new String[] { (someUnselected ? spinnerText : allText) });
 		setAdapter(adapter);
 	}
 	
@@ -129,7 +147,9 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 		this.defaultText = allText;
 		this.listener = listener;
 	
+		selected_initial = new boolean[items.size()];
 		selected = new boolean[items.size()];
+
 		for (int index = 0; index < selected.length; index++) {
 			if (index < itemsSelected.size()) {
 				selected[index] = itemsSelected.get(index);
