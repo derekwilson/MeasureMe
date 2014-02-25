@@ -93,6 +93,13 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 					onOk();
 				}
 			});
+		builder.setNegativeButton(android.R.string.cancel,
+				new DialogInterface.OnClickListener() {
+				@Override
+            	public void onClick(DialogInterface dialog, int whichButton) {
+					onCancel(dialog);
+            	}
+        	});
 		builder.setOnCancelListener(this);
 		builder.show();
 		return true;

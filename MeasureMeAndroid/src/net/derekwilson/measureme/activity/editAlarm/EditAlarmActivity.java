@@ -84,6 +84,9 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 	//@InjectView(R.id.spnDayMask)
 	private MultiselectSpinner dayMaskSpinner;
 
+	//@InjectView(R.id.spnHourMask)
+	private MultiselectSpinner hourMaskSpinner;
+
 	ArrayAdapter<Measurement> measureArrayAdapter;
 	
 	private void HookupControls() {
@@ -97,6 +100,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		repeatSpinner = (Spinner)findViewById(R.id.spnRepeatStride);
 		measureSpinner = (Spinner)findViewById(R.id.spnMeasure);
 		dayMaskSpinner = (MultiselectSpinner)findViewById(R.id.spnDayMask);
+		hourMaskSpinner = (MultiselectSpinner)findViewById(R.id.spnHourMask);
 	}
 
 	@Override
@@ -274,10 +278,16 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 
 	private void PopulateMaskSpinners() {
 		Resources res = getResources();
+
 		String[] days = res.getStringArray(R.array.day_mask_array);
 		String[] days_values = res.getStringArray(R.array.day_mask_value_array);
-		String selectedValues = alarm.getDayMaskAsValueString(days_values);
-		dayMaskSpinner.setItemsWithValues(Arrays.asList(days), Arrays.asList(days_values), selectedValues, "Every day", this);
+		String selectedDayValues = alarm.getDayMaskAsValueString(days_values);
+		dayMaskSpinner.setItemsWithValues(Arrays.asList(days), Arrays.asList(days_values), selectedDayValues, "Every day", this);
+
+		String[] hours = res.getStringArray(R.array.hour_mask_array);
+		String[] hour_values = res.getStringArray(R.array.hour_mask_value_array);
+		String selectedHourValues = alarm.getHourMaskAsValueString(hour_values);
+		hourMaskSpinner.setItemsWithValues(Arrays.asList(hours), Arrays.asList(hour_values), selectedHourValues, "Every hour", this);
 	}
 
 	private int MeasureIdToPosition(long id) {
@@ -358,6 +368,14 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 
 	@Override
 	public void onItemsSelected(MultiselectSpinner control, boolean[] selected) {
-		logger.getCurrentApplicationLogger().debug("onItemsSelected {} {}", control.getId(),R.id.spnDayMask);
+		logger.getCurrentApplicationLogger().debug("onItemsSelected {}", control.getId());
+		switch (control.getId()) {
+			case R.id.spnDayMask:
+				alarm.setDayMaskFromSelectedArray(selected);
+				break;
+			case R.id.spnHourMask:
+				alarm.setHourMaskFromSelectedArray(selected);
+				break;
+		}
 	}
 }

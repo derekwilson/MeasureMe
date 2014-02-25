@@ -86,6 +86,8 @@ public class Alarm {
 				returnValue += getIntervalMilliseconds();
 			}
 		}
+		// now we need to step over any masked out days or hours
+		
 		return returnValue;
 	}
 
@@ -104,25 +106,45 @@ public class Alarm {
 		this.daymask = daymask;
 	}
 
-	public String getDayMaskAsValueString(String[] value) {
+	private static String _getMaskAsValueString(long maskValue, String[] values) {
 		long mask = 0x01;
 		boolean first = true;
 		StringBuilder retValue = new StringBuilder();
-		for (int position=0; position<value.length; position++) {
-			if ((mask & daymask) != 0x00) {
+		for (int position=0; position<values.length; position++) {
+			if ((mask & maskValue) != 0x00) {
 				if (first) {
 					first = false;
 				}
 				else {
 					retValue.append(",");
 				}
-				retValue.append(value[position]);
+				retValue.append(values[position]);
 			}
 			mask = mask << 1;
 		}
 		return retValue.toString();
 	}
-	
+
+	private static long _setMaskFromSelectedArray(boolean[] selected) {
+		long newMaskValue = 0x00;
+		for (int index = 0; index < selected.length; index++) { 
+			if (selected[index]) {
+				// set the bit correct bit value
+				long setBit = 0x01 << index;
+				newMaskValue = newMaskValue | setBit; 
+			}
+		}
+		return newMaskValue;
+	}	
+
+	public String getDayMaskAsValueString(String[] values) {
+		return _getMaskAsValueString(daymask,values);
+	}
+
+	public void setDayMaskFromSelectedArray(boolean[] selected) {
+		daymask = _setMaskFromSelectedArray(selected);
+	}	
+
 	public long getHourMask() {
 		return hourmask;
 	}
@@ -131,10 +153,19 @@ public class Alarm {
 		this.hourmask = hourmask;
 	}
 
+	public String getHourMaskAsValueString(String[] values) {
+		return _getMaskAsValueString(hourmask,values);
+	}
+
+	public void setHourMaskFromSelectedArray(boolean[] selected) {
+		hourmask = _setMaskFromSelectedArray(selected);
+	}	
+
 	// Will be used by the ArrayAdapter in the ListView
 	@Override
 	public String toString() {
 		SimpleDateFormat format = new SimpleDateFormat("dd/MMM/yyyy 'at' HH:mm");
 		return format.format(this.starttime.getTime());
-	}	
+	}
+
 }

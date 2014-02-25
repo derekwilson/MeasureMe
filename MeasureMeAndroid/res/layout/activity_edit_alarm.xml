@@ -132,5 +132,26 @@
 	        android:layout_marginTop="10dp"
 		    />
 	     
-	</RelativeLayout>
+		<TextView
+	        android:id="@+id/hour_mask_label"
+	        style="?android:attr/listSeparatorTextViewStyle"
+	        android:layout_width="match_parent"
+	        android:layout_height="wrap_content"
+	        android:layout_alignParentLeft="true"
+	        android:layout_below="@+id/spnDayMask"
+	        android:layout_marginTop="15dp"
+	        android:text="Hours" />
+	    
+		<net.derekwilson.measureme.activity.editAlarm.MultiselectSpinner
+		    android:id="@+id/spnHourMask"
+	        android:layout_width="fill_parent"
+	        android:layout_height="wrap_content"
+	        android:layout_alignParentLeft="true"
+	        android:layout_below="@+id/hour_mask_label"
+	        android:layout_marginLeft="10dp"
+	        android:layout_marginRight="10dp"
+	        android:layout_marginTop="10dp"
+		    />
+	     
+			</RelativeLayout>
 </ScrollView>
