@@ -31,6 +31,9 @@ public class OpenSourceLicensesActivity extends RoboActivity {
 	@InjectView(R.id.txtRoboguiceLicense)
 	private TextView roboguicelicense;
 
+	@InjectView(R.id.txtSlf4jLicense)
+	private TextView slf4jlicense;
+
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -40,6 +43,7 @@ public class OpenSourceLicensesActivity extends RoboActivity {
 		
 		getTextFromFile(this.getApplicationContext(),"license/roboguice.txt",roboguicelicense);
 		getTextFromFile(this.getApplicationContext(),"license/androidsupportlibraryv7.txt",v7license);
+		getTextFromFile(this.getApplicationContext(),"license/slf4j.txt",slf4jlicense);
 	}
 	
 	private void getTextFromFile(Context context, String filename, TextView view) {

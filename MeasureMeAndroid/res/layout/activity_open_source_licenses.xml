@@ -25,7 +25,7 @@
 	        android:textAppearance="?android:attr/textAppearanceSmall" />
 	
 	    <TextView
-	        android:id="@+id/textView1"
+	        android:id="@+id/textView2"
 	        android:layout_width="wrap_content"
 	        android:layout_height="wrap_content"
 	        android:text="Android support library"
@@ -38,7 +38,22 @@
 	        android:singleLine="false"
 	        android:text="License Text"
 	        android:textAppearance="?android:attr/textAppearanceSmall" />
+
+	    <TextView
+	        android:id="@+id/textView3"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content"
+	        android:text="slf4j"
+	        android:textAppearance="?android:attr/textAppearanceMedium" />
 	
+	    <TextView
+	        android:id="@+id/txtSlf4jLicense"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content"
+	        android:singleLine="false"
+	        android:text="License Text"
+	        android:textAppearance="?android:attr/textAppearanceSmall" />
+	    	    	
 	</LinearLayout>
 </ScrollView>
 
