@@ -27,7 +27,8 @@ public class Alarm {
 		this.interval = new Interval(1,Interval.STRIDE_DAY);
 		this.active = true;
 		this.daymask = 0x07F;			// allow every day
-		this.hourmask = 0x0FFFFFF;		// allow every hour
+		//this.hourmask = 0x0FFFFFF;		// allow every hour
+		this.hourmask = 0x07FFFC0;		// allow 6am to 11pm
 	}
 	
 	public long getId() {
