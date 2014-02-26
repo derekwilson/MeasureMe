@@ -42,14 +42,8 @@ public class AlarmArrayAdapter extends ArrayAdapter<Alarm> {
 				);
 		//label.setText(thisAlarm.toString());
 
-		DateFormat date_format = SimpleDateFormat.getDateInstance();
-		String txtStartDate = date_format.format(thisAlarm.getStartTime().getTime());
-
-		DateFormat time_format = SimpleDateFormat.getTimeInstance();
-		String txtStartTime = time_format.format(thisAlarm.getStartTime().getTime());
-
 		TextView status = (TextView) rowView.findViewById(R.id.alarm_row_status);
-		status.setText("Starting " + txtStartDate + " " + txtStartTime);
+		status.setText("Starting " + thisAlarm.getStartTimeFormatted());
 		//status.setText(thisAlarm.getActive() ? "active" : "off");
 		
 		return rowView;

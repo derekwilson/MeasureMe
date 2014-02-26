@@ -20,9 +20,12 @@ public class Alarm {
 
 	public Alarm(Calendar currentTime) {
 		this.starttime = currentTime;
+		this.starttime.set(Calendar.MILLISECOND, 0);
+		this.starttime.set(Calendar.SECOND, 0);
+		this.starttime.set(Calendar.MINUTE, 0);
 		measurements = new ArrayList<Measurement>();
 		this.interval = new Interval(1,Interval.STRIDE_DAY);
-
+		this.active = true;
 		this.daymask = 0x07F;			// allow every day
 		this.hourmask = 0x0FFFFFF;		// allow every hour
 	}
@@ -41,6 +44,11 @@ public class Alarm {
 
 	public long getStartTimeInMillis() {
 		return starttime.getTimeInMillis();
+	}
+
+	public String getStartTimeFormatted() {
+		SimpleDateFormat format = new SimpleDateFormat("EEE dd MMM 'at' HH:mm");
+		return format.format(starttime.getTime());
 	}
 
 	public void setStartTime(Calendar starttime) {

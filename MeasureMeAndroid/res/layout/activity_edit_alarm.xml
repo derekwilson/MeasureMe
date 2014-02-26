@@ -97,8 +97,6 @@
 	         android:ems="10"
 	         android:maxLength="5"
 	         android:inputType="number" >
-	
-	         <requestFocus />
 	     </EditText>
 	
 	    <Spinner

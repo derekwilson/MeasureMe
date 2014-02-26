@@ -248,10 +248,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 	{
 		alarm = new Alarm(systemTime.getCurrentTime());
 		alarm.setId(-1);
-		Calendar calendar = Calendar.getInstance();
-		alarm.setStartTimeFromLong(calendar.getTimeInMillis());
-		alarm.setInterval(new Interval(1,Interval.STRIDE_DAY));
-		alarm.setActive(true);
+		// TODO clone
 		alarm.getMeasurements().add(measureArrayAdapter.getItem(0));
 	}
 
@@ -289,7 +286,8 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 	{
 		Calendar cal = alarm.getStartTime();
 
-		DateFormat date_format = SimpleDateFormat.getDateInstance();
+		SimpleDateFormat date_format = new SimpleDateFormat("EEE dd MMM yyyy");
+		//DateFormat date_format = SimpleDateFormat.getDateInstance();
 		startDate.setText(date_format.format(cal.getTime()));
 
 		DateFormat time_format = SimpleDateFormat.getTimeInstance();
