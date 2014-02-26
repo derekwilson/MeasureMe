@@ -2,6 +2,7 @@ package net.derekwilson.measureme.activity.main;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.List;
 
 import com.google.inject.Inject;
@@ -9,6 +10,7 @@ import com.google.inject.Inject;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Interval;
+import net.derekwilson.measureme.utility.ISystemTime;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -43,8 +45,9 @@ public class AlarmArrayAdapter extends ArrayAdapter<Alarm> {
 		//label.setText(thisAlarm.toString());
 
 		TextView status = (TextView) rowView.findViewById(R.id.alarm_row_status);
-		status.setText("Starting " + thisAlarm.getStartTimeFormatted());
-		//status.setText(thisAlarm.getActive() ? "active" : "off");
+		// TODO work out how to inject an ISystemTime
+		status.setText("Next " + thisAlarm.getNextTriggerTimeFormatted(Calendar.getInstance()));
+		//status.setText("Starting " + thisAlarm.getStartTimeFormatted());
 		
 		return rowView;
 	}

@@ -1,36 +1,27 @@
 package net.derekwilson.measureme.activity.main;
 
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 
-import net.derekwilson.measureme.AlarmService;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
 import net.derekwilson.measureme.activity.settings.SettingsActivity;
-import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
 import net.derekwilson.measureme.data.interfaces.IMeasurementRepository;
-import net.derekwilson.measureme.data.interfaces.IRepository;
 import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
-import net.derekwilson.measureme.model.Interval;
-import net.derekwilson.measureme.model.Measurement;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
 import net.derekwilson.measureme.utility.ISystemTime;
 
 import roboguice.RoboGuice;
-import roboguice.activity.RoboActivity;
-import roboguice.inject.InjectResource;
-import roboguice.inject.InjectView;
-
 import com.google.inject.Inject;
 
 import android.os.Bundle;
-import android.preference.PreferenceManager;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
+import android.content.IntentFilter;
 import android.support.v7.app.ActionBarActivity;
 import android.view.ContextMenu;
 import android.view.Menu;
@@ -41,15 +32,14 @@ import android.view.ContextMenu.ContextMenuInfo;
 import android.view.View.OnCreateContextMenuListener;
 import android.widget.AdapterView;
 import android.widget.AdapterView.AdapterContextMenuInfo;
-import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ListView;
-import android.widget.Spinner;
-import android.widget.TextView;
 
 //public class MainActivity extends RoboActivity {
 public class MainActivity extends ActionBarActivity {
+	public static final String BROADCAST_ALARMS_UPDATED = "net.derekwilson.measureme.intent.action.ALARMS_UPDATED";
+	public static final String BROADCAST_PARAM_RELOAD_NEEDED = "reload";
+
 	public static final String ACTIVITY_PARAM_ALARM_ID = "alarmId";
 	public static final String ACTIVITY_PARAM_MEASUREMENT_ID = "measurementId";
 
@@ -79,6 +69,8 @@ public class MainActivity extends ActionBarActivity {
 	private boolean alarmsEnabled;
 	
 	private List<Alarm> alarms;
+	
+	private BroadcastReceiver alarmUpdateReceiver;
 
 	private void HookupControls() {
 		// to get the ActionBar I have to give up the InjectView until RoboGuice 3
@@ -128,6 +120,49 @@ public class MainActivity extends ActionBarActivity {
             }
         });
 	}
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+		logger.getCurrentApplicationLogger().debug("MainActivity.onResume()");
+		if (alarmUpdateReceiver == null) {
+			CreateAlarmUpdateReceiver();
+		}
+    }    
+
+	@Override
+	public void onDestroy() {
+		DestroyAlarmUpdateReceiver();
+		super.onDestroy();
+	}
+
+	private void DestroyAlarmUpdateReceiver() {
+		if (alarmUpdateReceiver != null) {
+			unregisterReceiver(alarmUpdateReceiver);
+		}
+	}
+	
+	private void CreateAlarmUpdateReceiver() {
+		alarmUpdateReceiver = new BroadcastReceiver() {
+			@Override
+			public void onReceive(Context context, Intent intent) {
+				// do not unregister as this is not a one shot
+				logger.getCurrentApplicationLogger().debug("AlarmUpdateReceiver - received");
+				boolean reload = intent.getBooleanExtra(BROADCAST_PARAM_RELOAD_NEEDED,false);
+				if (reload) {
+					RefreshData();
+				}
+				else {
+					adapter.notifyDataSetChanged();
+				}
+			}
+		};
+
+		IntentFilter filter = new IntentFilter(BROADCAST_ALARMS_UPDATED);
+        filter.addCategory(Intent.CATEGORY_DEFAULT);
+        registerReceiver(alarmUpdateReceiver, filter);
+		logger.getCurrentApplicationLogger().debug("Set up AlarmUpdateReceiver");
+	}
 	
 	private void EditAlarm(long id)
 	{
@@ -169,15 +204,7 @@ public class MainActivity extends ActionBarActivity {
 	
 	private void RefreshData()
 	{
-		try {
-			LoadAlarms();
-		}
-		catch (IllegalStateException e) {
-			// collision with the alarm firing
-			// TODO think of something better
-			LoadAlarms();
-		}
-    	
+		LoadAlarms();
     	adapter.notifyDataSetChanged();
 	}
 	
@@ -237,5 +264,4 @@ public class MainActivity extends ActionBarActivity {
 	    		return super.onContextItemSelected(item);
 	    }
 	}
-
 }

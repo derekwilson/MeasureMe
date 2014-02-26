@@ -81,6 +81,7 @@ public class AlarmService extends RoboIntentService {
 			for(Alarm thisAlarm : alarms){
 				enableAlarm(thisAlarm);
 			}
+			BroadcastAlarmsUpdated();
     	} else if (CANCEL.equals(action)) { 
     		if (alarmId == -1) {
     			for(Alarm thisAlarm : alarms){
@@ -91,6 +92,7 @@ public class AlarmService extends RoboIntentService {
     			// the alarm may not be in the DB any more
     			disableAlarm(alarmId);
     		}
+    		BroadcastAlarmsUpdated();
     	}
 
 		logger.getCurrentApplicationLogger().debug("AlarmService complete: {}",action);
@@ -128,5 +130,13 @@ public class AlarmService extends RoboIntentService {
 
 		logger.getCurrentApplicationLogger().debug("AlarmService disable: {}",id);
         alarmManager.cancel(operation);
+	}
+	
+	private void BroadcastAlarmsUpdated() {
+		logger.getCurrentApplicationLogger().debug("AlarmService BroadcastAlarmsUpdated");
+		Intent broadcastIntent = new Intent();
+		broadcastIntent.setAction(MainActivity.BROADCAST_ALARMS_UPDATED);
+		broadcastIntent.addCategory(Intent.CATEGORY_DEFAULT);
+		sendBroadcast(broadcastIntent);
 	}
 }
