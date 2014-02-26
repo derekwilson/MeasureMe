@@ -43,6 +43,7 @@ import android.widget.AdapterView;
 import android.widget.AdapterView.AdapterContextMenuInfo;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -72,6 +73,8 @@ public class MainActivity extends ActionBarActivity {
 
 	//@InjectView(R.id.lvAlarms)
 	private ListView lvAlarms;
+	//@InjectView(R.id.lvAlarms)
+	private LinearLayout layoutNoData;;
 
 	private boolean alarmsEnabled;
 	
@@ -83,6 +86,7 @@ public class MainActivity extends ActionBarActivity {
 		// we can override this for testing - cheesy but gets us out of a hole
 		
 		lvAlarms = (ListView)findViewById(R.id.lvAlarms);
+		layoutNoData = (LinearLayout)findViewById(R.id.layNoData);
 	}
 	
 	@Override
@@ -106,6 +110,7 @@ public class MainActivity extends ActionBarActivity {
 
     	lvAlarms.setAdapter(adapter);
     	lvAlarms.setLongClickable(true);
+    	lvAlarms.setEmptyView(layoutNoData);
     	lvAlarms.setOnItemClickListener(new AdapterView.OnItemClickListener() {
     		@Override
     		public void onItemClick(AdapterView<?> l, View v, int position, long id) {
@@ -150,28 +155,6 @@ public class MainActivity extends ActionBarActivity {
 		return true;
 	}
 
-	private void SetupAlarm()
-	{
-		alarmRepo.executeInOpenContext(new IRepositoryAction () {
-			@Override public void execute() {
-				List<Measurement> measurements = measurementRepo.getAll();
-				logger.getCurrentApplicationLogger().debug("{} measurements are in the DB.", measurements.size());
-
-				Alarm newAlarm = new Alarm(systemTime.getCurrentTime());
-				Calendar calendar = Calendar.getInstance();
-			    newAlarm.setStartTimeFromLong(calendar.getTimeInMillis());
-			    newAlarm.setInterval(new Interval(1,Interval.STRIDE_DAY));
-			    newAlarm.setActive(true);
-			    // TODO need to clone
-			    newAlarm.getMeasurements().add(measurements.get(0));
-			    Alarm createdAlarm = alarmRepo.create(newAlarm);
-			    if (createdAlarm != null) {
-			    	preferences.SetupAlarmInAlarmManager(createdAlarm.getId(),true);
-			    }
-			}
-		});
-	}
-	
 	private void LoadAlarms()
 	{
 		alarms.clear();
@@ -213,7 +196,7 @@ public class MainActivity extends ActionBarActivity {
 				RefreshData();
 				return true;
 			case R.id.action_addAlarm:
-				SetupAlarm();
+				EditAlarm(-1);
 				RefreshData();
 				break;
 			case R.id.action_settings:
@@ -224,6 +207,12 @@ public class MainActivity extends ActionBarActivity {
 	}
 	  
 	public void onClick(View view) {
+		switch (view.getId()) {
+			case R.id.btnAddAlarm:
+				EditAlarm(-1);
+				RefreshData();
+				break;
+		}
 	}
 
 	@Override

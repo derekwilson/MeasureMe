@@ -20,8 +20,10 @@ import net.derekwilson.measureme.data.interfaces.IRecordedMeasurementWriter;
 import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
+import net.derekwilson.measureme.model.Interval;
 import net.derekwilson.measureme.model.Measurement;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
+import net.derekwilson.measureme.utility.ISystemTime;
 
 import android.app.DatePickerDialog.OnDateSetListener;
 import android.app.TimePickerDialog.OnTimeSetListener;
@@ -51,7 +53,10 @@ import roboguice.RoboGuice;
 public class EditAlarmActivity extends ActionBarActivity implements OnDateSetListener, OnTimeSetListener, MultiselectSpinnerListener {
 	@Inject
     private ILoggerFactory logger;
-	
+
+	@Inject
+    private ISystemTime systemTime;
+
 	@Inject
 	private IAlarmRepository alarmRepo;
 
@@ -175,7 +180,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 			case R.id.action_saveAlarm:
 				logger.getCurrentApplicationLogger().debug("Save Alarm - id {}", alarm.getId());
 				if (CopyLayoutToAlarm()) {
-					SaveAlarm(false);
+					SaveAlarm();
 					// really we only need to do this is something in the alarm time has changed
 					preferences.SetupAlarmInAlarmManager(alarm.getId());
 					Intent returnIntent = new Intent();
@@ -186,6 +191,10 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 				break;
 			case R.id.action_deleteAlarm:
 				logger.getCurrentApplicationLogger().debug("Delete Alarm id {}", alarm.getId());
+				if (alarm.getId() == -1) {
+					Toast.makeText(this, "Alarm does not exist yet", Toast.LENGTH_SHORT).show();
+					break;
+				}
 				DeleteAlarm(alarm.getId());
 				preferences.SetupAlarmInAlarmManager(alarm.getId(), false);
 				Intent returnIntent = new Intent();
@@ -209,6 +218,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 					File recordingFile = new File(filename);
 					if (!recordingFile.exists()) {
 						 Toast.makeText(this, "There are no recorded measurements", Toast.LENGTH_SHORT).show();
+						 break;
 					}
 
 					Uri fileURI = Uri.fromFile(recordingFile);
@@ -233,21 +243,38 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 			}
 		});
 	}
-	
-	private void LoadAlarm(final long id)
+
+	private void SetupNewAlarm()
 	{
-		alarmRepo.executeInOpenContext(new IRepositoryAction () {
-			@Override public void execute() {
-				alarm = alarmRepo.getById(id);
-			}
-		});
+		alarm = new Alarm(systemTime.getCurrentTime());
+		alarm.setId(-1);
+		Calendar calendar = Calendar.getInstance();
+		alarm.setStartTimeFromLong(calendar.getTimeInMillis());
+		alarm.setInterval(new Interval(1,Interval.STRIDE_DAY));
+		alarm.setActive(true);
+		alarm.getMeasurements().add(measureArrayAdapter.getItem(0));
 	}
 
-	private void SaveAlarm(final boolean isNew)
+	private void LoadAlarm(final long id)
+	{
+		if (id == -1) {
+			// we are creating a new alarm
+			SetupNewAlarm();
+		}
+		else {
+			alarmRepo.executeInOpenContext(new IRepositoryAction () {
+				@Override public void execute() {
+					alarm = alarmRepo.getById(id);
+				}
+			});
+		}
+	}
+
+	private void SaveAlarm()
 	{
 		alarmRepo.executeInOpenContext(new IRepositoryAction () {
 			@Override public void execute() {
-				if (isNew) {
+				if (alarm.getId() == -1) {
 					alarmRepo.create(alarm);
 				}
 				else {
