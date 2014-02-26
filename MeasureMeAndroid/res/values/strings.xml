@@ -32,13 +32,13 @@
     </string-array>
     
      <string-array name="day_mask_array">
+		<item>Sunday</item>
         <item>Monday</item>
         <item>Tuesday</item>
         <item>Wednesday</item>
         <item>Thursday</item>
         <item>Friday</item>
 		<item>Saturday</item>
-		<item>Sunday</item>
 	 </string-array>
     
      <string-array name="day_mask_value_array">

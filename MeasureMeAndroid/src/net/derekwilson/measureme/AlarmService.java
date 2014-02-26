@@ -92,7 +92,6 @@ public class AlarmService extends RoboIntentService {
     			disableAlarm(alarmId);
     		}
     	}
-        
 
 		logger.getCurrentApplicationLogger().debug("AlarmService complete: {}",action);
     }
@@ -111,6 +110,11 @@ public class AlarmService extends RoboIntentService {
 		PendingIntent operation = GetAlarmOperation(alarm.getId());
 
 		long trigger = alarm.getNextTriggerMilliseconds(systemTime.getCurrentTime());
+		if (trigger == -1) {
+			logger.getCurrentApplicationLogger().debug("AlarmService enableAlarm: {}, trigger returned -1",alarm.getId());
+			disableAlarm(alarm.getId());
+			return;
+		}
     	long interval = alarm.getIntervalMilliseconds();
     	
 		logger.getCurrentApplicationLogger().debug("AlarmService enable: {} trigger {} interval {}",alarm.getId(),alarm.getNextTriggerTimeFormatted(systemTime.getCurrentTime()),interval);

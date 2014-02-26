@@ -1,13 +1,15 @@
 package net.derekwilson.measureme.model;
 
-import java.sql.Date;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 public class Alarm {
 
+	private final long MILLISECONDS_IN_A_YEAR =  (1000 * 60 * 60 * 24) * 365;
+	
 	private long id;
 	private Calendar starttime;
 	private Interval interval;
@@ -77,8 +79,23 @@ public class Alarm {
 		return this.interval.getMilliseconds();
 	}
 
+	public boolean isTimeMaskedOut(long timeInMillisecinds) {
+		Calendar thisTime = Calendar.getInstance();
+		thisTime.setTimeInMillis(timeInMillisecinds);
+		int day = thisTime.get(Calendar.DAY_OF_WEEK);
+		if (!_getMaskAsValueBool(daymask,day-1)) {
+			return true;
+		}
+		int hour = thisTime.get(Calendar.HOUR_OF_DAY);
+		if (!_getMaskAsValueBool(hourmask,hour-1)) {
+			return true;
+		}
+		return false;
+	}
+	
 	public long getNextTriggerMilliseconds(Calendar currentTime) {
 		long returnValue = getStartTimeInMillis();
+
 		// in the past
 		if (returnValue < currentTime.getTimeInMillis()) {
 			// find the next time after the current time
@@ -86,13 +103,30 @@ public class Alarm {
 				returnValue += getIntervalMilliseconds();
 			}
 		}
+
 		// now we need to step over any masked out days or hours
+		if (daymask == 0 || hourmask == 0) {
+			// the alarm is effectively disabled
+			return -1;
+		}
+
+		while (isTimeMaskedOut(returnValue)) {
+			if (returnValue - currentTime.getTimeInMillis() > MILLISECONDS_IN_A_YEAR) {
+				// if we cannot find a fire time in a year then stop
+				return -1;
+			}
+			// stride on
+			returnValue += getIntervalMilliseconds();
+		}
 		
 		return returnValue;
 	}
 
 	public String getNextTriggerTimeFormatted(Calendar currentTime) {
 		long trigger = getNextTriggerMilliseconds(currentTime);
+		if (trigger == -1) {
+			return "alarm is effectively disabled";
+		}
     	Date triggerTime = new Date(trigger);
 		SimpleDateFormat format = new SimpleDateFormat("EEE dd MMM 'at' HH:mm");
 		return format.format(triggerTime);
@@ -106,6 +140,17 @@ public class Alarm {
 		this.daymask = daymask;
 	}
 
+	private static boolean _getMaskAsValueBool(long maskValue, int bit) {
+		if (bit < 0) {
+			return false;
+		}
+
+		long mask = 0x01;
+		mask = mask << bit;
+		
+		return (maskValue & mask) != 0x00;
+	}
+	
 	private static String _getMaskAsValueString(long maskValue, String[] values) {
 		long mask = 0x01;
 		boolean first = true;
