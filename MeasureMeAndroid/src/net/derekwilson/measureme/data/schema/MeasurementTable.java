@@ -1,5 +1,6 @@
 package net.derekwilson.measureme.data.schema;
 
+import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
 import android.database.sqlite.SQLiteDatabase;
 
 public class MeasurementTable {
@@ -12,10 +13,11 @@ public class MeasurementTable {
 	public static final String COLUMN_CREATED = "created";
 
 	public static final String PAIN_MEASURE = "Pain"; 
+	public static final String PAIN_MEASURE_NRS11 = "Pain - NRS11"; 
 	public static final String ENERGY_MEASURE = "Energy Level"; 
-	public static final String FALLING_ASLEEP_MEASURE = "Falling Asleep"; 
-	public static final String SLEEP_MEASURE = "Sleep"; 
-	public static final String WAKE_UP_MEASURE = "Waking Up"; 
+	public static final String FALLING_ASLEEP_MEASURE = "Sleep - Falling Asleep"; 
+	public static final String SLEEP_MEASURE = "Sleep - Quality"; 
+	public static final String WAKE_UP_MEASURE = "Sleep - Waking Up"; 
 	
 	// Database creation SQL statement
 	private static final String DATABASE_CREATE = "create table " 
@@ -33,20 +35,24 @@ public class MeasurementTable {
 	}
 
 	public static void onUpgrade(SQLiteDatabase database, int oldVersion,int newVersion) {
-		database.execSQL("DROP TABLE IF EXISTS " + TABLE_MEASUREMENT);
-		onCreate(database);
+		if (MeasureMeDatabaseHelper.isSchemaChange(oldVersion, newVersion)) {
+			database.execSQL("DROP TABLE IF EXISTS " + TABLE_MEASUREMENT);
+			onCreate(database);
+		}
 	}
 	
 	public static void onInitialiseData(SQLiteDatabase database) {
-		database.execSQL("INSERT INTO " + TABLE_MEASUREMENT + "(" + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + ")" +
-						" VALUES('" + PAIN_MEASURE + "',0,1)");
-		database.execSQL("INSERT INTO " + TABLE_MEASUREMENT + "(" + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + ")" +
-						" VALUES('" + ENERGY_MEASURE + "',0,1)");
-		database.execSQL("INSERT INTO " + TABLE_MEASUREMENT + "(" + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + ")" +
-						" VALUES('" + FALLING_ASLEEP_MEASURE + "',0,1)");
-		database.execSQL("INSERT INTO " + TABLE_MEASUREMENT + "(" + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + ")" +
-						" VALUES('" + SLEEP_MEASURE + "',0,1)");
-		database.execSQL("INSERT INTO " + TABLE_MEASUREMENT + "(" + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + ")" +
-						" VALUES('" + WAKE_UP_MEASURE + "',0,1)");
+		database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + ")" +
+				" VALUES(1,'" + PAIN_MEASURE + "',0,1)");
+		database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + ")" +
+				" VALUES(2,'" + ENERGY_MEASURE + "',0,1)");
+		database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + ")" +
+				" VALUES(3,'" + FALLING_ASLEEP_MEASURE + "',0,1)");
+		database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + ")" +
+				" VALUES(4,'" + SLEEP_MEASURE + "',0,1)");
+		database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + ")" +
+				" VALUES(5,'" + WAKE_UP_MEASURE + "',0,1)");
+		database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + ")" +
+				" VALUES(6,'" + PAIN_MEASURE_NRS11 + "',0,1)");
 	}
 }

@@ -25,7 +25,8 @@ public class RecordedMeasurementWriter implements IRecordedMeasurementWriter {
 	}
 
 	public String getFileFullPathname(Measurement measure){
-		return String.format(getSavePath() + FILE_PREFIX + measure.getId() + measure.getName() + FILE_SUFFIX);
+		// try and pick a name that will not change when we can edit mearurement definitions
+		return String.format(getSavePath() + FILE_PREFIX + measure.getId() + FILE_SUFFIX);
 	}
 
 	private boolean prepareSdCard(RecordedMeasurement data) {

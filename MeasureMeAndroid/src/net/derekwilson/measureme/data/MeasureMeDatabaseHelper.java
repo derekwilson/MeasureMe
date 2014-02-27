@@ -21,7 +21,7 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	protected SQLiteDatabase _database;
 
 	private static final String DATABASE_NAME = "measureme.db";
-	private static final int DATABASE_VERSION = 8;
+	private static final int DATABASE_VERSION = 10;
 
 	public MeasureMeDatabaseHelper(Context context, ILoggerFactory logger) {
 	    super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -31,6 +31,16 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	private void initialiseData(SQLiteDatabase database) {
 		MeasurementTable.onInitialiseData(database);
 		MeasurementScaleTable.onInitialiseData(database);
+	}
+	
+	public static boolean isSchemaChange(int oldVersion, int newVersion) {
+		// if we need to we can put some hard coded logic in here
+		// but in general as long as we are in the same block of 1,000 we consider that there has not been a schema change that affects user data
+		
+		int oldVersionBlock = oldVersion / 1000;
+		int newVersionBlock = newVersion / 1000;
+		
+		return oldVersionBlock != newVersionBlock;
 	}
 	
 	@Override
@@ -46,7 +56,7 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	
 	@Override
 	public void onUpgrade(SQLiteDatabase database, int oldVersion, int newVersion) {
-		_logger.getCurrentApplicationLogger().debug("Upgrading database from version {} to {}", oldVersion, newVersion);
+		_logger.getCurrentApplicationLogger().debug("Upgrading database from version {} to {}, userSchemaChanged {}", oldVersion, newVersion, isSchemaChange(oldVersion,newVersion));
 		AlarmMeasurementTable.onUpgrade(database, oldVersion, newVersion);
 		MeasurementScaleTable.onUpgrade(database, oldVersion, newVersion);
 		MeasurementTable.onUpgrade(database, oldVersion, newVersion);

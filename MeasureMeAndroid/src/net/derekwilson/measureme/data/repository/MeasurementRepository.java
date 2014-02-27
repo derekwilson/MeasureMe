@@ -94,7 +94,7 @@ public class MeasurementRepository extends BaseRepository implements IMeasuremen
 	public List<Measurement> getAll() {
 		List<Measurement> measures = new ArrayList<Measurement>();
 
-		Cursor cursor = getDatabase().query(MeasurementTable.TABLE_MEASUREMENT, allColumns, null, null, null, null, null);
+		Cursor cursor = getDatabase().query(MeasurementTable.TABLE_MEASUREMENT, allColumns, null, null, null, null,MeasurementTable.COLUMN_NAME);
 
 		try {
 			cursor.moveToFirst();

@@ -1,5 +1,6 @@
 package net.derekwilson.measureme.data.schema;
 
+import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
 import android.database.sqlite.SQLiteDatabase;
 
 public class AlarmTable {
@@ -33,7 +34,9 @@ public class AlarmTable {
 	}
 
 	public static void onUpgrade(SQLiteDatabase database, int oldVersion,int newVersion) {
-		database.execSQL("DROP TABLE IF EXISTS " + TABLE_ALARM);
-		onCreate(database);
+		if (MeasureMeDatabaseHelper.isSchemaChange(oldVersion, newVersion)) {
+			database.execSQL("DROP TABLE IF EXISTS " + TABLE_ALARM);
+			onCreate(database);
+		}
 	}	
 }
