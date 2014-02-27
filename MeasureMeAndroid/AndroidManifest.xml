@@ -4,11 +4,15 @@
     android:versionCode="9"
     android:versionName="1.0.0 Beta8" >
 
-    <uses-permission android:name="android.permission.INTERNET" />
+	<!-- record measurements and logging -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <!-- needed to spot any collision with an incoming call -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- RenderNonvisualPrompt when an alarm is triggered -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Needed to receive alarms from alarm manager that wake the device (otherwise we will not be able to process the alarm -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- needed by RebootAlarmSetter to setup alarms after the phone has booted (a reboot deletes all alarms -->
 	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     
     <uses-sdk
@@ -32,6 +36,7 @@
         </activity>
         <activity
             android:name=".activity.editAlarm.EditAlarmActivity"
+			android:windowSoftInputMode="stateHidden"
             android:theme="@style/Theme.AppCompat.Light.DarkActionBar"
             android:parentActivityName=".activity.main.MainActivity">
             <!-- Parent activity meta-data to support API level 7+ -->
