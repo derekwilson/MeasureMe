@@ -150,6 +150,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		// TODO: support multiple measurements
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
 		RenderMeasurementScale(layout,_alarm.getMeasurements().get(0));
+		RenderNonvisualPrompt();
 	}
 
 	private void RenderMeasurment(final long id) {
@@ -162,6 +163,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
 		RenderMeasurementScale(layout,_measure);
+		//RenderNonvisualPrompt();
 	}
 
 	private void RenderNonvisualPrompt() {
@@ -222,11 +224,17 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
     protected void onPause() {
         super.onPause();
 		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onPause()");
+    }    
+
+	@Override
+	public void onDestroy() {
+		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onDestroy()");
 		if (_ringtone != null) {
 			_ringtone.stop();
 		}
-    }    
-
+		super.onDestroy();
+	}
+    
 	@Override
 	public void onAttachedToWindow() {
 		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity - setting window flags");
