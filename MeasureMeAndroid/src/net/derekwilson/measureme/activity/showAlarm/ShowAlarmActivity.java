@@ -150,7 +150,6 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		// TODO: support multiple measurements
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
 		RenderMeasurementScale(layout,_alarm.getMeasurements().get(0));
-		RenderNonvisualPrompt();
 	}
 
 	private void RenderMeasurment(final long id) {
@@ -163,7 +162,6 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
 		RenderMeasurementScale(layout,_measure);
-		//RenderNonvisualPrompt();
 	}
 
 	private void RenderNonvisualPrompt() {

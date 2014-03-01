@@ -48,7 +48,7 @@ public class Alarm {
 	}
 
 	public String getStartTimeFormatted() {
-		SimpleDateFormat format = new SimpleDateFormat("EEE dd MMM 'at' HH:mm");
+		SimpleDateFormat format = new SimpleDateFormat("EEE d MMM 'at' HH:mm");
 		return format.format(starttime.getTime());
 	}
 
@@ -137,7 +137,7 @@ public class Alarm {
 			return "alarm is effectively disabled";
 		}
     	Date triggerTime = new Date(trigger);
-		SimpleDateFormat format = new SimpleDateFormat("EEE dd MMM 'at' HH:mm");
+		SimpleDateFormat format = new SimpleDateFormat("EEE d MMM 'at' HH:mm");
 		return format.format(triggerTime);
 	}
 
