@@ -290,7 +290,8 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 		//DateFormat date_format = SimpleDateFormat.getDateInstance();
 		startDate.setText(date_format.format(cal.getTime()));
 
-		DateFormat time_format = SimpleDateFormat.getTimeInstance();
+		SimpleDateFormat time_format = new SimpleDateFormat(" HH:mm");
+		//DateFormat time_format = SimpleDateFormat.getTimeInstance();
 		startTime.setText(time_format.format(cal.getTime()));
 		
 		repeatNumber.setText(String.valueOf(alarm.getInterval().getValue()));
