@@ -66,8 +66,6 @@ public class MainActivity extends ActionBarActivity {
 	//@InjectView(R.id.lvAlarms)
 	private LinearLayout layoutNoData;;
 
-	private boolean alarmsEnabled;
-	
 	private List<Alarm> alarms;
 	
 	private BroadcastReceiver alarmUpdateReceiver;

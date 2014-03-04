@@ -1,14 +1,11 @@
 package net.derekwilson.measureme.activity.editAlarm;
 
 import java.io.File;
-import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.List;
-import java.util.Locale;
-
 import net.derekwilson.measureme.MeasureMe;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.editAlarm.MultiselectSpinner.MultiselectSpinnerListener;
@@ -20,7 +17,6 @@ import net.derekwilson.measureme.data.interfaces.IRecordedMeasurementWriter;
 import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
-import net.derekwilson.measureme.model.Interval;
 import net.derekwilson.measureme.model.Measurement;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
 import net.derekwilson.measureme.utility.ISystemTime;

@@ -1,5 +1,6 @@
 package net.derekwilson.measureme.model;
 
+import android.annotation.SuppressLint;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 
@@ -46,6 +47,7 @@ public class RecordedMeasurement {
 	}
 
 	// Will be used to render the recorded measurement
+	@SuppressLint("SimpleDateFormat")
 	@Override
 	public String toString() {
 	    StringBuffer buffer = new StringBuffer();

@@ -12,7 +12,7 @@
         android:layout_centerHorizontal="true"
         android:ellipsize="marquee"
         android:singleLine="true"
-        android:text="Description"
+        android:text="@string/placeholder"
         android:textSize="16sp" />
     
     <TextView
@@ -22,7 +22,7 @@
         android:layout_alignLeft="@+id/alarm_row_label"
         android:layout_alignParentBottom="true"
         android:gravity="center_vertical"
-        android:text="status"
+        android:text="@string/placeholder"
         android:textSize="16sp" />
 
 </RelativeLayout>

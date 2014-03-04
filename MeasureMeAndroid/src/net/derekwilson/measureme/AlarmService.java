@@ -1,7 +1,5 @@
 package net.derekwilson.measureme;
 
-import java.sql.Date;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;

@@ -4,19 +4,13 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.Reader;
-import java.io.StringWriter;
-import java.io.Writer;
-
 import com.google.inject.Inject;
 
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import android.content.Context;
 import android.os.Bundle;
-import android.widget.Spinner;
 import android.widget.TextView;
-import roboguice.RoboGuice;
 import roboguice.activity.RoboActivity;
 import roboguice.inject.InjectView;
 

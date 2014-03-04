@@ -10,12 +10,8 @@ import android.database.Cursor;
 
 import net.derekwilson.measureme.data.interfaces.IMeasurementRepository;
 import net.derekwilson.measureme.data.interfaces.IMeasurementScaleRepository;
-import net.derekwilson.measureme.data.schema.AlarmTable;
 import net.derekwilson.measureme.data.schema.MeasurementTable;
-import net.derekwilson.measureme.logging.ILoggerFactory;
-import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Measurement;
-import net.derekwilson.measureme.model.MeasurementScaleValue;
 
 public class MeasurementRepository extends BaseRepository implements IMeasurementRepository {
 

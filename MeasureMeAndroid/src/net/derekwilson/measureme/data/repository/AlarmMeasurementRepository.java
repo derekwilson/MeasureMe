@@ -12,10 +12,6 @@ import com.google.inject.Inject;
 import net.derekwilson.measureme.data.interfaces.IAlarmMeasurementRepository;
 import net.derekwilson.measureme.data.interfaces.IMeasurementRepository;
 import net.derekwilson.measureme.data.schema.AlarmMeasurementTable;
-import net.derekwilson.measureme.data.schema.AlarmTable;
-import net.derekwilson.measureme.data.schema.MeasurementScaleTable;
-import net.derekwilson.measureme.logging.ILoggerFactory;
-import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Measurement;
 
 public class AlarmMeasurementRepository  extends BaseRepository implements IAlarmMeasurementRepository {

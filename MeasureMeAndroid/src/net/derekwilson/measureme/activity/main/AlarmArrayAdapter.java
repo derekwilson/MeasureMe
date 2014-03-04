@@ -1,7 +1,5 @@
 package net.derekwilson.measureme.activity.main;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
 
@@ -9,8 +7,6 @@ import com.google.inject.Inject;
 
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.model.Alarm;
-import net.derekwilson.measureme.model.Interval;
-import net.derekwilson.measureme.utility.ISystemTime;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;

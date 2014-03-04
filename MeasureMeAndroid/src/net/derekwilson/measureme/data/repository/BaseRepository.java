@@ -3,11 +3,9 @@ package net.derekwilson.measureme.data.repository;
 import com.google.inject.Inject;
 
 import net.derekwilson.measureme.MeasureMe;
-import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
 import net.derekwilson.measureme.data.interfaces.IBaseRepository;
 import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
-import net.derekwilson.measureme.model.Alarm;
 import android.content.Context;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;

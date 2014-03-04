@@ -12,15 +12,12 @@ import net.derekwilson.measureme.utility.IPreferencesHelper;
 import net.derekwilson.measureme.utility.PreferencesHelper;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
 import android.media.Ringtone;
 import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.Preference.OnPreferenceChangeListener;
-import android.preference.PreferenceActivity;
 import android.preference.RingtonePreference;
 
 public class SettingsActivity extends RoboPreferenceActivity implements OnSharedPreferenceChangeListener, OnPreferenceChangeListener {

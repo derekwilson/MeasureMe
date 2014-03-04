@@ -10,7 +10,6 @@ import roboguice.RoboGuice;
 import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
 import net.derekwilson.measureme.ioc.IoCModule;
 import net.derekwilson.measureme.logging.SlfLoggerFactory;
-import net.derekwilson.measureme.utility.PreferencesHelper;
 import android.app.Application;
 import android.content.Context;
 import android.content.pm.PackageInfo;

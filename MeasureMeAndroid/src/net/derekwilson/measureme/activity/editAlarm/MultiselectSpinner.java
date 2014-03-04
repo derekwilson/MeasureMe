@@ -1,6 +1,5 @@
 package net.derekwilson.measureme.activity.editAlarm;
 
-import java.util.Arrays;
 import java.util.List;
 
 import android.app.AlertDialog;

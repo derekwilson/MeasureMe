@@ -1,9 +1,5 @@
 package net.derekwilson.measureme.data;
 
-import org.slf4j.Logger;
-
-import com.google.inject.Inject;
-
 import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
 import net.derekwilson.measureme.data.schema.AlarmMeasurementTable;
 import net.derekwilson.measureme.data.schema.AlarmTable;

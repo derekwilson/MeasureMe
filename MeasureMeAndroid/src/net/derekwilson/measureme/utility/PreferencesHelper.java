@@ -1,13 +1,8 @@
 package net.derekwilson.measureme.utility;
 
-import java.util.List;
-
 import net.derekwilson.measureme.AlarmService;
-import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.main.MainActivity;
 import net.derekwilson.measureme.logging.ILoggerFactory;
-import net.derekwilson.measureme.model.Alarm;
-
 import com.google.inject.Inject;
 
 import android.content.Context;

@@ -5,11 +5,9 @@ import java.util.List;
 
 import com.google.inject.Inject;
 
-import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
 import net.derekwilson.measureme.data.interfaces.IAlarmMeasurementRepository;
 import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
 import net.derekwilson.measureme.data.schema.AlarmTable;
-import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Interval;
 import net.derekwilson.measureme.model.Measurement;

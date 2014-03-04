@@ -9,7 +9,6 @@ import com.google.inject.Inject;
 
 import roboguice.receiver.RoboBroadcastReceiver;
 
-import android.app.AlarmManager;
 import android.content.Context;
 import android.content.Intent;
 import android.os.PowerManager;
@@ -61,9 +60,12 @@ public class AlarmReceiver extends RoboBroadcastReceiver {
 	    context.startActivity(showAlarmIntent);
 	}
 
+	// if FULL_WAKE_LOCK does not work then we set the correct window flag (FLAG_TURN_SCREEN_ON) in the activity
+	// but we will try in case we are running on an old device
+	@SuppressWarnings("deprecation")
 	private PowerManager.WakeLock acquire() {
 		PowerManager.WakeLock wakeLock;
-        wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK |
+		wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK |
         									PowerManager.ACQUIRE_CAUSES_WAKEUP |
         									PowerManager.ON_AFTER_RELEASE,
         									TAG);
