@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="measureme" default="debug">    
+     
+    <target name="config_dev" depends="-set-dev-props, config">
+    </target>
+ 
+    <target name="config_prod" depends="-set-prod-props, config">
+    </target>
+     
+    <target name="dev" depends="-set-dev-props, config, -set-debug-files, -do-debug, -post-build"
+            description="Builds the application and signs it with a debug key.">
+    </target>
+ 
+    <target name="prod"
+                depends="clean, -set-prod-props, config, -set-release-mode, -release-obfuscation-check, -package, -post-package, 
+                         -release-prompt-for-password, -release-nosign, -release-sign, -post-build"
+                description="Builds the application in release mode.">
+    </target>
+ 
+    <target name="-set-dev-props">
+        <property name="config.production" value="false" />
+        <property name="config.loglevel" value="DEBUG" />
+        </target>
+ 
+    <target name="-set-prod-props">
+        <property name="config.production" value="true" />
+        <property name="config.loglevel" value="WARN" />
+        </target>
+     
+    <target name="config" depends="config_java, config_asset">
+    </target>
+     
+    <!-- Copy Config.java to our source tree, replacing custom tokens with values in build.properties. The configuration depends on "clean" because otherwise the build system will not detect changes in the configuration. -->
+    <target name="config_java">
+ 
+        <property name="config-java-target-path" value="${source.dir}/net/derekwilson/measureme"/>
+ 
+        <chmod file="${config-java-target-path}/MeasureMeBuildConfig.java" perm="+w"/>
+        <attrib file="${config-java-target-path}/MeasureMeBuildConfig.java" readonly="false"/>
+   
+        <!-- Copy the configuration file, replacing tokens in the file. -->
+        <copy file="config/MeasureMeBuildConfig.java" todir="${config-java-target-path}"
+              overwrite="true" encoding="utf-8">
+            <filterset>
+                <filter token="CONFIG.PRODUCTION" value="${config.production}"/>
+                <filter token="CONFIG.LOGLEVEL" value="${config.loglevel}"/>
+            </filterset>
+        </copy>
+   
+        <!-- Now set it to read-only, as we don't want people accidentally
+             editing the wrong one. NOTE: This step is unnecessary, but I do
+             it so the developers remember that this is not the original file. -->
+        <chmod file="${config-java-target-path}/MeasureMeBuildConfig.java" perm="-w"/>
+        <attrib file="${config-java-target-path}/MeasureMeBuildConfig.java" readonly="true"/>
+ 
+    </target>
+    
+        <!-- Copy Config.java to our source tree, replacing custom tokens with values in build.properties. The configuration depends on "clean" because otherwise the build system will not detect changes in the configuration. -->
+    <target name="config_asset">
+ 
+        <property name="config-asset-target-path" value="./assets"/>
+ 
+        <chmod file="${config-asset-target-path}/logback.xml" perm="+w"/>
+        <attrib file="${config-asset-target-path}/logback.xml" readonly="false"/>
+   
+        <!-- Copy the configuration file, replacing tokens in the file. -->
+        <copy file="config/logback.xml" todir="${config-asset-target-path}"
+              overwrite="true" encoding="utf-8">
+            <filterset>
+                <filter token="CONFIG.PRODUCTION" value="${config.production}"/>
+                <filter token="CONFIG.LOGLEVEL" value="${config.loglevel}"/>
+            </filterset>
+        </copy>
+   
+        <!-- Now set it to read-only, as we don't want people accidentally
+             editing the wrong one. NOTE: This step is unnecessary, but I do
+             it so the developers remember that this is not the original file. -->
+        <chmod file="${config-asset-target-path}/logback.xml" perm="-w"/>
+        <attrib file="${config-asset-target-path}/logback.xml" readonly="true"/>
+ 
+    </target>
+</project>

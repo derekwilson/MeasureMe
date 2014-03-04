@@ -5,6 +5,7 @@ import roboguice.activity.RoboPreferenceActivity;
 import com.google.inject.Inject;
 
 import net.derekwilson.measureme.MeasureMe;
+import net.derekwilson.measureme.MeasureMeBuildConfig;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
@@ -34,7 +35,10 @@ public class SettingsActivity extends RoboPreferenceActivity implements OnShared
 	    super.onCreate(savedInstanceState);       
 	    addPreferencesFromResource(R.xml.activity_settings);
 
-	    findPreference(PreferencesHelper.PREFS_VERSION).setSummary("Version " + MeasureMe.getVersionName(getApplicationContext()));
+	    findPreference(PreferencesHelper.PREFS_VERSION).setSummary(
+	    		"Version " + MeasureMe.getVersionName(getApplicationContext()) +
+	    		(MeasureMeBuildConfig.PRODUCTION ? " (prod)" : " (dev)")
+	    		);
 	}
 
 	@Override

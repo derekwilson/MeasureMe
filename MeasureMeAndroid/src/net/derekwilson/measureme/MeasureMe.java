@@ -27,7 +27,7 @@ public class MeasureMe extends Application {
 
 	@Override
     public void onCreate() {
-		_logger.debug("Application started v{}", getVersionName(getApplicationContext()));
+		_logger.warn("Application started v{}, debug {}, production build {}", getVersionName(getApplicationContext()),BuildConfig.DEBUG,MeasureMeBuildConfig.PRODUCTION);
 
 		super.onCreate();
 		PreferenceManager.setDefaultValues(this, R.xml.activity_settings, false);
