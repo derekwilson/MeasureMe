@@ -142,7 +142,6 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		if (_alarm.getMeasurements() == null || _alarm.getMeasurements().size() < 1) {
 			logger.getCurrentApplicationLogger().debug("ShowAlarmActivity no measurments specified for alarm id {}", id);
 
-	        // leave this commented out so that the turn alarms on button works on the main activity
 			finish();
 			return;
 		}
