@@ -42,7 +42,7 @@ public class RecordedMeasurement {
 	}
 
 	public String getHeaders() {
-		return "Time,Value,Label";
+		return "Time,Value,MeasureId,Label";
 	}
 
 	// Will be used to render the recorded measurement
@@ -55,7 +55,18 @@ public class RecordedMeasurement {
 		buffer.append(",");
 		buffer.append(this.measurementScaleValue);
 		buffer.append(",");
+		if (this.measurement != null) {
+			buffer.append(this.measurement.getId());
+		} else {
+			buffer.append("-1");
+		}
+		buffer.append(",\"");
+		if (this.measurement != null) {
+			buffer.append(this.measurement.getName());
+			buffer.append(": ");
+		}
 		buffer.append(this.label);
+		buffer.append("\"");
 
 		return buffer.toString();
 	}	
