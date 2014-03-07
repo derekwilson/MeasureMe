@@ -18,7 +18,7 @@ ant config_dev
 or
 ant config_prod 
 
-To perform the builds you can type
+To perform the builds type
 
 ant dev
 or 
@@ -26,6 +26,32 @@ ant prod
 
 (for prod builds you will need to supply your own keystore details in ant.properties)
 
+To run the unit tests type
 
+ant test-report-junit
+
+Test reports are in ,/test-report-html/index.html
+
+The continuous integration build is
+
+ant ci
+
+This will clean the app, build the app, clean the tests and run the tests
+
+Projects can also be compiled and run in Eclipse
+
+Into your workspace you will need to import
+
+.\AndroidSupport\support\v7\appcompat
+
+.\MeasureMeAndroid
+
+.\MeasureMeAndroid\tests
+
+Run MeasureMe as an android app
+
+Run MeasureMeTests as a Junit test project - you can use the Eclipse test runner
+
+Note you appear to need to clean when swapping from Eclipe to Ant and back
 
  

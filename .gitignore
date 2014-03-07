@@ -11,6 +11,8 @@
 # Generated files
 bin/
 gen/
+tmp/
+test-reports/
 
 # Gradle files
 .gradle/
