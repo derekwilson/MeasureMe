@@ -3,8 +3,6 @@ package net.derekwilson.measureme.model.alarm;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 
-import java.util.Calendar;
-
 import net.derekwilson.measureme.AndroidTestRunner;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Interval;
