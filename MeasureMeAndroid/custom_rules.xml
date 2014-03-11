@@ -19,6 +19,12 @@
                 description="Builds the application in release mode.">
     </target>
  
+    <target name="prod_nosign"
+                depends="clean, -set-prod-props, config, -set-release-mode, -release-obfuscation-check, -package, -post-package, 
+                         -release-nosign, -post-build"
+                description="Builds the application in release mode.">
+    </target>
+ 
     <target name="-set-dev-props">
         <property name="config.production" value="false" />
         <property name="config.loglevel" value="DEBUG" />
@@ -165,6 +171,7 @@
             <batchtest todir="${test.report.dir}">
                 <fileset dir="${test.project.source.dir}">
                     <include name="**/*Test.java"/>
+                    <include name="**/*Tests.java"/>
                 </fileset>
             </batchtest>
             <classpath refid="test_classpath"/>
@@ -181,7 +188,7 @@
     </target>    
 
     <!-- CI build -->
-    <target name="ci" depends="clean, dev, test-report-junit">
+    <target name="ci" depends="clean, prod_nosign, test-report-junit">
     </target>
     
     
