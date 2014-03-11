@@ -8,6 +8,10 @@ This is an eclipse project you will need to install ADT bundle from here
 
 http://developer.android.com/sdk/index.html
 
+You will also need the Java SE JDK
+
+http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html
+
 ANT is used to control the build configuration you can get ANT from here
 
 https://ant.apache.org/bindownload.cgi
