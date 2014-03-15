@@ -35,15 +35,15 @@ public class AlarmArrayAdapter extends ArrayAdapter<Alarm> {
 		
 		TextView label = (TextView) rowView.findViewById(R.id.alarm_row_label);
 		label.setText("Every " + thisAlarm.getInterval().getValue() +
-					" " + thisAlarm.getInterval().getStrideText(this.context.getResources()) +
-					" measure " + thisAlarm.getMeasurements().get(0).getName()
+					" " + thisAlarm.getInterval().getStrideText(this.context.getResources())
 				);
-		//label.setText(thisAlarm.toString());
 
+		TextView subLabel = (TextView) rowView.findViewById(R.id.alarm_row_sub_label);
+		subLabel.setText("Measure " + thisAlarm.getMeasurementsNames());
+		
 		TextView status = (TextView) rowView.findViewById(R.id.alarm_row_status);
 		// TODO work out how to inject an ISystemTime
 		status.setText("Next " + thisAlarm.getNextTriggerTimeFormatted(Calendar.getInstance()));
-		//status.setText("Starting " + thisAlarm.getStartTimeFormatted());
 		
 		return rowView;
 	}

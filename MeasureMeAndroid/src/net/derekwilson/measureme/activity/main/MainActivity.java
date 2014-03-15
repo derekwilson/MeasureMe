@@ -41,7 +41,7 @@ public class MainActivity extends ActionBarActivity {
 	public static final String BROADCAST_PARAM_RELOAD_NEEDED = "reload";
 
 	public static final String ACTIVITY_PARAM_ALARM_ID = "alarmId";
-	public static final String ACTIVITY_PARAM_MEASUREMENT_ID = "measurementId";
+	public static final String ACTIVITY_PARAM_MEASUREMENT_IDS = "measurementIds";
 
 	@Inject
     private ILoggerFactory logger;

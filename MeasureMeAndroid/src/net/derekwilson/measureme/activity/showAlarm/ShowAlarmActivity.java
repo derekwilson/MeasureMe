@@ -27,13 +27,16 @@ import android.view.View.OnClickListener;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 
 public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 
 	class MeasurementType {
 		public boolean alarm;
-		public long id;
+		public long alarmid;
+		public long[] measurementids;
 	}
 
 	@Inject
@@ -58,6 +61,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 	private Measurement _measure;
 	private Ringtone _ringtone;
 
+	public static final String SCALE_GROUP_TAG = "MeasureMe.ScaleGroup";
 	public static final String SCALE_BUTTON_TAG = "MeasureMe.ScaleButton";
 
 	private void LoadAlarm(final long id)
@@ -78,23 +82,39 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		});
 	}
 
-	private void RenderMeasurementScale(LinearLayout layout, Measurement measure) {
+	private void RenderMeasurementScale(LinearLayout layout, Measurement measure, boolean hasMultipleAlarms) {
 		logger.getCurrentApplicationLogger().debug("RenderMeasure Name: {}, With {} scale values", measure.getName(), measure.getScale().size());
 
-		// remove any existing layout
-		layout.removeAllViews();
-		
 		TextView txtTitle = new TextView(this);
 		txtTitle.setText("Measure " + measure.getName());
         layout.addView(txtTitle);
-		
+
+        RadioGroup radioGroup = null;
+        if (hasMultipleAlarms) {
+        	radioGroup = new RadioGroup(this);
+        	radioGroup.setTag(SCALE_GROUP_TAG);
+	        layout.addView(radioGroup);
+        }
+        
 		for (MeasurementScaleValue scaleValue : measure.getScale()) {
-	        Button btnScaleValue = new Button(this);
+	        Button btnScaleValue = null;
+			if (hasMultipleAlarms) {
+				btnScaleValue = new RadioButton(this);
+			}
+			else {
+		        btnScaleValue = new Button(this);
+			}
 	        btnScaleValue.setText(scaleValue.getDisplayText());
 	        btnScaleValue.setId((int) scaleValue.getId());	// the DB ID is unique
 	        btnScaleValue.setTag(SCALE_BUTTON_TAG);
 	        btnScaleValue.setOnClickListener(this);
-	        layout.addView(btnScaleValue);
+	        
+	        if (hasMultipleAlarms) {
+	        	radioGroup.addView(btnScaleValue);
+	        }
+	        else {
+		        layout.addView(btnScaleValue);
+	        }
 		}
 	}
 
@@ -143,23 +163,41 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 			return;
 		}
 
-		// TODO: support multiple measurements
+		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
+		if (_alarm.hasMultipleMeasurements()) {
+			dismiss.setText("Done");
+		}
+
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
-		RenderMeasurementScale(layout,_alarm.getMeasurements().get(0));
+		// remove any existing layout
+		layout.removeAllViews();
+		
+		for (Measurement measure : _alarm.getMeasurements()) {
+			RenderMeasurementScale(layout,measure,_alarm.hasMultipleMeasurements());
+		}
 		RenderNonvisualPrompt();
 	}
 
-	private void RenderMeasurment(final long id) {
-		LoadMeasurement(id);
-		if (_measure == null) {
-			logger.getCurrentApplicationLogger().debug("ShowAlarmActivity cannot find measurement with id {}", id);
-			finish();
-			return;
+	private void RenderMeasurments(long[] measurementIds) {
+		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
+		if (measurementIds.length > 1) {
+			dismiss.setText("Done");
 		}
-		
+
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
-		RenderMeasurementScale(layout,_measure);
-		//RenderNonvisualPrompt();
+		// remove any existing layout
+		layout.removeAllViews();
+
+		for (long id : measurementIds) {
+			LoadMeasurement(id);
+			if (_measure == null) {
+				logger.getCurrentApplicationLogger().debug("ShowAlarmActivity cannot find measurement with id {}", id);
+				finish();
+				return;
+			}
+			RenderMeasurementScale(layout,_measure,measurementIds.length > 1);
+			//RenderNonvisualPrompt();
+		}
 	}
 
 	private void RenderNonvisualPrompt() {
@@ -172,31 +210,36 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 	
 	private void Render(MeasurementType measurement) {
 		if (measurement.alarm) {
-			RenderAlarm(measurement.id);
+			RenderAlarm(measurement.alarmid);
 		}
 		else  {
-			RenderMeasurment(measurement.id);
+			RenderMeasurments(measurement.measurementids);
 		}
 	}
 	
 	MeasurementType ProcessIntent(Intent intent) {
-		long measurmentId = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_ID, 0);
-		logger.getCurrentApplicationLogger().debug("ProcessIntent, MeasurmentId: {}", measurmentId);
+		String measurmentIds = intent.getStringExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_IDS);
+		logger.getCurrentApplicationLogger().debug("ProcessIntent, MeasurmentId: {}", measurmentIds);
 
 		long alarmId = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
 		logger.getCurrentApplicationLogger().debug("ProcessIntent, AlarmId {}", alarmId);
 
 		MeasurementType returnValue = new MeasurementType();
 		returnValue.alarm = true;
-		returnValue.id = -1;
+		returnValue.alarmid = -1;
 		
 		if (alarmId != 0) {
 			returnValue.alarm = true;
-			returnValue.id = alarmId;
+			returnValue.alarmid = alarmId;
 			return returnValue;
-		} else if (measurmentId != 0) {
+		} else if (measurmentIds != null) {
+			String[] ids = measurmentIds.trim().split(",");
 			returnValue.alarm = false;
-			returnValue.id = measurmentId;
+			returnValue.measurementids = new long[ids.length];
+			int index = 0;
+			for (String id : ids) {
+				returnValue.measurementids[index++] = Long.parseLong(id);
+			}
 		}
 		
 		return returnValue;
@@ -250,7 +293,8 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		RecordSkip(originalParameter);
 		
 		if (originalParameter.alarm == thisParameter.alarm &&
-				originalParameter.id == thisParameter.id) {
+				originalParameter.alarmid == thisParameter.alarmid) {
+			// cannot do multiple MeasureNow requests so we do not need to check for them
 			logger.getCurrentApplicationLogger().debug("new intent is the same as the old one");
 			return;
 		}
@@ -264,21 +308,51 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		if (_ringtone != null) {
 			_ringtone.stop();
 		}
+		
+		MeasurementType measureType = ProcessIntent(getIntent());
+		boolean multipleMeasures = false;
+		if (measureType.alarm && _alarm != null && _alarm.hasMultipleMeasurements()) {
+			multipleMeasures = true;
+		}
+		if (!measureType.alarm && measureType.measurementids != null && measureType.measurementids.length > 1) {
+			multipleMeasures = true;
+		}
+		
 		switch(view.getId()) {
 			case R.id.dismissAlarm:
+				if (multipleMeasures) {
+					// we need to record any checked items
+					LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
+					int maxGroups = layout.getChildCount();
+					for (int groupIndex = 0; groupIndex < maxGroups; groupIndex++) {
+						View thisGroup = layout.getChildAt(groupIndex);
+						if (SCALE_GROUP_TAG.equals(thisGroup.getTag())) {
+							// we have found a group
+							int selectedRadioId = ((RadioGroup) thisGroup).getCheckedRadioButtonId();
+							if (_alarm != null) {
+								RecordAlarmMeasurement(selectedRadioId);
+							}
+							else {
+								RecordNowMeasurement(selectedRadioId, measureType.measurementids);
+							}
+						}
+					}
+				}
 				logger.getCurrentApplicationLogger().debug("ShowAlarmActivity - dismissing");
 				finish();
 				break;
 		}
-		//Object tag = view.getTag();
 		if (SCALE_BUTTON_TAG.equals(view.getTag())) {
-			if (_alarm != null) {
-				RecordAlarmMeasurement(view.getId());
+			// we only process and exit for single measurements
+			if (!multipleMeasures) {
+				if (_alarm != null) {
+					RecordAlarmMeasurement(view.getId());
+				}
+				else {
+					RecordNowMeasurement(view.getId(), measureType.measurementids);
+				}
+				finish();
 			}
-			else if (_measure != null) {
-				RecordNowMeasurement(view.getId());
-			}
-			finish();
 		}
 	}
 
@@ -304,12 +378,17 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 	}
 
-	private void RecordNowMeasurement(int buttonId) {
-		if (_measure == null) {
-			logger.getCurrentApplicationLogger().debug("RecordNowMeasurement: cannot record as there is no alarm");
-			return;
+	private void RecordNowMeasurement(int buttonId, long[] measurementIds) {
+		for (long id : measurementIds) {
+			LoadMeasurement(id);
+			if (_measure == null) {
+				logger.getCurrentApplicationLogger().debug("RecordNowMeasurement: cannot find measurement with id {}", id);
+			}
+			else {
+				// try all the measures that we rendered
+				RecordMeasurement(_measure,buttonId);
+			}
 		}
-		RecordMeasurement(_measure,buttonId);
 	}
 
 	private void RecordAlarmMeasurement(int buttonId) {

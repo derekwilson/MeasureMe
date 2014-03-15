@@ -179,7 +179,7 @@
         <fail if="junit.failure" message="Unit test(s) failed. See reports in ${test.report.dir}"/>
     </target>
 
-    <target name="test-report-junit" depends="clean_test, test" description="Generate JUnit HTML reports">
+    <target name="run_tests" depends="clean_test, test" description="Generate JUnit HTML reports">
         <mkdir dir="${test.html.dir}"/>
         <junitreport todir="${test.report.dir}">
             <fileset dir="${test.report.dir}" includes="TEST-*.xml"/>
@@ -188,7 +188,7 @@
     </target>    
 
     <!-- CI build -->
-    <target name="ci" depends="clean, prod_nosign, test-report-junit">
+    <target name="ci" depends="clean, prod_nosign, run_tests">
     </target>
     
     

@@ -84,6 +84,45 @@ public class Alarm {
 		this.measurements = measurements;
 	}
 
+	public boolean hasMultipleMeasurements() {
+		if (this.measurements == null) {
+			return false;
+		}
+		return this.measurements.size() > 1;
+	}
+
+	public String getMeasurementsAsValueString() {
+		boolean first = true;
+		StringBuilder retValue = new StringBuilder();
+
+		for(Measurement measure : this.measurements) {
+			if (first) {
+				first = false;
+			}
+			else {
+				retValue.append(",");
+			}
+			retValue.append(measure.getId());
+		}
+		return retValue.toString();
+	}
+	
+	public String getMeasurementsNames() {
+		boolean first = true;
+		StringBuilder retValue = new StringBuilder();
+
+		for(Measurement measure : this.measurements) {
+			if (first) {
+				first = false;
+			}
+			else {
+				retValue.append(", ");
+			}
+			retValue.append(measure.getName());
+		}
+		return retValue.toString();
+	}
+	
 	public long getIntervalMilliseconds() {
 		return this.interval.getMilliseconds();
 	}

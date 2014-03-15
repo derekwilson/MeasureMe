@@ -11,6 +11,7 @@ import android.database.Cursor;
 import net.derekwilson.measureme.data.interfaces.IMeasurementRepository;
 import net.derekwilson.measureme.data.interfaces.IMeasurementScaleRepository;
 import net.derekwilson.measureme.data.schema.MeasurementTable;
+import net.derekwilson.measureme.model.DisplayValuePairs;
 import net.derekwilson.measureme.model.Measurement;
 
 public class MeasurementRepository extends BaseRepository implements IMeasurementRepository {
@@ -111,6 +112,36 @@ public class MeasurementRepository extends BaseRepository implements IMeasuremen
 		return measures;
 	}
 
+	public DisplayValuePairs getAllDisplayValuePairs() {
+		DisplayValuePairs pairs = new DisplayValuePairs();
+		List<String> display = new ArrayList<String>();
+		List<String> value = new ArrayList<String>();
+
+		Cursor cursor = getDatabase().query(MeasurementTable.TABLE_MEASUREMENT, allColumns, null, null, null, null,MeasurementTable.COLUMN_NAME);
+		
+		try {
+			int max = cursor.getCount();
+
+			int index = 0;
+			cursor.moveToFirst();
+			while (!cursor.isAfterLast()) {
+				display.add(cursor.getString((cursor.getColumnIndex(MeasurementTable.COLUMN_NAME))));
+				value.add(cursor.getString((cursor.getColumnIndex(MeasurementTable.COLUMN_ID))));
+				cursor.moveToNext();
+			}
+		}
+		finally {
+			// make sure to close the cursor
+			if (cursor != null) {
+				cursor.close();
+			}
+		}
+
+		pairs.setDisplay(display);
+		pairs.setValue(value);
+		return pairs;
+	}
+	
 	private Measurement cursorToMeasurement(Cursor cursor) {
 		Measurement measurement = new Measurement();
 		measurement.setId(cursor.getInt((cursor.getColumnIndex(MeasurementTable.COLUMN_ID))));
