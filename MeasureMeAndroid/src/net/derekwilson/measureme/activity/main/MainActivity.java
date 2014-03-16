@@ -42,6 +42,7 @@ public class MainActivity extends ActionBarActivity {
 
 	public static final String ACTIVITY_PARAM_ALARM_ID = "alarmId";
 	public static final String ACTIVITY_PARAM_MEASUREMENT_IDS = "measurementIds";
+	public static final String ACTIVITY_PARAM_STATE = "state";
 
 	@Inject
     private ILoggerFactory logger;

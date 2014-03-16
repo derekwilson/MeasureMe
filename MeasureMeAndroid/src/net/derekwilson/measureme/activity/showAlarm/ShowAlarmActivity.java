@@ -33,7 +33,14 @@ import android.widget.TextView;
 
 public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 
+	enum AlarmState {
+		New,		// the alarm has not been displayed yet
+		Rang,		// the alarm has run but the measurement has not been taken yet
+		Dismissed	// measurement has been taken and the alarm dismissed
+	}
+	
 	class MeasurementType {
+		public AlarmState state;
 		public boolean alarm;
 		public long alarmid;
 		public long[] measurementids;
@@ -126,7 +133,8 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
         startService(operation);
 	}
 	
-	private void RenderAlarm(final long id) {
+	private void RenderAlarm(AlarmState state,final long id) {
+        logger.getCurrentApplicationLogger().debug("RenderAlarm id {}, state {}", id, state);
 
 		if (!preferences.getAlarmsEnabled()) {
 			// belt and braces 
@@ -175,10 +183,12 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		for (Measurement measure : _alarm.getMeasurements()) {
 			RenderMeasurementScale(layout,measure,_alarm.hasMultipleMeasurements());
 		}
-		RenderNonvisualPrompt();
+		if (state == AlarmState.New) {
+			RenderNonvisualPrompt();
+		}
 	}
 
-	private void RenderMeasurments(long[] measurementIds) {
+	private void RenderMeasurments(AlarmState state,long[] measurementIds) {
 		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
 		if (measurementIds.length > 1) {
 			dismiss.setText("Done");
@@ -210,11 +220,12 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 	
 	private void Render(MeasurementType measurement) {
 		if (measurement.alarm) {
-			RenderAlarm(measurement.alarmid);
+			RenderAlarm(measurement.state,measurement.alarmid);
 		}
 		else  {
-			RenderMeasurments(measurement.measurementids);
+			RenderMeasurments(measurement.state,measurement.measurementids);
 		}
+		SetState(AlarmState.Rang);
 	}
 	
 	MeasurementType ProcessIntent(Intent intent) {
@@ -224,14 +235,17 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		long alarmId = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
 		logger.getCurrentApplicationLogger().debug("ProcessIntent, AlarmId {}", alarmId);
 
+		int state = intent.getIntExtra(MainActivity.ACTIVITY_PARAM_STATE, 0);
+		logger.getCurrentApplicationLogger().debug("ProcessIntent, State {}", state);
+
 		MeasurementType returnValue = new MeasurementType();
 		returnValue.alarm = true;
 		returnValue.alarmid = -1;
+		returnValue.state = AlarmState.New;
 		
 		if (alarmId != 0) {
 			returnValue.alarm = true;
 			returnValue.alarmid = alarmId;
-			return returnValue;
 		} else if (measurmentIds != null) {
 			String[] ids = measurmentIds.trim().split(",");
 			returnValue.alarm = false;
@@ -241,16 +255,52 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 				returnValue.measurementids[index++] = Long.parseLong(id);
 			}
 		}
+
+		switch (state) {
+		case 1:
+			returnValue.state = AlarmState.Rang;
+			break;
+		case 2:
+			returnValue.state = AlarmState.Dismissed;
+			break;
+		default:
+			returnValue.state = AlarmState.New;
+			break;
+		}
 		
 		return returnValue;
+	}
+
+	private void SetState(AlarmState newState) {
+		Intent currentIntent = getIntent();
+		int state = 0;
+		switch (newState) {
+		case New:
+			state = 0;
+			break;
+		case Rang:
+			state = 1;
+			break;
+		case Dismissed:
+			state = 2;
+			break;
+		}
+		currentIntent.putExtra(MainActivity.ACTIVITY_PARAM_STATE, state);
+		setIntent(currentIntent);
 	}
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		logger.getCurrentApplicationLogger().debug("ShowAlarmActivity.onCreate()");
+		MeasurementType measurementType = ProcessIntent(getIntent());
+		if (measurementType.state == AlarmState.Dismissed) {
+			logger.getCurrentApplicationLogger().debug("intent has already been dismissed");
+			finish();
+		}
+
 		setContentView(R.layout.activity_show_alarm);
-		Render(ProcessIntent(getIntent()));
+		Render(measurementType);
 	}
 
     @Override
@@ -290,6 +340,11 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		MeasurementType originalParameter = ProcessIntent(getIntent());
 		MeasurementType thisParameter = ProcessIntent(intent);
 
+		if (thisParameter.state == AlarmState.Dismissed) {
+			logger.getCurrentApplicationLogger().debug("new intent has already been dismissed");
+			finish();
+		}
+		
 		RecordSkip(originalParameter);
 		
 		if (originalParameter.alarm == thisParameter.alarm &&
@@ -339,6 +394,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 					}
 				}
 				logger.getCurrentApplicationLogger().debug("ShowAlarmActivity - dismissing");
+				SetState(AlarmState.Dismissed);
 				finish();
 				break;
 		}
@@ -351,6 +407,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 				else {
 					RecordNowMeasurement(view.getId(), measureType.measurementids);
 				}
+				SetState(AlarmState.Dismissed);
 				finish();
 			}
 		}
