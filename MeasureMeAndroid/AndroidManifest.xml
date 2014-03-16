@@ -47,6 +47,7 @@
         <activity
             android:name=".activity.showAlarm.ShowAlarmActivity"
             android:launchMode="singleTop"
+            android:excludeFromRecents="true"
             android:label="@string/title_activity_show_alarm" >
         </activity>
         <activity
