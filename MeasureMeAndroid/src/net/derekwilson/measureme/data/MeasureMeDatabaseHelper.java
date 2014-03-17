@@ -17,8 +17,16 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	protected SQLiteDatabase _database;
 
 	private static final String DATABASE_NAME = "measureme.db";
-	private static final int DATABASE_VERSION = 10;
+	private static final int DATABASE_VERSION = 11;
 
+	// Schema changes
+	//
+	// 	Schema Version		Notes
+	//
+	//	10					Initial public release v1.0.0
+	//	11					Added render type column to MeasurementTable v1.0.2
+	//
+	
 	public MeasureMeDatabaseHelper(Context context, ILoggerFactory logger) {
 	    super(context, DATABASE_NAME, null, DATABASE_VERSION);
 		_logger = logger;
@@ -29,14 +37,10 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 		MeasurementScaleTable.onInitialiseData(database);
 	}
 	
-	public static boolean isSchemaChange(int oldVersion, int newVersion) {
-		// if we need to we can put some hard coded logic in here
-		// but in general as long as we are in the same block of 1,000 we consider that there has not been a schema change that affects user data
-		
-		int oldVersionBlock = oldVersion / 1000;
-		int newVersionBlock = newVersion / 1000;
-		
-		return oldVersionBlock != newVersionBlock;
+	public static boolean isSchemaUpgradeThroughVersion(int oldVersion, int newVersion, int versionToCheckFor) {
+		return 
+				oldVersion < versionToCheckFor &&
+				newVersion >= versionToCheckFor;
 	}
 	
 	@Override
@@ -52,7 +56,7 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	
 	@Override
 	public void onUpgrade(SQLiteDatabase database, int oldVersion, int newVersion) {
-		_logger.getCurrentApplicationLogger().debug("Upgrading database from version {} to {}, userSchemaChanged {}", oldVersion, newVersion, isSchemaChange(oldVersion,newVersion));
+		_logger.getCurrentApplicationLogger().debug("Upgrading database from version {} to {}", oldVersion, newVersion);
 		AlarmMeasurementTable.onUpgrade(database, oldVersion, newVersion);
 		MeasurementScaleTable.onUpgrade(database, oldVersion, newVersion);
 		MeasurementTable.onUpgrade(database, oldVersion, newVersion);

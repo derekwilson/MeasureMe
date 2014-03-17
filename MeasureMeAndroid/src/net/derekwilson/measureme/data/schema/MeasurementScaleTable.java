@@ -31,10 +31,7 @@ public class MeasurementScaleTable {
 	}
 
 	public static void onUpgrade(SQLiteDatabase database, int oldVersion,int newVersion) {
-		if (MeasureMeDatabaseHelper.isSchemaChange(oldVersion, newVersion)) {
-			database.execSQL("DROP TABLE IF EXISTS " + TABLE_MEASUREMENT_SCALE);
-			onCreate(database);
-		}
+		// schema changes go here
 	}	
 
 	public static void onInitialiseData(SQLiteDatabase database) {
@@ -242,6 +239,194 @@ public class MeasurementScaleTable {
 					" VALUES(32,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
 					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.PAIN_MEASURE_NRS11 +"')," +
 						"'10, Severe pain, disabling',10,10)");
+
+		// units of alcohol
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(33,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'0',0,0)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(34,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'0.5',1,1)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(35,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'1',2,2)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(36,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'1.5',3,3)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(37,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'2',4,4)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(38,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'2.5',5,5)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(39,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'3',6,6)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(40,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'3.5',7,7)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(41,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'4',8,8)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(42,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'4.5',9,9)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(43,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'5',10,10)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(44,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'5.5',11,11)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(45,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'6',12,12)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(46,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'6.5',13,13)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(47,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'7',14,14)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(48,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'7.5',15,15)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(49,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'8',16,16)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(50,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'8.5',17,17)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(51,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'9',18,18)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(52,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'9.5',19,19)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(53,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'10',20,20)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(54,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'11',22,21)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(55,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'12',24,22)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(56,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'13',26,23)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(57,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'14',28,24)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(58,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'15',30,25)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(59,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'16',32,26)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(60,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'17',34,27)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(61,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'18',36,28)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(62,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'19',38,29)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(63,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ALCOHOL_UNITS_MEASURE +"')," +
+						"'20+',40,30)");
 
 	}	
 }

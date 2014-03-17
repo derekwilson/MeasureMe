@@ -34,9 +34,6 @@ public class AlarmTable {
 	}
 
 	public static void onUpgrade(SQLiteDatabase database, int oldVersion,int newVersion) {
-		if (MeasureMeDatabaseHelper.isSchemaChange(oldVersion, newVersion)) {
-			database.execSQL("DROP TABLE IF EXISTS " + TABLE_ALARM);
-			onCreate(database);
-		}
+		// schema changes go here
 	}	
 }
