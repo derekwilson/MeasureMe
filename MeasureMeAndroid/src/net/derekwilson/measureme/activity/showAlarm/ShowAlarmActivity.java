@@ -89,7 +89,23 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		});
 	}
 
-	private void RenderMeasurementScale(LinearLayout layout, Measurement measure, boolean hasMultipleAlarms) {
+	private void RenderSingleButton(MeasurementScaleValue scaleValue, boolean hasMultipleMeasures, LinearLayout parent) {
+        Button btnScaleValue = null;
+		if (hasMultipleMeasures) {
+			btnScaleValue = new RadioButton(this);
+		}
+		else {
+	        btnScaleValue = new Button(this);
+		}
+        btnScaleValue.setText(scaleValue.getDisplayText());
+        btnScaleValue.setId((int) scaleValue.getId());	// the DB ID is unique
+        btnScaleValue.setTag(SCALE_BUTTON_TAG);
+        btnScaleValue.setOnClickListener(this);
+
+        parent.addView(btnScaleValue);
+	}
+	
+	private void RenderMeasurementScale(LinearLayout layout, Measurement measure, boolean hasMultipleMeasures) {
 		logger.getCurrentApplicationLogger().debug("RenderMeasure Name: {}, With {} scale values", measure.getName(), measure.getScale().size());
 
 		TextView txtTitle = new TextView(this);
@@ -97,31 +113,37 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
         layout.addView(txtTitle);
 
         RadioGroup radioGroup = null;
-        if (hasMultipleAlarms) {
+        if (hasMultipleMeasures) {
         	radioGroup = new RadioGroup(this);
         	radioGroup.setTag(SCALE_GROUP_TAG);
 	        layout.addView(radioGroup);
         }
         
-		for (MeasurementScaleValue scaleValue : measure.getScale()) {
-	        Button btnScaleValue = null;
-			if (hasMultipleAlarms) {
-				btnScaleValue = new RadioButton(this);
-			}
-			else {
-		        btnScaleValue = new Button(this);
-			}
-	        btnScaleValue.setText(scaleValue.getDisplayText());
-	        btnScaleValue.setId((int) scaleValue.getId());	// the DB ID is unique
-	        btnScaleValue.setTag(SCALE_BUTTON_TAG);
-	        btnScaleValue.setOnClickListener(this);
-	        
-	        if (hasMultipleAlarms) {
-	        	radioGroup.addView(btnScaleValue);
-	        }
-	        else {
-		        layout.addView(btnScaleValue);
-	        }
+        for (int scaleValueIndex=0; scaleValueIndex<measure.getScale().size();) {
+
+        	MeasurementScaleValue scaleValue = measure.getScale().get(scaleValueIndex++);
+        	RenderSingleButton(scaleValue,hasMultipleMeasures,hasMultipleMeasures ? radioGroup : layout);
+
+/*
+        	LinearLayout row = new LinearLayout(this);
+
+        	MeasurementScaleValue scaleValue = measure.getScale().get(scaleValueIndex++);
+        	RenderSingleButton(scaleValue,hasMultipleMeasures,row);
+
+        	if (measure.getRenderType() == Measurement.RenderType.TwoColumn) {
+        		if (scaleValueIndex<measure.getScale().size()) {
+                	scaleValue = measure.getScale().get(scaleValueIndex++);
+                	RenderSingleButton(scaleValue,hasMultipleMeasures,row);
+            	}
+        	}
+        	
+        	if (hasMultipleMeasures) {
+            	radioGroup.addView(row);
+            }
+            else {
+    	        layout.addView(row);
+            }
+*/
 		}
 	}
 

@@ -4,10 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Measurement {
+	
+	public enum RenderType {
+		SingleColumn,
+		TwoColumn
+	}
+	
 	private long id;
 	private String name;
 	private boolean editable;
 	private boolean recordMissed;
+	private RenderType renderType;
 	private List<MeasurementScaleValue> scale;
 
 	public Measurement() {
@@ -44,6 +51,14 @@ public class Measurement {
 
 	public void setRecordMissed(boolean recordMissed) {
 		this.recordMissed = recordMissed;
+	}
+
+	public RenderType getRenderType() {
+		return renderType;
+	}
+
+	public void setRenderType(RenderType renderType) {
+		this.renderType = renderType;
 	}
 
 	public List<MeasurementScaleValue> getScale() {

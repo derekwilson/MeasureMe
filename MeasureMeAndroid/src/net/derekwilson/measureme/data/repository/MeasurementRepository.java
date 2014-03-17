@@ -23,7 +23,8 @@ public class MeasurementRepository extends BaseRepository implements IMeasuremen
 			MeasurementTable.COLUMN_ID,
 			MeasurementTable.COLUMN_NAME,
 			MeasurementTable.COLUMN_EDITABLE,
-			MeasurementTable.COLUMN_RECORD_MISSED
+			MeasurementTable.COLUMN_RECORD_MISSED,
+			MeasurementTable.COLUMN_RENDER_TYPE
 			};
 
 	@Inject
@@ -148,6 +149,12 @@ public class MeasurementRepository extends BaseRepository implements IMeasuremen
 		measurement.setName(cursor.getString((cursor.getColumnIndex(MeasurementTable.COLUMN_NAME))));
 		measurement.setEditable((cursor.getInt((cursor.getColumnIndex(MeasurementTable.COLUMN_EDITABLE))) == 0 ? false : true ));
 		measurement.setRecordMissed((cursor.getInt((cursor.getColumnIndex(MeasurementTable.COLUMN_RECORD_MISSED))) == 0 ? false : true ));
+		int type = cursor.getInt((cursor.getColumnIndex(MeasurementTable.COLUMN_RENDER_TYPE)));
+		Measurement.RenderType renderType = Measurement.RenderType.SingleColumn;
+		if (type == 1) {
+			renderType = Measurement.RenderType.TwoColumn;
+		}
+		measurement.setRenderType(renderType);
 		return measurement;
 	}
 }
