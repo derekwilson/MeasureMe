@@ -19,7 +19,7 @@ public class MeasurementTable {
 	public static final String FALLING_ASLEEP_MEASURE = "Sleep - Falling Asleep"; 
 	public static final String SLEEP_MEASURE = "Sleep - Quality"; 
 	public static final String WAKE_UP_MEASURE = "Sleep - Waking Up"; 
-	public static final String ALCOHOL_UNITS_MEASURE = "Units of Alcohol"; 
+	public static final String UNITS_MEASURE = "Units Consumed"; 
 	
 	// Database creation SQL statement
 	private static final String DATABASE_CREATE = "create table " 
@@ -61,6 +61,6 @@ public class MeasurementTable {
 		database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + "," + COLUMN_RENDER_TYPE + ")" +
 				" VALUES(6,'" + PAIN_MEASURE_NRS11 + "',0,1,0)");
 		database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + "," + COLUMN_RENDER_TYPE + ")" +
-				" VALUES(7,'" + ALCOHOL_UNITS_MEASURE + "',0,1,1)");
+				" VALUES(7,'" + UNITS_MEASURE + "',0,1,1)");
 	}
 }
