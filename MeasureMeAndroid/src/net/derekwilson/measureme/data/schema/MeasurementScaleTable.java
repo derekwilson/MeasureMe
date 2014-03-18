@@ -1,6 +1,5 @@
 package net.derekwilson.measureme.data.schema;
 
-import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
 import android.database.sqlite.SQLiteDatabase;
 
 public class MeasurementScaleTable {
@@ -163,13 +162,13 @@ public class MeasurementScaleTable {
 					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
 					" VALUES(20,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
 					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.WAKE_UP_MEASURE +"')," +
-						"'Groggy slow to wake up',0,0)");
+						"'Groggy slow to wake up',1,1)");
 		database.execSQL("INSERT or REPLACE INTO " + 
 				TABLE_MEASUREMENT_SCALE +
 					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
 					" VALUES(21,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
 					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.WAKE_UP_MEASURE +"')," +
-						"'Rested & refreshed',0,0)");
+						"'Rested & refreshed',2,2)");
 
 		// pain NRS 11
 		// pain

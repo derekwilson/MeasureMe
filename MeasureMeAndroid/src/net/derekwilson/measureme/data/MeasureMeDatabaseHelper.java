@@ -17,7 +17,7 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	protected SQLiteDatabase _database;
 
 	private static final String DATABASE_NAME = "measureme.db";
-	private static final int DATABASE_VERSION = 11;
+	private static final int DATABASE_VERSION = 12;
 
 	// Schema changes
 	//
@@ -25,6 +25,7 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	//
 	//	10					Initial public release v1.0.0
 	//	11					Added render type column to MeasurementTable v1.0.2
+	//	12					Fixed sleep - wake up scale column_value (all were zero)
 	//
 	
 	public MeasureMeDatabaseHelper(Context context, ILoggerFactory logger) {

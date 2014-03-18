@@ -1,6 +1,5 @@
 package net.derekwilson.measureme.data.schema;
 
-import net.derekwilson.measureme.data.MeasureMeDatabaseHelper;
 import android.database.sqlite.SQLiteDatabase;
 
 public class AlarmMeasurementTable {

@@ -29,6 +29,8 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.TableLayout;
+import android.widget.TableRow;
 import android.widget.TextView;
 
 public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
@@ -69,8 +71,11 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 	private Ringtone _ringtone;
 
 	public static final String SCALE_GROUP_TAG = "MeasureMe.ScaleGroup";
+	public static final String SCALE_GROUP2_TAG = "MeasureMe.ScaleGroup2";
 	public static final String SCALE_BUTTON_TAG = "MeasureMe.ScaleButton";
 
+	/************* DB *************************/
+	
 	private void LoadAlarm(final long id)
 	{
 		alarmRepo.executeInOpenContext(new IRepositoryAction () {
@@ -89,8 +94,10 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		});
 	}
 
+	/*************** Render ***************************/
+	
 	private void RenderSingleButton(MeasurementScaleValue scaleValue, boolean hasMultipleMeasures, LinearLayout parent) {
-        Button btnScaleValue = null;
+		Button btnScaleValue = null;
 		if (hasMultipleMeasures) {
 			btnScaleValue = new RadioButton(this);
 		}
@@ -102,30 +109,47 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
         btnScaleValue.setTag(SCALE_BUTTON_TAG);
         btnScaleValue.setOnClickListener(this);
 
+        TableRow.LayoutParams itemParams = new TableRow.LayoutParams(TableRow.LayoutParams.FILL_PARENT, TableRow.LayoutParams.FILL_PARENT, 1f);
+
+        btnScaleValue.setLayoutParams(itemParams);
         parent.addView(btnScaleValue);
 	}
-	
-	private void RenderMeasurementScale(LinearLayout layout, Measurement measure, boolean hasMultipleMeasures) {
-		logger.getCurrentApplicationLogger().debug("RenderMeasure Name: {}, With {} scale values", measure.getName(), measure.getScale().size());
 
-		TextView txtTitle = new TextView(this);
-		txtTitle.setText("Measure " + measure.getName());
-        layout.addView(txtTitle);
-
-        RadioGroup radioGroup = null;
+	private void RenderSingleColumnMeasurementScale(LinearLayout layout, Measurement measure, boolean hasMultipleMeasures) {
+		RadioGroup radioGroup = null;
         if (hasMultipleMeasures) {
+        	// if we are laying out multiple scales then we dont want to use buttons
+        	// we want to use radio buttons and each scale needs its own group
         	radioGroup = new RadioGroup(this);
         	radioGroup.setTag(SCALE_GROUP_TAG);
 	        layout.addView(radioGroup);
         }
+
+        for (MeasurementScaleValue scaleValue : measure.getScale()) {
+        	// we can either add the button straight to the layout or to the radio group
+        	RenderSingleButton(scaleValue,hasMultipleMeasures,hasMultipleMeasures ? radioGroup : layout);
+		}
+	}
+	
+	private void RenderTwoColumnMeasurementScale(LinearLayout layout, Measurement measure, boolean hasMultipleMeasures) {
+		// just for simplicity we are going to put the table down for the 2 column layout for buttons and radiobuttons
+		// its just simpler and the Buttons dont mind the unneeded RadioGroupTableLayout
+
+		// we need to use the old layout
+		@SuppressWarnings("deprecation")
+		TableLayout.LayoutParams tableParams = new TableLayout.LayoutParams(TableLayout.LayoutParams.FILL_PARENT, TableLayout.LayoutParams.FILL_PARENT, 1f);
+		@SuppressWarnings("deprecation")
+		TableLayout.LayoutParams rowParams = new TableLayout.LayoutParams(TableLayout.LayoutParams.FILL_PARENT, TableLayout.LayoutParams.FILL_PARENT,1f);
+
+		RadioGroupTableLayout radioGroup = null;
+		radioGroup = new RadioGroupTableLayout(this);
+		radioGroup.setTag(SCALE_GROUP2_TAG);
+		radioGroup.setLayoutParams(tableParams);
+		layout.addView(radioGroup);
         
         for (int scaleValueIndex=0; scaleValueIndex<measure.getScale().size();) {
-
-        	MeasurementScaleValue scaleValue = measure.getScale().get(scaleValueIndex++);
-        	RenderSingleButton(scaleValue,hasMultipleMeasures,hasMultipleMeasures ? radioGroup : layout);
-
-/*
-        	LinearLayout row = new LinearLayout(this);
+        	TableRow row = new TableRow(this);
+        	row.setLayoutParams(rowParams);
 
         	MeasurementScaleValue scaleValue = measure.getScale().get(scaleValueIndex++);
         	RenderSingleButton(scaleValue,hasMultipleMeasures,row);
@@ -136,14 +160,25 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
                 	RenderSingleButton(scaleValue,hasMultipleMeasures,row);
             	}
         	}
-        	
-        	if (hasMultipleMeasures) {
-            	radioGroup.addView(row);
-            }
-            else {
-    	        layout.addView(row);
-            }
-*/
+
+        	radioGroup.addView(row);
+		}
+	}
+
+	private void RenderMeasurementScale(LinearLayout layout, Measurement measure, boolean hasMultipleMeasures) {
+		logger.getCurrentApplicationLogger().debug("RenderMeasurement Name: {}, With {} scale values", measure.getName(), measure.getScale().size());
+
+		TextView txtTitle = new TextView(this);
+		txtTitle.setText("Measure " + measure.getName());
+        layout.addView(txtTitle);
+
+		switch (measure.getRenderType()) {
+		case TwoColumn:
+			RenderTwoColumnMeasurementScale(layout,measure,hasMultipleMeasures);
+			break;
+		default:
+			RenderSingleColumnMeasurementScale(layout,measure,hasMultipleMeasures);
+			break;
 		}
 	}
 
@@ -249,6 +284,8 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 		SetState(AlarmState.Rang);
 	}
+
+	/*********** Lifecycle ******************************/
 	
 	MeasurementType ProcessIntent(Intent intent) {
 		String measurmentIds = intent.getStringExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_IDS);
@@ -380,6 +417,8 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		setIntent(intent);
 		Render(ProcessIntent(getIntent()));
 	}
+
+	/***************** Record measurement ************************/
 	
 	public void onClick(View view) {
 		if (_ringtone != null) {
@@ -403,9 +442,17 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 					int maxGroups = layout.getChildCount();
 					for (int groupIndex = 0; groupIndex < maxGroups; groupIndex++) {
 						View thisGroup = layout.getChildAt(groupIndex);
+						int selectedRadioId = -1;
 						if (SCALE_GROUP_TAG.equals(thisGroup.getTag())) {
 							// we have found a group
-							int selectedRadioId = ((RadioGroup) thisGroup).getCheckedRadioButtonId();
+							selectedRadioId = ((RadioGroup) thisGroup).getCheckedRadioButtonId();
+						}
+						else if (SCALE_GROUP2_TAG.equals(thisGroup.getTag())) {
+							// we have found a multi column group
+							selectedRadioId = ((RadioGroupTableLayout) thisGroup).getCheckedRadioButtonId();
+						}
+
+						if (selectedRadioId != -1) {
 							if (_alarm != null) {
 								RecordAlarmMeasurement(selectedRadioId);
 							}

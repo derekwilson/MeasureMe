@@ -17,7 +17,7 @@
 	        android:layout_height="wrap_content"
 	        android:layout_alignParentLeft="true"
 	        android:layout_alignParentTop="true"
-	        android:text="Measure" />
+	        android:text="@string/edit_prompt_measure" />
 	
 		<net.derekwilson.measureme.activity.editAlarm.MultiselectSpinner
 		    android:id="@+id/spnMeasure"
@@ -38,7 +38,7 @@
 	        android:layout_alignParentLeft="true"
 	        android:layout_below="@+id/spnMeasure"
 	        android:layout_marginTop="15dp"
-	        android:text="Start Date" />
+	        android:text="@string/edit_prompt_start_date" />
 	
 	    <TextView
 	        android:id="@+id/txtStartDate"
@@ -51,7 +51,7 @@
 	        android:layout_marginTop="10dp"
 	        android:onClick="onClick"
 			android:clickable="true"
-	        android:text="dd/mm/yyyy"
+	        android:text="@string/placeholder"
 	        android:textSize="16sp" />
 	
 	    <TextView
@@ -62,7 +62,7 @@
 	        android:layout_alignParentLeft="true"
 	        android:layout_below="@+id/txtStartDate"
 	        android:layout_marginTop="15dp"
-	        android:text="Start Time" />
+	        android:text="@string/edit_prompt_start_time" />
 	
 	    <TextView
 	        android:id="@+id/txtStartTime"
@@ -75,7 +75,7 @@
 	        android:layout_marginTop="10dp"
 	        android:onClick="onClick"
 			android:clickable="true"
-	        android:text="hh:mm"
+	        android:text="@string/placeholder"
 	        android:textSize="16sp" />
 	
 	    <TextView
@@ -86,7 +86,7 @@
 	        android:layout_alignParentLeft="true"
 	        android:layout_below="@+id/txtStartTime"
 	        android:layout_marginTop="15dp"
-	        android:text="Repeat" />
+	        android:text="@string/edit_prompt_repeat" />
 	
 	     <EditText
 	         android:id="@+id/txtRepeat"
@@ -117,7 +117,7 @@
 	        android:layout_alignParentLeft="true"
 	        android:layout_below="@+id/txtRepeat"
 	        android:layout_marginTop="15dp"
-	        android:text="Days alarm is allowed to ring" />
+	        android:text="@string/edit_prompt_days" />
 	    
 		<net.derekwilson.measureme.activity.editAlarm.MultiselectSpinner
 		    android:id="@+id/spnDayMask"
@@ -138,7 +138,7 @@
 	        android:layout_alignParentLeft="true"
 	        android:layout_below="@+id/spnDayMask"
 	        android:layout_marginTop="15dp"
-	        android:text="Hours alarm is allowed to ring" />
+	        android:text="@string/edit_prompt_hours" />
 	    
 		<net.derekwilson.measureme.activity.editAlarm.MultiselectSpinner
 		    android:id="@+id/spnHourMask"

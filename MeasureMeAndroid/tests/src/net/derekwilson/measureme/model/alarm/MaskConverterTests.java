@@ -5,8 +5,6 @@ import static org.junit.Assert.assertThat;
 
 import net.derekwilson.measureme.AndroidTestRunner;
 import net.derekwilson.measureme.model.Alarm;
-import net.derekwilson.measureme.model.Interval;
-
 import org.junit.Test;
 import org.junit.runner.RunWith;
 

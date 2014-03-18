@@ -121,9 +121,6 @@ public class MeasurementRepository extends BaseRepository implements IMeasuremen
 		Cursor cursor = getDatabase().query(MeasurementTable.TABLE_MEASUREMENT, allColumns, null, null, null, null,MeasurementTable.COLUMN_NAME);
 		
 		try {
-			int max = cursor.getCount();
-
-			int index = 0;
 			cursor.moveToFirst();
 			while (!cursor.isAfterLast()) {
 				display.add(cursor.getString((cursor.getColumnIndex(MeasurementTable.COLUMN_NAME))));
