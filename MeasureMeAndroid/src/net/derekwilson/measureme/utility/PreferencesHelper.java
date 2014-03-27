@@ -25,16 +25,17 @@ public class PreferencesHelper implements IPreferencesHelper {
     private ILoggerFactory logger;
 
 	@Inject
-	Vibrator vibrator;
+	private Vibrator vibrator;
 
-	private final Context context;
-
-	private SharedPreferences sharedPrefs;
-	
 	@Inject
-	public PreferencesHelper(Context context) {
-		this.context = context;
-		this.sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this.context);
+	private SharedPreferences sharedPrefs;
+
+	// this is the application context
+	@Inject
+	private Context context;
+
+	@Inject
+	public PreferencesHelper() {
 	}
 
 	public void RefreshAllAlarmsInAlarmManager() {

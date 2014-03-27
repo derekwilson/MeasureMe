@@ -21,12 +21,12 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 
 	// Schema changes
 	//
-	// 	Schema Version		Notes
+	// 	Schema Version		Release	Notes
 	//
-	//	10					Initial public release v1.0.0
-	//	11					Added render type column to MeasurementTable v1.0.2
-	//	12					Fixed sleep - wake up scale column_value (all were zero)
-	//	13					Renamed Units of Alcohol scale to be Units Consumed as its more generic 
+	//	10					v1.0.0	Initial public release
+	//	11							Added render type column to MeasurementTable
+	//	12							Fixed sleep - wake up scale column_value (all were zero)
+	//	13					v1.0.2	Renamed Units of Alcohol scale to be Units Consumed as its more generic 
 	//
 	
 	public MeasureMeDatabaseHelper(Context context, ILoggerFactory logger) {

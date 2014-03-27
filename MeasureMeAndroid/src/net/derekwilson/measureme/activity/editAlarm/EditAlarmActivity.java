@@ -13,14 +13,15 @@ import net.derekwilson.measureme.activity.main.MainActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
 import net.derekwilson.measureme.data.interfaces.IMeasurementRepository;
-import net.derekwilson.measureme.data.interfaces.IRecordedMeasurementWriter;
 import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.DisplayValuePairs;
 import net.derekwilson.measureme.model.Measurement;
+import net.derekwilson.measureme.utility.ILogSender;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
 import net.derekwilson.measureme.utility.ISystemTime;
+import net.derekwilson.measureme.utility.LogSender.Result;
 
 import android.app.DatePickerDialog.OnDateSetListener;
 import android.app.TimePickerDialog.OnTimeSetListener;
@@ -62,7 +63,7 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
     private IPreferencesHelper preferences;
 
 	@Inject
-	private IRecordedMeasurementWriter measurementWriter;
+	private ILogSender measurementLogSender;
 	
 	private Alarm alarm;
 	private DisplayValuePairs measurementPairs;
@@ -183,35 +184,16 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 				}
 				break;
 			case R.id.action_sendLog:
-				List<Measurement> measurements = alarm.getMeasurements();
-				if (measurements != null && measurements.size() > 0) {
-					
-					ArrayList<Uri> attachmentUris = new ArrayList<Uri>();
-					for (Measurement measure : measurements) {
-						String filename = measurementWriter.getFileFullPathname(measure);
-						File recordingFile = new File(filename);
-						logger.getCurrentApplicationLogger().debug("SendLog attaching file {}, exists {}", filename, recordingFile.exists());
-						if (recordingFile.exists()) {
-							// we only want to attach it if it exists
-							Uri fileURI = Uri.fromFile(recordingFile);
-							attachmentUris.add(fileURI);
-						}
-					}
-
-					if (attachmentUris.size() < 1) {
-						 Toast.makeText(this, "There are no recorded measurements", Toast.LENGTH_SHORT).show();
-						 break;
-					}
-
-					//Intent sharingIntent = new Intent(Intent.ACTION_SEND);
-					Intent sharingIntent = new Intent(Intent.ACTION_SEND_MULTIPLE);
-					sharingIntent.setType("vnd.android.cursor.dir/email");
-					sharingIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, attachmentUris);
-					//sharingIntent.putExtra(Intent.EXTRA_STREAM, fileURI);
-					sharingIntent.putExtra(Intent.EXTRA_SUBJECT, "MeasureMe Log Recording - " + alarm.getMeasurementsNames());
-					sharingIntent.putExtra(Intent.EXTRA_TEXT, MeasureMe.getSystemInformation(getApplicationContext()));
-					startActivity(Intent.createChooser(sharingIntent, "Send email"));
+				Result result = measurementLogSender.generateSendLogfilesForMeasurementsIntent(alarm.getMeasurements(),alarm.getMeasurementsNames());
+				if (result.NumberOfLogs < 1) {
+					 Toast.makeText(this, "There are no recorded measurements", Toast.LENGTH_SHORT).show();
+					 break;
 				}
+				else if (result.SendIntent == null) {
+					 Toast.makeText(this, "Unable to send measurements", Toast.LENGTH_SHORT).show();
+					 break;
+				}
+				startActivity(Intent.createChooser(result.SendIntent, "Send email"));
 				break;
 				
 		}

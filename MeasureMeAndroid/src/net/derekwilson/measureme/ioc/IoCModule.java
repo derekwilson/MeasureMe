@@ -12,8 +12,10 @@ import net.derekwilson.measureme.data.repository.MeasurementRepository;
 import net.derekwilson.measureme.data.repository.MeasurementScaleRepository;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.logging.SlfLoggerFactory;
+import net.derekwilson.measureme.utility.ILogSender;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
 import net.derekwilson.measureme.utility.ISystemTime;
+import net.derekwilson.measureme.utility.LogSender;
 import net.derekwilson.measureme.utility.PreferencesHelper;
 import net.derekwilson.measureme.utility.SystemTime;
 
@@ -40,5 +42,6 @@ public class IoCModule implements Module {
     	
     	// logic
     	binder.bind(IPreferencesHelper.class).to(PreferencesHelper.class);
+    	binder.bind(ILogSender.class).to(LogSender.class);
     }
 }

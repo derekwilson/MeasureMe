@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android" >
 
+	<item android:id="@+id/alarm_row_measureNow"
+		android:title="@string/action_measureNow" />
+
+	<item android:id="@+id/alarm_row_sendLog"
+		android:title="@string/action_sendLog" />
+
 	<item android:id="@+id/alarm_row_delete"
 		android:title="@string/context_delete" />
 

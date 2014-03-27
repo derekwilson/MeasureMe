@@ -6,13 +6,17 @@ import java.util.List;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
 import net.derekwilson.measureme.activity.settings.SettingsActivity;
+import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
 import net.derekwilson.measureme.data.interfaces.IMeasurementRepository;
 import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
+import net.derekwilson.measureme.model.Measurement;
+import net.derekwilson.measureme.utility.ILogSender;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
 import net.derekwilson.measureme.utility.ISystemTime;
+import net.derekwilson.measureme.utility.LogSender.Result;
 
 import roboguice.RoboGuice;
 import com.google.inject.Inject;
@@ -34,6 +38,7 @@ import android.widget.AdapterView;
 import android.widget.AdapterView.AdapterContextMenuInfo;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.Toast;
 
 //public class MainActivity extends RoboActivity {
 public class MainActivity extends ActionBarActivity {
@@ -58,6 +63,9 @@ public class MainActivity extends ActionBarActivity {
 
 	@Inject
 	private IMeasurementRepository measurementRepo;
+	
+	@Inject
+	private ILogSender measurementLogSender;
 
 	AlarmArrayAdapter adapter; 
 	//ArrayAdapter<Alarm> adapter;
@@ -68,6 +76,7 @@ public class MainActivity extends ActionBarActivity {
 	private LinearLayout layoutNoData;;
 
 	private List<Alarm> alarms;
+	private List<Measurement> allMeasurements;
 	
 	private BroadcastReceiver alarmUpdateReceiver;
 
@@ -228,6 +237,14 @@ public class MainActivity extends ActionBarActivity {
 			case R.id.action_settings:
 				Intent intent = new Intent(this, SettingsActivity.class);
 				startActivity(intent);
+			case R.id.action_sendAll:
+				measurementRepo.executeInOpenContext(new IRepositoryAction () {
+					@Override public void execute() {
+						allMeasurements = measurementRepo.getAll();
+					}
+				});
+				startSendMeasurementLogsActivity(measurementLogSender.generateSendLogfilesForMeasurementsIntent(allMeasurements,"All Measurements"));
+				break;
 		}
 		return super.onOptionsItemSelected(item);
 	}
@@ -244,13 +261,12 @@ public class MainActivity extends ActionBarActivity {
 	@Override
 	public boolean onContextItemSelected(MenuItem item) {
 		AdapterContextMenuInfo menuInfo = (AdapterContextMenuInfo) item.getMenuInfo(); 
+		// Don't let the adapter change the order of the items
+		Alarm alarm = alarms.get(menuInfo.position);
 	    switch (item.getItemId()) {
 	    	case R.id.alarm_row_delete:
-    			// Don't let the adapter change the order of the items
-    			final long alarmId = alarms.get(menuInfo.position).getId();
-
+    			final long alarmId = alarm.getId();
 				preferences.SetupAlarmInAlarmManager(alarmId,false);
-
     			logger.getCurrentApplicationLogger().debug("context delete at pos {} id {}", menuInfo.position, alarmId);
 				alarmRepo.executeInOpenContext(new IRepositoryAction () {
 					@Override public void execute() {
@@ -259,8 +275,30 @@ public class MainActivity extends ActionBarActivity {
 				});
 				RefreshData();
 	    		return true;
+	    	case R.id.alarm_row_sendLog:
+				startSendMeasurementLogsActivity(measurementLogSender.generateSendLogfilesForMeasurementsIntent(alarm.getMeasurements(),alarm.getMeasurementsNames()));
+	    		return true;
+	    	case R.id.alarm_row_measureNow:
+				String selectedMeasurementIds = alarm.getMeasurementsAsValueString();
+				if (selectedMeasurementIds != null) {
+					logger.getCurrentApplicationLogger().debug("Measure Now - measurement ids {}", selectedMeasurementIds);
+					Intent intent = new Intent(this, ShowAlarmActivity.class);
+					intent.putExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_IDS,selectedMeasurementIds);
+					startActivity(intent);
+				}
+	    		return true;
 	    	default:
 	    		return super.onContextItemSelected(item);
 	    }
+	}
+
+	private void startSendMeasurementLogsActivity(Result sendingIntent) {
+		if (sendingIntent.NumberOfLogs < 1) {
+			 Toast.makeText(this, "There are no recorded measurements", Toast.LENGTH_SHORT).show();
+		}
+		else if (sendingIntent.SendIntent == null) {
+			 Toast.makeText(this, "Unable to send measurements", Toast.LENGTH_SHORT).show();
+		}
+		startActivity(Intent.createChooser(sendingIntent.SendIntent, "Send email"));
 	}
 }
