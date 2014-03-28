@@ -115,5 +115,6 @@
 	<string name="edit_prompt_repeat">Repeat</string>
 	<string name="edit_prompt_days">Days alarm is allowed to ring</string>
 	<string name="edit_prompt_hours">Hours alarm is allowed to ring</string>
+	<string name="show_prompt_note">Note</string>
 			
 </resources>

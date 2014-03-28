@@ -23,13 +23,35 @@
         
 	</LinearLayout>
 
+	<LinearLayout
+        android:id="@+id/layAlarmNote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_below="@+id/layAlarmButtons">
+
+	    <TextView
+	        android:id="@+id/repeat_label"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content"
+	        android:text="@string/show_prompt_note" />
+	
+	     <EditText
+	         android:id="@+id/txtNote"
+	         android:layout_width="match_parent"
+	         android:layout_height="wrap_content"
+	         android:inputType="text" >
+	     </EditText>
+	    
+	</LinearLayout>
+    
       <ScrollView
     	android:id="@+id/scrollView1"
    		android:layout_width="match_parent"
-		android:layout_height="wrap_content"
+		android:layout_height="match_parent"
 		android:layout_marginBottom="10dp"
        	android:layout_alignLeft="@+id/layAlarmButtons"
-       	android:layout_below="@+id/layAlarmButtons">
+       	android:layout_below="@+id/layAlarmNote">
           
     	<LinearLayout
         	android:id="@+id/layButtonParent"

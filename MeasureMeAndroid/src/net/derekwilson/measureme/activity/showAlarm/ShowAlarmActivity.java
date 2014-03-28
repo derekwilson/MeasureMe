@@ -5,6 +5,7 @@ import java.util.List;
 import com.google.inject.Inject;
 
 import roboguice.activity.RoboActivity;
+import roboguice.inject.InjectView;
 import net.derekwilson.measureme.AlarmService;
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.main.MainActivity;
@@ -73,6 +74,9 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 	public static final String SCALE_GROUP_TAG = "MeasureMe.ScaleGroup";
 	public static final String SCALE_GROUP2_TAG = "MeasureMe.ScaleGroup2";
 	public static final String SCALE_BUTTON_TAG = "MeasureMe.ScaleButton";
+
+	@InjectView(R.id.txtNote)
+	private TextView txtNote;
 
 	/************* DB *************************/
 	
@@ -433,7 +437,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		if (!measureType.alarm && measureType.measurementids != null && measureType.measurementids.length > 1) {
 			multipleMeasures = true;
 		}
-		
+
 		switch(view.getId()) {
 			case R.id.dismissAlarm:
 				if (multipleMeasures) {
@@ -499,6 +503,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 			data.setMeasurement(measure);
 			data.setMeasurementScaleValueId(-1);
 			data.setLabel("skipped");
+			data.setNote("skipped");
 			data.setRecordedTime(systemTime.getCurrentTime());
 			recordedMeasurementWriter.Write(data);
 		}
@@ -533,16 +538,19 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 	}
 	
+	// see if the button ID is in the measure scale and if it is record it otherwise ignore it
 	private void RecordMeasurement(Measurement measure, int buttonId) {
 		for (MeasurementScaleValue scaleValue : measure.getScale()) {
 			if ((int) scaleValue.getId() == buttonId) {
+				String measurementNote = txtNote.getText().toString();
 				// we have a hit
-				logger.getCurrentApplicationLogger().debug("RecordMeasurement: {} {} {}",measure.getName(),scaleValue.getDisplayText(),scaleValue.getValue());
+				logger.getCurrentApplicationLogger().debug("RecordMeasurement: {} {} {} {}",measure.getName(),scaleValue.getDisplayText(),scaleValue.getValue(),measurementNote);
 				RecordedMeasurement data = new RecordedMeasurement();
 				data.setMeasurement(measure);
 				data.setMeasurementScaleValueId(scaleValue.getValue());
 				data.setLabel(scaleValue.getDisplayText());
 				data.setRecordedTime(systemTime.getCurrentTime());
+				data.setNote(measurementNote);
 				recordedMeasurementWriter.Write(data);
 			}
 		}

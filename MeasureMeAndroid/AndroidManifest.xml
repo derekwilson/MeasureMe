@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="net.derekwilson.measureme"
-    android:versionCode="12"
-    android:versionName="1.0.2" >
+    android:versionCode="13"
+    android:versionName="1.0.3" >
 
 	<!-- record measurements and logging -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
@@ -47,6 +47,7 @@
         <activity
             android:name=".activity.showAlarm.ShowAlarmActivity"
             android:launchMode="singleTop"
+			android:windowSoftInputMode="adjustResize|stateHidden"
             android:label="@string/title_activity_show_alarm" >
         	<!-- android:excludeFromRecents="true" -->
         </activity>

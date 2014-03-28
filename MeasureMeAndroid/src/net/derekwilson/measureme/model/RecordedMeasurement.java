@@ -9,6 +9,7 @@ public class RecordedMeasurement {
 	private Calendar timeRecorded;
 	private long measurementScaleValue;
 	private String label;
+	private String note;
 
 	public Measurement getMeasurement() {
 		return measurement;
@@ -42,8 +43,16 @@ public class RecordedMeasurement {
 		this.label = label;
 	}
 
+	public String getNote() {
+		return note;
+	}
+
+	public void setNote(String note) {
+		this.note = note;
+	}
+
 	public String getHeaders() {
-		return "Time,Value,MeasureId,Label";
+		return "Time,Value,MeasureId,Label,Note";
 	}
 
 	// Will be used to render the recorded measurement
@@ -68,6 +77,8 @@ public class RecordedMeasurement {
 			buffer.append(": ");
 		}
 		buffer.append(this.label);
+		buffer.append("\",\"");
+		buffer.append(this.note);
 		buffer.append("\"");
 
 		return buffer.toString();

@@ -233,10 +233,11 @@ public class MainActivity extends ActionBarActivity {
 			case R.id.action_addAlarm:
 				EditAlarm(-1);
 				RefreshData();
-				break;
+				return true;
 			case R.id.action_settings:
 				Intent intent = new Intent(this, SettingsActivity.class);
 				startActivity(intent);
+				return true;
 			case R.id.action_sendAll:
 				measurementRepo.executeInOpenContext(new IRepositoryAction () {
 					@Override public void execute() {
@@ -244,7 +245,7 @@ public class MainActivity extends ActionBarActivity {
 					}
 				});
 				startSendMeasurementLogsActivity(measurementLogSender.generateSendLogfilesForMeasurementsIntent(allMeasurements,"All Measurements"));
-				break;
+				return true;
 		}
 		return super.onOptionsItemSelected(item);
 	}

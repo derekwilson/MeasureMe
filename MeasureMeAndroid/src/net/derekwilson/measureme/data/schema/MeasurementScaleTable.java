@@ -142,7 +142,7 @@ public class MeasurementScaleTable {
 					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
 					" VALUES(17,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
 					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.SLEEP_MEASURE +"')," +
-						"'Interrupted three time',3,3)");
+						"'Interrupted three times',3,3)");
 		database.execSQL("INSERT or REPLACE INTO " + 
 				TABLE_MEASUREMENT_SCALE +
 					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
