@@ -1,5 +1,6 @@
 package net.derekwilson.measureme.activity.showAlarm;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.google.inject.Inject;
@@ -99,7 +100,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 	}
 
 	/*************** Render ***************************/
-	
+
 	private void RenderSingleButton(MeasurementScaleValue scaleValue, boolean hasMultipleMeasures, LinearLayout parent) {
 		Button btnScaleValue = null;
 		if (hasMultipleMeasures) {
@@ -119,6 +120,38 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
         parent.addView(btnScaleValue);
 	}
 
+	private void RenderSingleSlider(MeasurementScaleValue scaleValue, LinearLayout parent) {
+		logger.getCurrentApplicationLogger().debug("RenderSingleSlider, With {} scale values", scaleValue.getValue());
+
+		SeekbarWithIntervals control = new SeekbarWithIntervals(this);
+		
+		List<String> intervals = new ArrayList<String>();
+//		for (int index = 1; index < 8; index++) {
+//			intervals.add(String.valueOf(index));
+//		}
+
+		/*
+		intervals.add("one");
+		intervals.add("two");
+		intervals.add("three");
+		intervals.add("four");
+		intervals.add("five");
+		intervals.add("six");
+		intervals.add("seven");
+		*/
+		intervals.add("1");
+		intervals.add("1");
+		intervals.add("1");
+		intervals.add("1");
+		intervals.add("1");
+//		intervals.add("1");
+//		intervals.add("1");
+
+		control.setIntervals(intervals);
+		
+		parent.addView(control);
+	}
+	
 	private void RenderSingleColumnMeasurementScale(LinearLayout layout, Measurement measure, boolean hasMultipleMeasures) {
 		RadioGroup radioGroup = null;
         if (hasMultipleMeasures) {
@@ -169,6 +202,12 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 	}
 
+	private void RenderSliderMeasurementScale(LinearLayout layout, Measurement measure) {
+        for (MeasurementScaleValue scaleValue : measure.getScale()) {
+        	RenderSingleSlider(scaleValue,layout);
+		}
+	}
+	
 	private void RenderMeasurementScale(LinearLayout layout, Measurement measure, boolean hasMultipleMeasures) {
 		logger.getCurrentApplicationLogger().debug("RenderMeasurement Name: {}, With {} scale values", measure.getName(), measure.getScale().size());
 
@@ -181,7 +220,8 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 			RenderTwoColumnMeasurementScale(layout,measure,hasMultipleMeasures);
 			break;
 		default:
-			RenderSingleColumnMeasurementScale(layout,measure,hasMultipleMeasures);
+			//RenderSingleColumnMeasurementScale(layout,measure,hasMultipleMeasures);
+			RenderSliderMeasurementScale(layout,measure);
 			break;
 		}
 	}
