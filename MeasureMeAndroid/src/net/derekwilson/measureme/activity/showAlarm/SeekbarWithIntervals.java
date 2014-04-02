@@ -1,5 +1,7 @@
 package net.derekwilson.measureme.activity.showAlarm;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import com.google.inject.Inject;
@@ -8,6 +10,7 @@ import roboguice.RoboGuice;
 
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.logging.ILoggerFactory;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.util.AttributeSet;
@@ -24,8 +27,12 @@ public class SeekbarWithIntervals extends LinearLayout {
 	@Inject
     private ILoggerFactory logger;
 	
-	private RelativeLayout RelativeLayout = null;
+	private List<String> DisplayValues;
+	private RelativeLayout IntervalsParent = null;
 	private SeekBar Seekbar = null;
+	private TextView CurrentDisplayValue = null;
+
+	private boolean ProgressUpdatedByUser = false;
 	
 	private int WidthMeasureSpec = 0;
 	private int HeightMeasureSpec = 0;
@@ -60,15 +67,16 @@ public class SeekbarWithIntervals extends LinearLayout {
 
 		if (changed) {			
 			alignIntervals();
-  
+
 			// We've changed the intervals layout, we need to refresh.
-			RelativeLayout.measure(WidthMeasureSpec, HeightMeasureSpec);
-			RelativeLayout.layout(RelativeLayout.getLeft(), RelativeLayout.getTop(), RelativeLayout.getRight(), RelativeLayout.getBottom());
+			IntervalsParent.measure(WidthMeasureSpec, HeightMeasureSpec);
+			IntervalsParent.layout(IntervalsParent.getLeft(), IntervalsParent.getTop(), IntervalsParent.getRight(), IntervalsParent.getBottom());
 		}
 	}
 
 	private void alignIntervals() {
 		int widthOfSeekbarThumb = getSeekbarThumbWidth();
+		
 		int thumbOffset = widthOfSeekbarThumb / 2;
 
 		int widthOfSeekbar = getSeekbar().getWidth();
@@ -84,19 +92,21 @@ public class SeekbarWithIntervals extends LinearLayout {
 	}
 	
 	private int getSeekbarThumbWidth() {
+		// this is the real way to do it but it requires API 16
+		// return Seekbar.getThumb().getMinimumWidth();
 		return getResources().getDimensionPixelOffset(R.dimen.seekbar_thumb_width);
 	}
 	
 	private void alignFirstInterval(int offset) {
-		TextView firstInterval = (TextView) getRelativeLayout().getChildAt(0);
+		TextView firstInterval = (TextView) getIntervalsParent().getChildAt(0);
 		logger.getCurrentApplicationLogger().debug("alignFirstInterval, left padding {}", offset);
 		firstInterval.setPadding(offset, 0, 0, 0);
 	}
 
 	private void alignIntervalsInBetween(int offset, int stepSize) {
 		// Don't align the first or last interval.
-		for (int index = 1; index < (getRelativeLayout().getChildCount() - 1); index++) {
-			TextView textViewInterval = (TextView) getRelativeLayout().getChildAt(index);
+		for (int index = 1; index < (getIntervalsParent().getChildCount() - 1); index++) {
+			TextView textViewInterval = (TextView) getIntervalsParent().getChildAt(index);
 			int widthOfText = textViewInterval.getWidth();
   	
 			// This works out how much left padding is needed to center the current interval.
@@ -107,8 +117,8 @@ public class SeekbarWithIntervals extends LinearLayout {
 	}
 	
 	private void alignLastInterval(int offset, int widthOfSeekbar) {
-		int lastIndex = getRelativeLayout().getChildCount() - 1;
-		TextView lastInterval = (TextView) getRelativeLayout().getChildAt(lastIndex);
+		int lastIndex = getIntervalsParent().getChildCount() - 1;
+		TextView lastInterval = (TextView) getIntervalsParent().getChildAt(lastIndex);
 		int widthOfText = lastInterval.getWidth();
 		
 		// right align at the last interval position
@@ -132,16 +142,36 @@ public class SeekbarWithIntervals extends LinearLayout {
 		getSeekbar().setProgress(progress);
 	}
 	
-	public void setIntervals(List<String> intervals) {
-		displayIntervals(intervals);
-		getSeekbar().setMax(intervals.size() - 1);
+	public void setIntervals(List<String> values, List<String> display) {
+		DisplayValues = new ArrayList<String>(display);
+		displayIntervals(values);
+		getSeekbar().setMax(values.size() - 1);
+		
+		getSeekbar().setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+
+		    @Override
+		    public void onStopTrackingTouch(SeekBar seekBar) {
+		    }
+
+			@Override
+			public void onProgressChanged(SeekBar seekBar,  int progress, boolean fromUser) {
+				if (fromUser && progress >= 0 && progress < DisplayValues.size()) {
+					getCurrentDisplayValue().setText(DisplayValues.get(progress));
+					ProgressUpdatedByUser = true;
+				}
+			}
+
+			@Override
+			public void onStartTrackingTouch(SeekBar seekBar) {
+			}
+		});
 	}
 	
 	private void displayIntervals(List<String> intervals) {
 		int idOfInterval = 1;
-		RelativeLayout parent = getRelativeLayout();
+		RelativeLayout parent = getIntervalsParent();
 		
-		if (getRelativeLayout().getChildCount() == 0) {
+		if (getIntervalsParent().getChildCount() == 0) {
 			for (String interval : intervals) {
 				TextView textViewInterval = createInterval(interval,idOfInterval);
 				parent.addView(textViewInterval);
@@ -154,6 +184,7 @@ public class SeekbarWithIntervals extends LinearLayout {
 		TextView textView = new TextView(getContext());
 		textView.setId(idOfInterval);
 		textView.setText(interval);
+		textView.setTextAppearance(getContext(), android.R.style.TextAppearance_Small);
 
 		RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
 		
@@ -170,19 +201,24 @@ public class SeekbarWithIntervals extends LinearLayout {
 		getSeekbar().setOnSeekBarChangeListener(onSeekBarChangeListener);
 	}
 
-	private RelativeLayout getRelativeLayout() {
-		if (RelativeLayout == null) {
-			RelativeLayout = (RelativeLayout) findViewById(R.id.intervals);
+	private RelativeLayout getIntervalsParent() {
+		if (IntervalsParent == null) {
+			IntervalsParent = (RelativeLayout) findViewById(R.id.intervals);
 		}
-	
-		return RelativeLayout;
+		return IntervalsParent;
 	}
 	
 	private SeekBar getSeekbar() {
 		if (Seekbar == null) {
 			Seekbar = (SeekBar) findViewById(R.id.seekbar);
 		}
-		
 		return Seekbar;
+	}
+
+	private TextView getCurrentDisplayValue() {
+		if (CurrentDisplayValue == null) {
+			CurrentDisplayValue = (TextView) findViewById(R.id.displayValue);
+		}
+		return CurrentDisplayValue;
 	}
 }

@@ -1,6 +1,7 @@
 package net.derekwilson.measureme.activity.showAlarm;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import com.google.inject.Inject;
@@ -22,6 +23,7 @@ import net.derekwilson.measureme.model.RecordedMeasurement;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
 import net.derekwilson.measureme.utility.ISystemTime;
 import android.content.Intent;
+import android.content.res.Resources;
 import android.media.Ringtone;
 import android.os.Bundle;
 import android.view.View;
@@ -124,30 +126,13 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		logger.getCurrentApplicationLogger().debug("RenderSingleSlider, With {} scale values", scaleValue.getValue());
 
 		SeekbarWithIntervals control = new SeekbarWithIntervals(this);
+
+		Resources res = getResources();
+		String[] values = res.getStringArray(R.array.slider_scale_value_array);
+		String[] display = res.getStringArray(R.array.slider_scale_display_array);
 		
-		List<String> intervals = new ArrayList<String>();
-//		for (int index = 1; index < 8; index++) {
-//			intervals.add(String.valueOf(index));
-//		}
-
-		/*
-		intervals.add("one");
-		intervals.add("two");
-		intervals.add("three");
-		intervals.add("four");
-		intervals.add("five");
-		intervals.add("six");
-		intervals.add("seven");
-		*/
-		intervals.add("1");
-		intervals.add("1");
-		intervals.add("1");
-		intervals.add("1");
-		intervals.add("1");
-//		intervals.add("1");
-//		intervals.add("1");
-
-		control.setIntervals(intervals);
+		control.setIntervals(Arrays.asList(values),Arrays.asList(display));
+		control.setProgress(3);
 		
 		parent.addView(control);
 	}

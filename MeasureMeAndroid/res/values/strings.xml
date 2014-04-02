@@ -80,8 +80,28 @@
         <item>23</item>
         <item>24</item>
     </string-array>
-    
-    <string name="app_name">MeasureMe</string>
+
+	<string-array name="slider_scale_value_array">
+		<item>1</item>
+		<item>2</item>
+		<item>3</item>
+		<item>4</item>
+		<item>5</item>
+		<item>6</item>
+		<item>7</item>
+	</string-array>
+     
+	<string-array name="slider_scale_display_array">
+		<item>strongly disagree</item>
+		<item>disagree</item>
+		<item>slightly disagree</item>
+		<item>neither agree nor disagree</item>
+		<item>slightly agree</item>
+		<item>agree</item>
+		<item>strongly agree</item>
+	</string-array>
+     
+	<string name="app_name">MeasureMe</string>
     <string name="action_settings">Settings</string>
     <string name="action_sendAll">Send All Logs</string>
     <string name="action_deleteAll">Delete All</string>
@@ -116,5 +136,6 @@
 	<string name="edit_prompt_days">Days alarm is allowed to ring</string>
 	<string name="edit_prompt_hours">Hours alarm is allowed to ring</string>
 	<string name="show_prompt_note">Note</string>
-			
+	<string name="control_seekbar_not_set">Not Set</string>
+				
 </resources>
