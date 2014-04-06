@@ -20,6 +20,7 @@ import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Measurement;
 import net.derekwilson.measureme.model.MeasurementScaleValue;
 import net.derekwilson.measureme.model.RecordedMeasurement;
+import net.derekwilson.measureme.model.Measurement.RenderType;
 import net.derekwilson.measureme.utility.IPreferencesHelper;
 import net.derekwilson.measureme.utility.ISystemTime;
 import android.content.Intent;
@@ -77,6 +78,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 	public static final String SCALE_GROUP_TAG = "MeasureMe.ScaleGroup";
 	public static final String SCALE_GROUP2_TAG = "MeasureMe.ScaleGroup2";
 	public static final String SCALE_BUTTON_TAG = "MeasureMe.ScaleButton";
+	public static final String SCALE_SLIDER_TAG = "MeasureMe.ScaleSlider";
 
 	@InjectView(R.id.txtNote)
 	private TextView txtNote;
@@ -131,6 +133,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		String[] values = res.getStringArray(R.array.slider_scale_value_array);
 		String[] display = res.getStringArray(R.array.slider_scale_display_array);
 		
+		control.setTag(SCALE_SLIDER_TAG);
 		control.setIntervals(Arrays.asList(values),Arrays.asList(display),true);
 		control.setPrompt(scaleValue.getDisplayText(),true);
 		control.setProgress(0);
@@ -261,7 +264,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 
 		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
-		if (_alarm.hasMultipleMeasurements()) {
+		if (_alarm.needsMultipleInputs()) {
 			dismiss.setText("Done");
 		}
 
@@ -458,17 +461,19 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 		
 		MeasurementType measureType = ProcessIntent(getIntent());
-		boolean multipleMeasures = false;
-		if (measureType.alarm && _alarm != null && _alarm.hasMultipleMeasurements()) {
-			multipleMeasures = true;
+		boolean multipleInputs = false;
+		if (measureType.alarm && _alarm != null && _alarm.needsMultipleInputs()) {
+			multipleInputs = true;
 		}
-		if (!measureType.alarm && measureType.measurementids != null && measureType.measurementids.length > 1) {
-			multipleMeasures = true;
+		if (!measureType.alarm && measureType.measurementids != null) {
+			if (measureType.measurementids.length > 1) {
+				multipleInputs = true;
+			}
 		}
 
 		switch(view.getId()) {
 			case R.id.dismissAlarm:
-				if (multipleMeasures) {
+				if (multipleInputs) {
 					// we need to record any checked items
 					LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
 					int maxGroups = layout.getChildCount();
@@ -482,6 +487,9 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 						else if (SCALE_GROUP2_TAG.equals(thisGroup.getTag())) {
 							// we have found a multi column group
 							selectedRadioId = ((RadioGroupTableLayout) thisGroup).getCheckedRadioButtonId();
+						}
+						else if (SCALE_SLIDER_TAG.equals(thisGroup.getTag())) {
+							// a slider
 						}
 
 						if (selectedRadioId != -1) {
@@ -501,7 +509,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 		if (SCALE_BUTTON_TAG.equals(view.getTag())) {
 			// we only process and exit for single measurements
-			if (!multipleMeasures) {
+			if (!multipleInputs) {
 				if (_alarm != null) {
 					RecordAlarmMeasurement(view.getId());
 				}

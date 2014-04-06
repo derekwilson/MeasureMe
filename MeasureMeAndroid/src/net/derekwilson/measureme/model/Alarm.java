@@ -6,6 +6,8 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
+import net.derekwilson.measureme.model.Measurement.RenderType;
+
 public class Alarm {
 
 	private final long MILLISECONDS_IN_A_YEAR =  (1000 * 60 * 60 * 24) * 365;
@@ -91,6 +93,19 @@ public class Alarm {
 		return this.measurements.size() > 1;
 	}
 
+	public boolean hasSliderMeasurement() {
+		for(Measurement measure : this.measurements) {
+			if (measure.getRenderType() == RenderType.Slider) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	public boolean needsMultipleInputs() {
+		return hasMultipleMeasurements() || hasSliderMeasurement();
+	}
+	
 	public String getMeasurementsAsValueString() {
 		boolean first = true;
 		StringBuilder retValue = new StringBuilder();
