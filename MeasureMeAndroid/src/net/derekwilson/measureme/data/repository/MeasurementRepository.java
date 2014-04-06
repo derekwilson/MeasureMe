@@ -148,8 +148,13 @@ public class MeasurementRepository extends BaseRepository implements IMeasuremen
 		measurement.setRecordMissed((cursor.getInt((cursor.getColumnIndex(MeasurementTable.COLUMN_RECORD_MISSED))) == 0 ? false : true ));
 		int type = cursor.getInt((cursor.getColumnIndex(MeasurementTable.COLUMN_RENDER_TYPE)));
 		Measurement.RenderType renderType = Measurement.RenderType.SingleColumn;
-		if (type == 1) {
+		switch (type) {
+		case 1:
 			renderType = Measurement.RenderType.TwoColumn;
+			break;
+		case 2:
+			renderType = Measurement.RenderType.Slider;
+			break;
 		}
 		measurement.setRenderType(renderType);
 		return measurement;

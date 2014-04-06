@@ -142,7 +142,7 @@ public class SeekbarWithIntervals extends LinearLayout {
 		getSeekbar().setProgress(progress);
 	}
 	
-	public void setIntervals(List<String> values, List<String> display) {
+	public void setIntervals(List<String> values, List<String> display, boolean showIntervals) {
 		DisplayValues = new ArrayList<String>(display);
 		displayIntervals(values);
 		getSeekbar().setMax(values.size() - 1);
@@ -165,6 +165,11 @@ public class SeekbarWithIntervals extends LinearLayout {
 			public void onStartTrackingTouch(SeekBar seekBar) {
 			}
 		});
+	}
+	
+	public void setPrompt(String promptText, boolean showPrompt) {
+		TextView prompt = (TextView) findViewById(R.id.prompt);
+		prompt.setText(promptText);
 	}
 	
 	private void displayIntervals(List<String> intervals) {

@@ -427,5 +427,36 @@ public class MeasurementScaleTable {
 					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.UNITS_MEASURE +"')," +
 						"'20+',40,30)");
 
+		// SWL
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(34,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.SWL_MEASURE +"')," +
+						"'In most ways my life is close to my ideal.',7,0)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(35,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.SWL_MEASURE +"')," +
+						"'The conditions of my life are excellent.',7,1)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(36,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.SWL_MEASURE +"')," +
+						"'I am satisfied with my life.',7,2)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(37,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.SWL_MEASURE +"')," +
+						"'So far I have gotten the important things I want in life.',7,3)");
+		database.execSQL("INSERT or REPLACE INTO " + 
+				TABLE_MEASUREMENT_SCALE +
+					"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+					" VALUES(38,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
+					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.SWL_MEASURE +"')," +
+						"'If I could live my life over, I would change almost nothing.',7,4)");
 	}	
 }

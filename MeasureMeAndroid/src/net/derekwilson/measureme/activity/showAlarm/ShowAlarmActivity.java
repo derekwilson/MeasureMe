@@ -131,8 +131,9 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		String[] values = res.getStringArray(R.array.slider_scale_value_array);
 		String[] display = res.getStringArray(R.array.slider_scale_display_array);
 		
-		control.setIntervals(Arrays.asList(values),Arrays.asList(display));
-		control.setProgress(3);
+		control.setIntervals(Arrays.asList(values),Arrays.asList(display),true);
+		control.setPrompt(scaleValue.getDisplayText(),true);
+		control.setProgress(0);
 		
 		parent.addView(control);
 	}
@@ -204,9 +205,11 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		case TwoColumn:
 			RenderTwoColumnMeasurementScale(layout,measure,hasMultipleMeasures);
 			break;
-		default:
-			//RenderSingleColumnMeasurementScale(layout,measure,hasMultipleMeasures);
+		case Slider:
 			RenderSliderMeasurementScale(layout,measure);
+			break;
+		default:
+			RenderSingleColumnMeasurementScale(layout,measure,hasMultipleMeasures);
 			break;
 		}
 	}

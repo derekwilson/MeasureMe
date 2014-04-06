@@ -7,7 +7,8 @@ public class Measurement {
 	
 	public enum RenderType {
 		SingleColumn,
-		TwoColumn
+		TwoColumn,
+		Slider
 	}
 	
 	private long id;
