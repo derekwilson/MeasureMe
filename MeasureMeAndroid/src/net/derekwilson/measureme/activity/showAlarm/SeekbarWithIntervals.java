@@ -138,6 +138,13 @@ public class SeekbarWithIntervals extends LinearLayout {
 		return getSeekbar().getProgress();
 	}
 	
+	public int getProgressIfSetByUser() {
+		if (ProgressUpdatedByUser) {
+			return getSeekbar().getProgress();
+		}
+		return -1;
+	}
+	
 	public void setProgress(int progress) {
 		getSeekbar().setProgress(progress);
 	}

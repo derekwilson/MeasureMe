@@ -50,6 +50,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		public AlarmState state;
 		public boolean alarm;
 		public long alarmid;
+		public boolean measurementsContainsASlider;
 		public long[] measurementids;
 	}
 
@@ -133,9 +134,10 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		String[] values = res.getStringArray(R.array.slider_scale_value_array);
 		String[] display = res.getStringArray(R.array.slider_scale_display_array);
 		
+		control.setPrompt(scaleValue.getDisplayText(),true);
+		control.setId((int) scaleValue.getId());	// the DB ID is unique
 		control.setTag(SCALE_SLIDER_TAG);
 		control.setIntervals(Arrays.asList(values),Arrays.asList(display),true);
-		control.setPrompt(scaleValue.getDisplayText(),true);
 		control.setProgress(0);
 		
 		parent.addView(control);
@@ -265,7 +267,8 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 
 		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
 		if (_alarm.needsMultipleInputs()) {
-			dismiss.setText("Done");
+			String doneString = getResources().getString(R.string.done_alarm);
+			dismiss.setText(doneString);
 		}
 
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
@@ -281,9 +284,9 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 	}
 
 	private void RenderMeasurments(AlarmState state,long[] measurementIds) {
-		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
+		boolean needsMultipleInputs = false;
 		if (measurementIds.length > 1) {
-			dismiss.setText("Done");
+			needsMultipleInputs = true;
 		}
 
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
@@ -297,8 +300,16 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 				finish();
 				return;
 			}
+			if (_measure.getRenderType() == RenderType.Slider) {
+				needsMultipleInputs = true;
+			}
 			RenderMeasurementScale(layout,_measure,measurementIds.length > 1);
 			//RenderNonvisualPrompt();
+		}
+		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
+		if (needsMultipleInputs) {
+			String doneString = getResources().getString(R.string.done_alarm);
+			dismiss.setText(doneString);
 		}
 	}
 
@@ -462,15 +473,13 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		
 		MeasurementType measureType = ProcessIntent(getIntent());
 		boolean multipleInputs = false;
-		if (measureType.alarm && _alarm != null && _alarm.needsMultipleInputs()) {
+		String dismissString = getResources().getString(R.string.dismiss_alarm);
+		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
+		if (!dismissString.equals(dismiss.getText())) {
+			// we have replaced the text in the button so it must need multiple inputs
 			multipleInputs = true;
 		}
-		if (!measureType.alarm && measureType.measurementids != null) {
-			if (measureType.measurementids.length > 1) {
-				multipleInputs = true;
-			}
-		}
-
+		
 		switch(view.getId()) {
 			case R.id.dismissAlarm:
 				if (multipleInputs) {
@@ -479,25 +488,30 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 					int maxGroups = layout.getChildCount();
 					for (int groupIndex = 0; groupIndex < maxGroups; groupIndex++) {
 						View thisGroup = layout.getChildAt(groupIndex);
-						int selectedRadioId = -1;
+						int selectedControlId = -1;
+						int selectedValue = -1;
+						boolean hasValue = false;	// true if the selection can have multiple values (a slider) false if its just a button
 						if (SCALE_GROUP_TAG.equals(thisGroup.getTag())) {
 							// we have found a group
-							selectedRadioId = ((RadioGroup) thisGroup).getCheckedRadioButtonId();
+							selectedControlId = ((RadioGroup) thisGroup).getCheckedRadioButtonId();
 						}
 						else if (SCALE_GROUP2_TAG.equals(thisGroup.getTag())) {
 							// we have found a multi column group
-							selectedRadioId = ((RadioGroupTableLayout) thisGroup).getCheckedRadioButtonId();
+							selectedControlId = ((RadioGroupTableLayout) thisGroup).getCheckedRadioButtonId();
 						}
 						else if (SCALE_SLIDER_TAG.equals(thisGroup.getTag())) {
 							// a slider
+							selectedControlId = thisGroup.getId();
+							selectedValue = ((SeekbarWithIntervals) thisGroup).getProgressIfSetByUser();
+							hasValue = true;
 						}
 
-						if (selectedRadioId != -1) {
+						if (selectedControlId != -1) {
 							if (_alarm != null) {
-								RecordAlarmMeasurement(selectedRadioId);
+								RecordAlarmMeasurement(selectedControlId, hasValue, selectedValue);
 							}
 							else {
-								RecordNowMeasurement(selectedRadioId, measureType.measurementids);
+								RecordNowMeasurement(selectedControlId, hasValue, selectedValue, measureType.measurementids);
 							}
 						}
 					}
@@ -509,12 +523,13 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 		if (SCALE_BUTTON_TAG.equals(view.getTag())) {
 			// we only process and exit for single measurements
+			// this can never be a slider as they always require multiple inputs
 			if (!multipleInputs) {
 				if (_alarm != null) {
-					RecordAlarmMeasurement(view.getId());
+					RecordAlarmMeasurement(view.getId(),false,-1);
 				}
 				else {
-					RecordNowMeasurement(view.getId(), measureType.measurementids);
+					RecordNowMeasurement(view.getId(),false,-1,measureType.measurementids);
 				}
 				SetState(AlarmState.Dismissed);
 				finish();
@@ -545,7 +560,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 	}
 
-	private void RecordNowMeasurement(int buttonId, long[] measurementIds) {
+	private void RecordNowMeasurement(int buttonId, boolean hasValue, int value, long[] measurementIds) {
 		for (long id : measurementIds) {
 			LoadMeasurement(id);
 			if (_measure == null) {
@@ -553,12 +568,12 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 			}
 			else {
 				// try all the measures that we rendered
-				RecordMeasurement(_measure,buttonId);
+				RecordMeasurement(_measure,buttonId,hasValue,value);
 			}
 		}
 	}
 
-	private void RecordAlarmMeasurement(int buttonId) {
+	private void RecordAlarmMeasurement(int buttonId, boolean hasValue, int value) {
 		if (_alarm == null) {
 			logger.getCurrentApplicationLogger().debug("RecordAlarmMeasurement: cannot record as there is no alarm");
 			return;
@@ -570,23 +585,31 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 
 		for (Measurement measure : measurements) {
-			RecordMeasurement(measure,buttonId);
+			RecordMeasurement(measure,buttonId,hasValue,value);
 		}
 	}
 	
 	// see if the button ID is in the measure scale and if it is record it otherwise ignore it
-	private void RecordMeasurement(Measurement measure, int buttonId) {
+	private void RecordMeasurement(Measurement measure, int buttonId, boolean hasValue, int value) {
 		for (MeasurementScaleValue scaleValue : measure.getScale()) {
 			if ((int) scaleValue.getId() == buttonId) {
 				String measurementNote = txtNote.getText().toString();
 				// we have a hit
-				logger.getCurrentApplicationLogger().debug("RecordMeasurement: {} {} {} {}",measure.getName(),scaleValue.getDisplayText(),scaleValue.getValue(),measurementNote);
+				logger.getCurrentApplicationLogger().debug("RecordMeasurement: {} {} Value {} {} HasValue {} value {}",measure.getName(),scaleValue.getDisplayText(),scaleValue.getValue(),measurementNote,hasValue,value);
 				RecordedMeasurement data = new RecordedMeasurement();
 				data.setMeasurement(measure);
-				data.setMeasurementScaleValueId(scaleValue.getValue());
+				if (hasValue) {
+					// take the value from the UI - its a slider
+					data.setMeasurementScaleValueId(value);
+				}
+				else {
+					// use the value that is in the DB for this button
+					data.setMeasurementScaleValueId(scaleValue.getValue());
+				}
 				data.setLabel(scaleValue.getDisplayText());
 				data.setRecordedTime(systemTime.getCurrentTime());
 				data.setNote(measurementNote);
+				data.setDisplayOrder(scaleValue.getDisplayOrder());
 				recordedMeasurementWriter.Write(data);
 			}
 		}

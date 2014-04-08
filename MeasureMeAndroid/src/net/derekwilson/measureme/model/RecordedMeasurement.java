@@ -10,6 +10,7 @@ public class RecordedMeasurement {
 	private long measurementScaleValue;
 	private String label;
 	private String note;
+	private int displayOrder;
 
 	public Measurement getMeasurement() {
 		return measurement;
@@ -51,8 +52,16 @@ public class RecordedMeasurement {
 		this.note = note;
 	}
 
+	public int getDisplayOrder() {
+		return displayOrder;
+	}
+
+	public void setDisplayOrder(int displayOrder) {
+		this.displayOrder = displayOrder;
+	}
+
 	public String getHeaders() {
-		return "Time,Value,MeasureId,Label,Note";
+		return "Time,Value,MeasureId,Label,Note,DisplayOrder";
 	}
 
 	// Will be used to render the recorded measurement
@@ -80,6 +89,8 @@ public class RecordedMeasurement {
 		buffer.append("\",\"");
 		buffer.append(this.note);
 		buffer.append("\"");
+		buffer.append(",");
+		buffer.append(this.displayOrder);
 
 		return buffer.toString();
 	}	

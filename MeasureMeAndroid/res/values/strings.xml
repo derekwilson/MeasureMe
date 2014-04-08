@@ -120,6 +120,7 @@
     <string name="title_activity_settings">MeasureMe - Settings</string>
     <string name="title_activity_oslicense">Open Source Licenses</string>
     <string name="dismiss_alarm">Dismiss</string>
+    <string name="done_alarm">Done</string>
     <string name="snooze_alarm">+1 Hour</string>
     <string name="turn_alarms_on">Turn Alarms On</string>
     <string name="turn_alarms_off">Turn Alarms Off</string>
