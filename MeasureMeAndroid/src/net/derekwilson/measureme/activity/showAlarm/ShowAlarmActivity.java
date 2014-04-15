@@ -227,6 +227,18 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
         startService(operation);
 	}
 	
+	private void SetupDismissButton(boolean multipleInputs) {
+		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
+		String buttonString;
+		if (multipleInputs) {
+			buttonString = getResources().getString(R.string.done_alarm);
+		}
+		else {
+			buttonString = getResources().getString(R.string.dismiss_alarm);
+		}
+		dismiss.setText(buttonString);
+	}
+	
 	private void RenderAlarm(AlarmState state,final long id) {
         logger.getCurrentApplicationLogger().debug("RenderAlarm id {}, state {}", id, state);
 
@@ -265,12 +277,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 			return;
 		}
 
-		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
-		if (_alarm.needsMultipleInputs()) {
-			String doneString = getResources().getString(R.string.done_alarm);
-			dismiss.setText(doneString);
-		}
-
+		SetupDismissButton(_alarm.needsMultipleInputs());
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
 		// remove any existing layout
 		layout.removeAllViews();
@@ -306,11 +313,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 			RenderMeasurementScale(layout,_measure,measurementIds.length > 1);
 			//RenderNonvisualPrompt();
 		}
-		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
-		if (needsMultipleInputs) {
-			String doneString = getResources().getString(R.string.done_alarm);
-			dismiss.setText(doneString);
-		}
+		SetupDismissButton(needsMultipleInputs);
 	}
 
 	private void RenderNonvisualPrompt() {
@@ -477,6 +480,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
 		if (!dismissString.equals(dismiss.getText())) {
 			// we have replaced the text in the button so it must need multiple inputs
+			logger.getCurrentApplicationLogger().debug("onClick - multipleInputs");
 			multipleInputs = true;
 		}
 		

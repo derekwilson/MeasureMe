@@ -5,6 +5,7 @@ import java.util.List;
 
 import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
+import net.derekwilson.measureme.activity.help.HelpActivity;
 import net.derekwilson.measureme.activity.settings.SettingsActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
@@ -237,6 +238,10 @@ public class MainActivity extends ActionBarActivity {
 			case R.id.action_settings:
 				Intent intent = new Intent(this, SettingsActivity.class);
 				startActivity(intent);
+				return true;
+			case R.id.action_help:
+				Intent help_intent = new Intent(this, HelpActivity.class);
+				startActivity(help_intent);
 				return true;
 			case R.id.action_sendAll:
 				measurementRepo.executeInOpenContext(new IRepositoryAction () {

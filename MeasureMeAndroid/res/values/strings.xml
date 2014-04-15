@@ -103,13 +103,14 @@
      
 	<string name="app_name">MeasureMe</string>
     <string name="action_settings">Settings</string>
-    <string name="action_sendAll">Send All Logs</string>
+    <string name="action_help">Help</string>
+    <string name="action_sendAll">Send All Measurements</string>
     <string name="action_deleteAll">Delete All</string>
     <string name="action_addAlarm">Add Alarm</string>
     <string name="action_saveAlarm">Save</string>
     <string name="action_deleteAlarm">Delete</string>
     <string name="action_measureNow">Measure Now</string>
-    <string name="action_sendLog">Send Log</string>
+    <string name="action_sendLog">Send Measurements</string>
     <string name="context_delete">Delete</string>
     <string name="main_status">Main Status</string>
     <string name="new_alarm">Add</string>
@@ -119,6 +120,7 @@
     <string name="title_activity_show_alarm">MeasureMe - Measurement</string>
     <string name="title_activity_settings">MeasureMe - Settings</string>
     <string name="title_activity_oslicense">Open Source Licenses</string>
+    <string name="title_activity_help">MeasureMe - Help</string>
     <string name="dismiss_alarm">Dismiss</string>
     <string name="done_alarm">Done</string>
     <string name="snooze_alarm">+1 Hour</string>

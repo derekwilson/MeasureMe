@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="net.derekwilson.measureme"
-    android:versionCode="14"
-    android:versionName="1.0.4" >
+    android:versionCode="15"
+    android:versionName="1.0.5" >
 
 	<!-- record measurements and logging -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
@@ -58,6 +58,10 @@
         <activity
             android:name=".activity.settings.OpenSourceLicensesActivity"
             android:label="@string/title_activity_oslicense">
+        </activity>
+        <activity
+            android:name=".activity.help.HelpActivity"
+            android:label="@string/title_activity_help">
         </activity>
 		<service android:name=".AlarmService"></service>
         <receiver android:name=".AlarmReceiver"></receiver>
