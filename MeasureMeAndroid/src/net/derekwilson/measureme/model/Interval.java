@@ -48,7 +48,7 @@ public class Interval {
 	}
 
 	public long getMilliseconds() {
-		int stride = 0;
+		long stride = 0;
 		switch (this.getStride()) {
 			case Interval.STRIDE_MINUTES:	// minute
 				stride = (1000 * 60);

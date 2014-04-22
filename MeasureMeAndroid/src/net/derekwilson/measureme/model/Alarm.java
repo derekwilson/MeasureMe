@@ -159,6 +159,11 @@ public class Alarm {
 	public long getNextTriggerMilliseconds(Calendar currentTime) {
 		long returnValue = getStartTimeInMillis();
 
+		if (getIntervalMilliseconds() < 0) {
+			// the algorithm needs a positive value here
+			return -1;
+		}
+		
 		// in the past
 		if (returnValue < currentTime.getTimeInMillis()) {
 			// find the next time after the current time

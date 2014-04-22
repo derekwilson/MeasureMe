@@ -100,5 +100,11 @@ public class NextTriggerTests extends BaseAlarmTester {
 		assertThat(alarm.getNextTriggerTimeFormatted(GetNow()), is(alarmDisabledText));		
 	}
 
+	@Test
+	public void Next_Trigger_After_4_Weeks() {
+		Alarm alarm = GetSUT();
+		alarm.setInterval(new Interval(4,Interval.STRIDE_WEEK));
+		assertThat(alarm.getNextTriggerTimeFormatted(GetNow()), is("Thu 15 May at 20:00"));		
+	}
 }
 
