@@ -58,4 +58,22 @@ Run MeasureMeTests as a Junit test project - you can use the Eclipse test runner
 
 Note you appear to need to clean when swapping from Eclipe to Ant and back
 
+To Build for Release
+
+Start a command window and enter
+
+>cd C:\Data\Code\MeasureMe\MeasureMeAndroid
+
+>setenv.cmd
+
+>ant ci
+
+>copybuild.cmd
+
+>cd ..\AndroidSupport\deploy
+
+>sign.cmd
+
+(to do the signing you will need the private keystore and password)
+
  

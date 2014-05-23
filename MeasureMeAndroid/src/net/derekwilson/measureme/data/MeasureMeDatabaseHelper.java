@@ -17,7 +17,7 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	protected SQLiteDatabase _database;
 
 	private static final String DATABASE_NAME = "measureme.db";
-	private static final int DATABASE_VERSION = 15;
+	private static final int DATABASE_VERSION = 16;
 
 	// Schema changes
 	//
@@ -28,7 +28,8 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	//	12							Fixed sleep - wake up scale column_value (all were zero)
 	//	13					v1.0.2	Renamed Units of Alcohol scale to be Units Consumed as its more generic 
 	//	14					v1.0.3	Corrected time to times in "Interrupted three times" in Sleep Measure
-	//	15							Added Satisfaction With Life scale
+	//	15					v1.0.4	Added Satisfaction With Life scale
+	//	16					v1.0.7	Fixed clash between SWL and Units Consumed in scale values
 	//
 	
 	public MeasureMeDatabaseHelper(Context context, ILoggerFactory logger) {
