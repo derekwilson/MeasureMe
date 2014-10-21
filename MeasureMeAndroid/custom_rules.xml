@@ -127,14 +127,6 @@
         <file name="slf4j-nop-1.7.5.jar"/>
     </filelist>
 
-    <path id="compile_classpath">
-        <filelist refid="libs_jars"/>
-        <filelist refid="android_jars"/>
-        <filelist refid="app_jars"/>
-        <pathelement path="${android.project.classpath}"/>
-        <pathelement path="${test.project.build.dir}"/>
-    </path>
-
     <path id="test_classpath">
         <pathelement path="${test.project.build.dir}"/>
         <pathelement path="${android.project.classpath}"/>
@@ -158,7 +150,7 @@
 
     <target name="compile_test" depends="init_test" description="compile test source">
         <javac srcdir="${test.project.source.dir}" destdir="${test.project.build.dir}" debug="true" includeantruntime="true">
-            <classpath refid="compile_classpath" />
+            <classpath refid="test_classpath" />
         </javac>
     </target>
 
