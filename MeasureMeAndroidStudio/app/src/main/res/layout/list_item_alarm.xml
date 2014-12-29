@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="90dip"
+    android:padding="6dip" >
+
+    <TextView
+        android:id="@+id/alarm_row_label"
+        android:layout_width="fill_parent"
+        android:layout_height="26dip"
+        android:layout_centerHorizontal="true"
+        android:ellipsize="marquee"
+        android:singleLine="true"
+        android:text="@string/placeholder"
+        android:textSize="16sp" />
+    
+    <TextView
+        android:id="@+id/alarm_row_sub_label"
+        android:layout_width="fill_parent"
+        android:layout_height="26dip"
+        android:layout_below="@+id/alarm_row_label"
+        android:layout_centerHorizontal="true"
+        android:ellipsize="marquee"
+        android:singleLine="true"
+        android:text="@string/placeholder"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/alarm_row_status"
+        android:layout_width="fill_parent"
+        android:layout_height="26dip"
+        android:layout_below="@+id/alarm_row_sub_label"
+        android:layout_alignLeft="@+id/alarm_row_sub_label"
+        android:gravity="center_vertical"
+        android:text="@string/placeholder"
+        android:textSize="16sp" />
+
+</RelativeLayout>

@@ -9,6 +9,8 @@
 *.class
 
 # Generated files
+.gradle/
+.idea/
 bin/
 gen/
 tmp/

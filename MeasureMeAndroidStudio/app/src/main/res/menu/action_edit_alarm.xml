@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:yourapp="http://schemas.android.com/apk/res-auto"
+>
+
+    <item
+        android:id="@+id/action_saveAlarm"
+		android:icon="@drawable/ic_action_accept" 
+        android:orderInCategory="100"
+        yourapp:showAsAction="ifRoom"
+        android:title="@string/action_saveAlarm"/>
+    
+    <item
+        android:id="@+id/action_deleteAlarm"
+		android:icon="@drawable/ic_action_discard" 
+        android:orderInCategory="100"
+        yourapp:showAsAction="ifRoom"
+        android:title="@string/action_deleteAlarm"/>
+    
+    <item
+        android:id="@+id/action_measureNow"
+        android:orderInCategory="100"
+        yourapp:showAsAction="never"
+        android:title="@string/action_measureNow"/>
+    
+    <item
+        android:id="@+id/action_sendLog"
+        android:orderInCategory="100"
+        yourapp:showAsAction="never"
+        android:title="@string/action_sendLog"/>
+    
+</menu>
