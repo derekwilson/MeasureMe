@@ -59,7 +59,12 @@
         </activity>
         <activity
             android:name=".activity.help.HelpActivity"
+			android:parentActivityName=".activity.main.MainActivity"
             android:label="@string/title_activity_help">
+			<!-- Parent activity meta-data to support API level 7+ -->
+			<meta-data
+				android:name="android.support.PARENT_ACTIVITY"
+				android:value=".activity.main.MainActivity" />
         </activity>
 		<service android:name=".AlarmService"></service>
         <receiver android:name=".AlarmReceiver"></receiver>

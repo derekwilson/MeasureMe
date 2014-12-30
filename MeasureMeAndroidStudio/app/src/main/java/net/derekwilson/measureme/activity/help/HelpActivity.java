@@ -6,6 +6,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 
 import net.derekwilson.measureme.R;
+import net.derekwilson.measureme.activity.BaseToolbarActivity;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import android.content.Context;
 import android.os.Bundle;
@@ -14,25 +15,42 @@ import android.widget.TextView;
 
 import com.google.inject.Inject;
 
+import roboguice.RoboGuice;
 import roboguice.activity.RoboActivity;
 import roboguice.inject.InjectView;
 
-public class HelpActivity  extends RoboActivity {
+public class HelpActivity extends BaseToolbarActivity {
 
 	@Inject
     private ILoggerFactory logger;
 
-	@InjectView(R.id.txtHelp)
+	//@InjectView(R.id.txtHelp)
 	private TextView helpTextView;
+
+	private void HookupControls() {
+		// to get the ActionBar I have to give up the InjectView until RoboGuice 3
+		// Inject is OK but its just too fiddley to get the view to work
+		// we can override this for testing - cheesy but gets us out of a hole
+
+		helpTextView = (TextView)findViewById(R.id.txtHelp);
+	}
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
+		toolbarBackButtonNeeded = true;
 		super.onCreate(savedInstanceState);
-		setContentView(R.layout.activity_help);
 
+		// this will inject non view dependencies
+		RoboGuice.getInjector(this.getApplicationContext()).injectMembers(this);
 		logger.getCurrentApplicationLogger().debug("HelpActivity.onCreate()");
-		
+		HookupControls();
+
 		getHtmlFromFile(this.getApplicationContext(),"help/help.html",helpTextView);
+	}
+
+	@Override
+	protected int getLayoutResource() {
+		return R.layout.activity_help;
 	}
 
 	private void getHtmlFromFile(Context context, String filename, TextView view) {
