@@ -2,9 +2,9 @@
 <resources>
 	<style name="AppTheme" parent="AppTheme.Base"/>
 
-	<style name="AppTheme.Base" parent="Theme.AppCompat.NoActionBar">
+	<style name="AppTheme.Base" parent="Theme.AppCompat.Light.NoActionBar">
 		<!-- Here we setting appcompat’s actionBarStyle -->
-		<item name="actionBarStyle">@style/Theme.AppCompat.Light.DarkActionBar</item>
+		<item name="actionBarStyle">@style/Theme.AppCompat.Light</item>
 
 		<!-- Use the Toolbar instead of the ActionBar
 			   (new in API 21 and AppCompat). -->

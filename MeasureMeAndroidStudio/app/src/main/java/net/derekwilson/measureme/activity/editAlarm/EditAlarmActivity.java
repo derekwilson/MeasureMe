@@ -37,17 +37,20 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.DatePicker;
+import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.TimePicker;
 import android.widget.Toast;
 
 import com.google.inject.Inject;
+import com.melnykov.fab.FloatingActionButton;
+import com.melnykov.fab.ObservableScrollView;
 
 import roboguice.RoboGuice;
 
 //public class EditAlarmActivity extends RoboActionBarActivity implements OnDateSetListener, OnTimeSetListener {
-public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetListener, OnTimeSetListener, MultiselectSpinnerListener {
+public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetListener, OnTimeSetListener, MultiselectSpinnerListener, View.OnClickListener {
 	@Inject
     private ILoggerFactory logger;
 
@@ -91,11 +94,15 @@ public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetL
 	//@InjectView(R.id.spnHourMask)
 	private MultiselectSpinner hourMaskSpinner;
 
+	//@InjectView(R.id.scrollView1)
+	private ObservableScrollView scrollView;
+
 	private void HookupControls() {
 		// to get the ActionBar I have to give up the InjectView until RoboGuice 3
 		// Inject is OK but its just too fiddley to get the view to work
 		// we can override this for testing - cheesy but gets us out of a hole
-		
+
+		scrollView = (ObservableScrollView)findViewById(R.id.scrollView1);
 		startDate = (TextView)findViewById(R.id.txtStartDate);
 		startTime = (TextView)findViewById(R.id.txtStartTime);
 		repeatNumber = (TextView)findViewById(R.id.txtRepeat);
@@ -108,6 +115,12 @@ public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetL
 	@Override
 	protected int getLayoutResource() {
 		return R.layout.activity_edit_alarm;
+	}
+
+	private void setupFab() {
+		FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fab);
+		fab.attachToScrollView(scrollView);
+		fab.setOnClickListener(this);
 	}
 
 	@Override
@@ -126,6 +139,7 @@ public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetL
 		LoadMeasurements();
 		LoadAlarm(id);
 		CopyAlarmToLayout();
+		setupFab();
 	}
 
 	@Override
@@ -148,21 +162,25 @@ public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetL
 		}
     }    
 
+	private void SaveAlarmAndExit() {
+		logger.getCurrentApplicationLogger().debug("Save Alarm - id {}", alarm.getId());
+		if (CopyLayoutToAlarm()) {
+			SaveAlarmToDB();
+			// really we only need to do this is something in the alarm time has changed
+			preferences.SetupAlarmInAlarmManager(alarm.getId());
+			Intent returnIntent = new Intent();
+			returnIntent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID,alarm.getId());
+			setResult(RESULT_OK,returnIntent);
+			finish();
+		}
+	}
+
 	// Reaction to the menu selection
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
 		switch (item.getItemId()) {
 			case R.id.action_saveAlarm:
-				logger.getCurrentApplicationLogger().debug("Save Alarm - id {}", alarm.getId());
-				if (CopyLayoutToAlarm()) {
-					SaveAlarm();
-					// really we only need to do this is something in the alarm time has changed
-					preferences.SetupAlarmInAlarmManager(alarm.getId());
-					Intent returnIntent = new Intent();
-					returnIntent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID,alarm.getId());
-					setResult(RESULT_OK,returnIntent);     
-					finish();
-				}
+				SaveAlarmAndExit();
 				break;
 			case R.id.action_deleteAlarm:
 				logger.getCurrentApplicationLogger().debug("Delete Alarm id {}", alarm.getId());
@@ -235,7 +253,7 @@ public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetL
 		}
 	}
 
-	private void SaveAlarm() {
+	private void SaveAlarmToDB() {
 		alarmRepo.executeInOpenContext(new IRepositoryAction () {
 			@Override public void execute() {
 				if (alarm.getId() == -1) {
@@ -317,6 +335,9 @@ public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetL
 	public void onClick(View view) {
         FragmentManager fm = getSupportFragmentManager();
 		switch(view.getId()) {
+			case R.id.fab:
+				SaveAlarmAndExit();
+				break;
 			case R.id.txtStartDate:
 		        DatePickerFragment dateFragment = new DatePickerFragment(this,alarm.getStartTime());
 		        dateFragment.show(fm, "date_picker");

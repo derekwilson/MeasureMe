@@ -10,41 +10,48 @@
 		android:id="@+id/toolbar"
 		layout="@layout/toolbar"/>
 
-	<ListView
-			android:id="@+id/lvAlarms"
-			android:paddingBottom="@dimen/activity_vertical_margin"
-			android:paddingLeft="@dimen/activity_horizontal_margin"
-			android:paddingRight="@dimen/activity_horizontal_margin"
-			android:paddingTop="@dimen/activity_vertical_margin"
+	<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+				 xmlns:fab="http://schemas.android.com/apk/res-auto"
+				 android:layout_width="match_parent"
+				 android:layout_height="match_parent">
+
+		<ListView
+				android:id="@+id/lvAlarms"
+				android:paddingBottom="@dimen/activity_vertical_margin"
+				android:paddingLeft="@dimen/activity_horizontal_margin"
+				android:paddingRight="@dimen/activity_horizontal_margin"
+				android:paddingTop="@dimen/activity_vertical_margin"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content">
+		 </ListView>
+
+		<LinearLayout
+			android:id="@+id/layNoData"
 			android:layout_width="match_parent"
-			android:layout_height="wrap_content">
-     </ListView>
+			android:layout_height="wrap_content"
+			android:gravity="center_horizontal"
+			android:layout_marginTop="18dp"
+			android:orientation="vertical" >
 
-	<LinearLayout
-        android:id="@+id/layNoData"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:layout_marginTop="18dp"
-        android:orientation="vertical" >
+			<TextView
+				android:id="@+id/textView1"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:textAlignment="center"
+				android:text="There are no alarms defined"
+				android:textAppearance="?android:attr/textAppearanceMedium" />
+		</LinearLayout>
 
-		<TextView
-	        android:id="@+id/textView1"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content"
-	        android:textAlignment="center"
-	        android:text="There are no alarms defined"
-	        android:textAppearance="?android:attr/textAppearanceMedium" />
-	</LinearLayout>
+		<com.melnykov.fab.FloatingActionButton
+			android:id="@+id/fab"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_gravity="bottom|right"
+			android:layout_margin="16dp"
+			android:src="@drawable/ic_action_new"
+			fab:fab_colorNormal="@color/color_accent"
+			fab:fab_colorPressed="@color/color_primary_light"
+			fab:fab_colorRipple="@color/color_divider" />
 
-	<com.melnykov.fab.FloatingActionButton
-		android:id="@+id/fab"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		android:layout_gravity="bottom|right"
-		android:layout_margin="16dp"
-		android:src="@drawable/ic_add_white"
-		fab:fab_colorNormal="@color/color_accent"
-		fab:fab_colorPressed="@color/color_primary_light"
-		fab:fab_colorRipple="@color/color_divider" />
+	</FrameLayout>
 </LinearLayout>

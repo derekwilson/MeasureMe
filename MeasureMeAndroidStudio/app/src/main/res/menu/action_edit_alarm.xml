@@ -8,7 +8,7 @@
         android:id="@+id/action_saveAlarm"
 		android:icon="@drawable/ic_action_accept" 
         android:orderInCategory="100"
-        yourapp:showAsAction="ifRoom"
+        yourapp:showAsAction="never"
         android:title="@string/action_saveAlarm"/>
     
     <item
