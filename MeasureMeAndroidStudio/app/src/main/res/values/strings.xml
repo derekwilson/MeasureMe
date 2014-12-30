@@ -130,6 +130,7 @@
  	<string name="measurement_prompt">Measurement</string>
 	<string name="osl_title_android_support_library">Android support library</string>
 	<string name="placeholder">placeholder</string>
+	<string name="osl_title_fab">FloatingActionButton</string>
 	<string name="osl_title_roboguice">Roboguice</string>
 	<string name="osl_title_slf4j">slf4j</string>
 	<string name="edit_prompt_measure">Measure</string>

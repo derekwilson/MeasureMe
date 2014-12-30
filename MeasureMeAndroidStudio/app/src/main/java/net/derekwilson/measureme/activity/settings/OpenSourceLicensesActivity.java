@@ -22,6 +22,9 @@ public class OpenSourceLicensesActivity extends RoboActivity {
 	@InjectView(R.id.txtAndroiSupportLibraryLicense)
 	private TextView v7license;
 
+	@InjectView(R.id.txtFabLicense)
+	private TextView fablicense;
+
 	@InjectView(R.id.txtRoboguiceLicense)
 	private TextView roboguicelicense;
 
@@ -34,7 +37,8 @@ public class OpenSourceLicensesActivity extends RoboActivity {
 		setContentView(R.layout.activity_open_source_licenses);
 
 		logger.getCurrentApplicationLogger().debug("OSLicensesActivity.onCreate()");
-		
+
+		getTextFromFile(this.getApplicationContext(),"license/floatingactionbutton.txt",fablicense);
 		getTextFromFile(this.getApplicationContext(),"license/roboguice.txt",roboguicelicense);
 		getTextFromFile(this.getApplicationContext(),"license/androidsupportlibraryv7.txt",v7license);
 		getTextFromFile(this.getApplicationContext(),"license/slf4j.txt",slf4jlicense);

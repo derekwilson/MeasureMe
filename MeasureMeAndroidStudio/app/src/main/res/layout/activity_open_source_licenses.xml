@@ -11,8 +11,23 @@
         android:layout_marginRight="10dp"
 	    android:orientation="vertical" >
 
-	    <TextView
-	        android:id="@+id/textView1"
+		<TextView
+			android:id="@+id/textView1"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="@string/osl_title_fab"
+			android:textAppearance="?android:attr/textAppearanceMedium" />
+
+		<TextView
+			android:id="@+id/txtFabLicense"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:singleLine="false"
+			android:text="@string/placeholder"
+			android:textAppearance="?android:attr/textAppearanceSmall" />
+
+			<TextView
+	        android:id="@+id/textView2"
 	        android:layout_width="wrap_content"
 	        android:layout_height="wrap_content"
 	        android:text="@string/osl_title_roboguice"
@@ -27,7 +42,7 @@
 	        android:textAppearance="?android:attr/textAppearanceSmall" />
 	
 	    <TextView
-	        android:id="@+id/textView2"
+	        android:id="@+id/textView3"
 	        android:layout_width="wrap_content"
 	        android:layout_height="wrap_content"
 	        android:text="@string/osl_title_android_support_library"
@@ -42,7 +57,7 @@
 	        android:textAppearance="?android:attr/textAppearanceSmall" />
 
 	    <TextView
-	        android:id="@+id/textView3"
+	        android:id="@+id/textView4"
 	        android:layout_width="wrap_content"
 	        android:layout_height="wrap_content"
 	        android:text="@string/osl_title_slf4j"

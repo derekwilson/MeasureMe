@@ -11,6 +11,8 @@ import android.util.AttributeSet;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 
+import net.derekwilson.measureme.R;
+
 public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickListener, OnCancelListener {
 
 	private List<String> items;
@@ -72,7 +74,7 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 				spinnerText = defaultText;
 		}
 		ArrayAdapter<String> adapter = new ArrayAdapter<String>(getContext(),
-				android.R.layout.simple_spinner_item,
+				R.layout.spinner_item_simple,
 				new String[] { spinnerText });
 		setAdapter(adapter);
 	}
@@ -144,7 +146,7 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 
 		// Text for the spinner
 		ArrayAdapter<String> adapter = new ArrayAdapter<String>(getContext(),
-				android.R.layout.simple_spinner_item, new String[] { (someUnselected ? spinnerText : allText) });
+				R.layout.spinner_item_simple, new String[] { (someUnselected ? spinnerText : allText) });
 		setAdapter(adapter);
 	}
 	
@@ -168,7 +170,7 @@ public class MultiselectSpinner extends Spinner implements OnMultiChoiceClickLis
 	
 		// all text on the spinner
 		ArrayAdapter<String> adapter = new ArrayAdapter<String>(getContext(),
-				android.R.layout.simple_spinner_item, new String[] { allText });
+				R.layout.spinner_item_simple, new String[] { allText });
 		setAdapter(adapter);
 	}
 
