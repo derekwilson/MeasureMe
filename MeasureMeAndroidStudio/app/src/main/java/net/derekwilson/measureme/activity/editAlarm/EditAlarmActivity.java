@@ -8,6 +8,7 @@ import java.util.Calendar;
 import java.util.List;
 import net.derekwilson.measureme.MeasureMe;
 import net.derekwilson.measureme.R;
+import net.derekwilson.measureme.activity.BaseToolbarActivity;
 import net.derekwilson.measureme.activity.editAlarm.MultiselectSpinner.MultiselectSpinnerListener;
 import net.derekwilson.measureme.activity.main.MainActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
@@ -46,7 +47,7 @@ import com.google.inject.Inject;
 import roboguice.RoboGuice;
 
 //public class EditAlarmActivity extends RoboActionBarActivity implements OnDateSetListener, OnTimeSetListener {
-public class EditAlarmActivity extends ActionBarActivity implements OnDateSetListener, OnTimeSetListener, MultiselectSpinnerListener {
+public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetListener, OnTimeSetListener, MultiselectSpinnerListener {
 	@Inject
     private ILoggerFactory logger;
 
@@ -105,18 +106,20 @@ public class EditAlarmActivity extends ActionBarActivity implements OnDateSetLis
 	}
 
 	@Override
-	protected void onCreate(Bundle savedInstanceState) {
-		super.onCreate(savedInstanceState);
+	protected int getLayoutResource() {
+		return R.layout.activity_edit_alarm;
+	}
 
-		setContentView(R.layout.activity_edit_alarm);
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+		toolbarBackButtonNeeded = true;
+		super.onCreate(savedInstanceState);
+		//setActionBarIcon(R.drawable.ic_launcher);
 
 		// this will inject non view dependencies
 		RoboGuice.getInjector(this.getApplicationContext()).injectMembers(this);		
 		HookupControls();
 
-		ActionBar actionBar = getSupportActionBar();
-		actionBar.setDisplayHomeAsUpEnabled(true);
-		
 		long id = getIntent().getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
 		logger.getCurrentApplicationLogger().debug("EditAlarmActivity started id: {}", id);
 

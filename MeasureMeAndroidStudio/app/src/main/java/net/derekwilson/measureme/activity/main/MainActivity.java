@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.derekwilson.measureme.R;
+import net.derekwilson.measureme.activity.BaseToolbarActivity;
 import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
 import net.derekwilson.measureme.activity.help.HelpActivity;
 import net.derekwilson.measureme.activity.settings.SettingsActivity;
@@ -42,7 +43,7 @@ import android.widget.ListView;
 import android.widget.Toast;
 
 //public class MainActivity extends RoboActivity {
-public class MainActivity extends ActionBarActivity {
+public class MainActivity extends BaseToolbarActivity {
 	public static final String BROADCAST_ALARMS_UPDATED = "net.derekwilson.measureme.intent.action.ALARMS_UPDATED";
 	public static final String BROADCAST_PARAM_RELOAD_NEEDED = "reload";
 
@@ -81,6 +82,11 @@ public class MainActivity extends ActionBarActivity {
 	
 	private BroadcastReceiver alarmUpdateReceiver;
 
+	@Override
+	protected int getLayoutResource() {
+		return R.layout.activity_main;
+	}
+
 	private void HookupControls() {
 		// to get the ActionBar I have to give up the InjectView until RoboGuice 3
 		// Inject is OK but its just too fiddley to get the view to work
@@ -89,11 +95,11 @@ public class MainActivity extends ActionBarActivity {
 		lvAlarms = (ListView)findViewById(R.id.lvAlarms);
 		layoutNoData = (LinearLayout)findViewById(R.id.layNoData);
 	}
-	
+
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		setContentView(R.layout.activity_main);
+		//setActionBarIcon(R.drawable.ic_launcher);
 
 		// this will inject non view dependencies
 		RoboGuice.getInjector(this.getApplicationContext()).injectMembers(this);		
@@ -130,7 +136,7 @@ public class MainActivity extends ActionBarActivity {
         });
 	}
 
-    @Override
+	@Override
     protected void onResume() {
         super.onResume();
 		logger.getCurrentApplicationLogger().debug("MainActivity.onResume()");
