@@ -105,26 +105,32 @@
 					android:layout_marginTop="15dp"
 					android:text="@string/edit_prompt_repeat" />
 
-				 <EditText
-					 android:id="@+id/txtRepeat"
-					 android:layout_width="80dip"
-					 android:layout_height="wrap_content"
-					 android:layout_below="@+id/repeat_label"
-					 android:layout_marginTop="10dp"
-					 android:ems="10"
-					 android:maxLength="5"
-					 android:inputType="number" >
-				 </EditText>
+				<LinearLayout
+					android:id="@+id/lay_repeat"
+					android:layout_below="@+id/repeat_label"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:orientation="horizontal"
+					android:layout_marginLeft="10dp"
+					android:layout_marginRight="10dp"
+					android:layout_marginTop="10dp"
+					>
 
-				<Spinner
-					 android:id="@+id/spnRepeatStride"
-					 android:layout_width="match_parent"
-					 android:layout_height="wrap_content"
-					 android:layout_alignParentRight="true"
-					 android:layout_alignTop="@+id/txtRepeat"
-					 android:layout_toRightOf="@+id/txtRepeat"
-					 android:entries="@array/repeat_stride_array"
-					 android:prompt="@string/repeat_stride_prompt" />
+					<EditText
+						android:id="@+id/txtRepeat"
+						android:layout_width="80dip"
+						android:layout_height="wrap_content"
+						android:ems="10"
+						android:maxLength="5"
+						android:inputType="number" >
+					</EditText>
+
+					<Spinner
+						android:id="@+id/spnRepeatStride"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:prompt="@string/repeat_stride_prompt" />
+				</LinearLayout>
 
 				<TextView
 					android:id="@+id/day_mask_label"
@@ -132,7 +138,7 @@
 					android:layout_width="match_parent"
 					android:layout_height="wrap_content"
 					android:layout_alignParentLeft="true"
-					android:layout_below="@+id/txtRepeat"
+					android:layout_below="@+id/lay_repeat"
 					android:layout_marginTop="15dp"
 					android:text="@string/edit_prompt_days" />
 

@@ -36,7 +36,9 @@ import android.support.v7.app.ActionBarActivity;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.DatePicker;
+import android.widget.EditText;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -80,7 +82,7 @@ public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetL
 	private TextView startTime;
 
 	//@InjectView(R.id.txtRepeat)
-	private TextView repeatNumber;
+	private EditText repeatNumber;
 
 	//@InjectView(R.id.spnRepeatStride)
 	private Spinner repeatSpinner;
@@ -105,7 +107,7 @@ public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetL
 		scrollView = (ObservableScrollView)findViewById(R.id.scrollView1);
 		startDate = (TextView)findViewById(R.id.txtStartDate);
 		startTime = (TextView)findViewById(R.id.txtStartTime);
-		repeatNumber = (TextView)findViewById(R.id.txtRepeat);
+		repeatNumber = (EditText)findViewById(R.id.txtRepeat);
 		repeatSpinner = (Spinner)findViewById(R.id.spnRepeatStride);
 		measureSpinner = (MultiselectSpinner)findViewById(R.id.spnMeasure);
 		dayMaskSpinner = (MultiselectSpinner)findViewById(R.id.spnDayMask);
@@ -117,10 +119,18 @@ public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetL
 		return R.layout.activity_edit_alarm;
 	}
 
-	private void setupFab() {
+	private void SetupFab() {
 		FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fab);
 		fab.attachToScrollView(scrollView);
 		fab.setOnClickListener(this);
+	}
+
+	private void SetupRepeatSpinner() {
+		// we need to do this so that we can style the spinner values
+		Resources res = getResources();
+		String[] values = res.getStringArray(R.array.repeat_stride_array);
+		ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, R.layout.spinner_item_simple, values );
+		repeatSpinner.setAdapter(adapter);
 	}
 
 	@Override
@@ -132,6 +142,7 @@ public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetL
 		// this will inject non view dependencies
 		RoboGuice.getInjector(this.getApplicationContext()).injectMembers(this);		
 		HookupControls();
+		SetupRepeatSpinner();
 
 		long id = getIntent().getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
 		logger.getCurrentApplicationLogger().debug("EditAlarmActivity started id: {}", id);
@@ -139,7 +150,8 @@ public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetL
 		LoadMeasurements();
 		LoadAlarm(id);
 		CopyAlarmToLayout();
-		setupFab();
+		repeatNumber.setSelection(repeatNumber.getText().length());
+		SetupFab();
 	}
 
 	@Override
