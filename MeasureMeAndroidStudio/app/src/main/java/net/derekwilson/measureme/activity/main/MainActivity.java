@@ -22,6 +22,7 @@ import net.derekwilson.measureme.utility.LogSender.Result;
 
 import roboguice.RoboGuice;
 import com.google.inject.Inject;
+import com.melnykov.fab.FloatingActionButton;
 
 import android.os.Bundle;
 import android.content.BroadcastReceiver;
@@ -43,7 +44,7 @@ import android.widget.ListView;
 import android.widget.Toast;
 
 //public class MainActivity extends RoboActivity {
-public class MainActivity extends BaseToolbarActivity {
+public class MainActivity extends BaseToolbarActivity implements View.OnClickListener {
 	public static final String BROADCAST_ALARMS_UPDATED = "net.derekwilson.measureme.intent.action.ALARMS_UPDATED";
 	public static final String BROADCAST_PARAM_RELOAD_NEEDED = "reload";
 
@@ -96,6 +97,12 @@ public class MainActivity extends BaseToolbarActivity {
 		layoutNoData = (LinearLayout)findViewById(R.id.layNoData);
 	}
 
+	private void setupFab() {
+		FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fab);
+		fab.attachToListView(lvAlarms);
+		fab.setOnClickListener(this);
+	}
+
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -134,6 +141,8 @@ public class MainActivity extends BaseToolbarActivity {
                 inflater.inflate(R.menu.alarm_row, menu);
             }
         });
+
+		setupFab();
 	}
 
 	@Override
@@ -260,10 +269,11 @@ public class MainActivity extends BaseToolbarActivity {
 		}
 		return super.onOptionsItemSelected(item);
 	}
-	  
+
 	public void onClick(View view) {
 		switch (view.getId()) {
-			case R.id.btnAddAlarm:
+			//case R.id.btnAddAlarm:
+			case R.id.fab:
 				EditAlarm(-1);
 				RefreshData();
 				break;
