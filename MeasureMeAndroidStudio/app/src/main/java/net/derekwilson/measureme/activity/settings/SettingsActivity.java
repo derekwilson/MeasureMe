@@ -20,6 +20,9 @@ import android.preference.Preference;
 import android.preference.Preference.OnPreferenceChangeListener;
 import android.preference.RingtonePreference;
 
+// this is the old preferences screen without any toolbar or actionbar
+// this activity is deprecated
+
 public class SettingsActivity extends RoboPreferenceActivity implements OnSharedPreferenceChangeListener, OnPreferenceChangeListener {
 	@Inject
     private ILoggerFactory logger;

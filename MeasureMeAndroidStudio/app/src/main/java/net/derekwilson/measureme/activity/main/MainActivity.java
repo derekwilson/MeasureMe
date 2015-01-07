@@ -7,6 +7,7 @@ import net.derekwilson.measureme.R;
 import net.derekwilson.measureme.activity.BaseToolbarActivity;
 import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
 import net.derekwilson.measureme.activity.help.HelpActivity;
+import net.derekwilson.measureme.activity.settings.PreferencesActivity;
 import net.derekwilson.measureme.activity.settings.SettingsActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
@@ -251,7 +252,7 @@ public class MainActivity extends BaseToolbarActivity implements View.OnClickLis
 				RefreshData();
 				return true;
 			case R.id.action_settings:
-				Intent intent = new Intent(this, SettingsActivity.class);
+				Intent intent = new Intent(this, PreferencesActivity.class);
 				startActivity(intent);
 				return true;
 			case R.id.action_help:

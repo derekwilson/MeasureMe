@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="net.derekwilson.measureme"
     android:versionCode="19"
-    android:versionName="1.0.8" >
+    android:versionName="1.0.9" >
 
 	<!-- record measurements and logging -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
@@ -50,8 +50,13 @@
         	<!-- android:excludeFromRecents="true" -->
         </activity>
         <activity
-            android:name=".activity.settings.SettingsActivity"
+            android:name=".activity.settings.PreferencesActivity"
+			android:parentActivityName=".activity.main.MainActivity"
             android:label="@string/title_activity_settings" >
+			<!-- Parent activity meta-data to support API level 7+ -->
+			<meta-data
+				android:name="android.support.PARENT_ACTIVITY"
+				android:value=".activity.main.MainActivity" />
         </activity>
         <activity
             android:name=".activity.settings.OpenSourceLicensesActivity"
