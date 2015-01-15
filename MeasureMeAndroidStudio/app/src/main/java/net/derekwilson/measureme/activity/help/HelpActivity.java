@@ -11,6 +11,7 @@ import net.derekwilson.measureme.logging.ILoggerFactory;
 import android.content.Context;
 import android.os.Bundle;
 import android.text.Html;
+import android.text.method.LinkMovementMethod;
 import android.widget.TextView;
 
 import com.google.inject.Inject;
@@ -45,6 +46,8 @@ public class HelpActivity extends BaseToolbarActivity {
 		logger.getCurrentApplicationLogger().debug("HelpActivity.onCreate()");
 		HookupControls();
 
+		// make links clickable
+		helpTextView.setMovementMethod(LinkMovementMethod.getInstance());
 		getHtmlFromFile(this.getApplicationContext(),"help/help.html",helpTextView);
 	}
 
