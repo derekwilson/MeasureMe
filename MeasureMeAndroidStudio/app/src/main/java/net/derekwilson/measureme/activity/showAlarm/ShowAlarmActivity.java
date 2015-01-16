@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.List;
 
 import com.google.inject.Inject;
+import com.melnykov.fab.FloatingActionButton;
+import com.melnykov.fab.ObservableScrollView;
 
 import roboguice.activity.RoboActivity;
 import roboguice.inject.InjectView;
@@ -27,6 +29,7 @@ import android.content.Intent;
 import android.content.res.Resources;
 import android.media.Ringtone;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.WindowManager;
@@ -84,6 +87,9 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 	@InjectView(R.id.txtNote)
 	private TextView txtNote;
 
+	@InjectView(R.id.scrollView1)
+	private ObservableScrollView scrollView;
+
 	/************* DB *************************/
 	
 	private void LoadAlarm(final long id)
@@ -139,6 +145,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		control.setTag(SCALE_SLIDER_TAG);
 		control.setIntervals(Arrays.asList(values),Arrays.asList(display),true);
 		control.setProgress(0);
+		control.setMargin(0,0,46,0);
 		
 		parent.addView(control);
 	}
@@ -204,6 +211,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 
 		TextView txtTitle = new TextView(this);
 		txtTitle.setText("Measure " + measure.getName());
+		txtTitle.setTextColor(getResources().getColor(R.color.color_accent));
         layout.addView(txtTitle);
 
 		switch (measure.getRenderType()) {
@@ -226,19 +234,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
     	operation.setAction(AlarmService.CANCEL);
         startService(operation);
 	}
-	
-	private void SetupDismissButton(boolean multipleInputs) {
-		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
-		String buttonString;
-		if (multipleInputs) {
-			buttonString = getResources().getString(R.string.done_alarm);
-		}
-		else {
-			buttonString = getResources().getString(R.string.dismiss_alarm);
-		}
-		dismiss.setText(buttonString);
-	}
-	
+
 	private void RenderAlarm(AlarmState state,final long id) {
         logger.getCurrentApplicationLogger().debug("RenderAlarm id {}, state {}", id, state);
 
@@ -326,9 +322,11 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 	
 	private void Render(MeasurementType measurement) {
 		if (measurement.alarm) {
+			// an alarm has triggered
 			RenderAlarm(measurement.state,measurement.alarmid);
 		}
 		else  {
+			// measure now selected
 			RenderMeasurments(measurement.state,measurement.measurementids);
 		}
 		SetState(AlarmState.Rang);
@@ -397,6 +395,31 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		setIntent(currentIntent);
 	}
 
+	private void SetupDismissButton(boolean multipleInputs) {
+		FloatingActionButton fabDismiss = (FloatingActionButton) findViewById(R.id.fabDismiss);
+		FloatingActionButton fabDone = (FloatingActionButton) findViewById(R.id.fabDone);
+		if (multipleInputs) {
+			fabDismiss.setVisibility(View.GONE);
+			fabDone.setVisibility(View.VISIBLE);
+		}
+		else {
+			fabDismiss.setVisibility(View.VISIBLE);
+			fabDone.setVisibility(View.GONE);
+		}
+	}
+
+	private boolean IsMultipleInputs() {
+		FloatingActionButton fabDismiss = (FloatingActionButton) findViewById(R.id.fabDismiss);
+		return fabDismiss.getVisibility() == View.GONE;
+	}
+
+	private void SetupFab() {
+		int fabId = IsMultipleInputs() ? R.id.fabDone : R.id.fabDismiss;
+		FloatingActionButton fab = (FloatingActionButton) findViewById(fabId);
+		//fab.attachToScrollView(scrollView);
+		fab.setOnClickListener(this);
+	}
+
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -409,6 +432,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 
 		setContentView(R.layout.activity_show_alarm);
 		Render(measurementType);
+		SetupFab();
 	}
 
     @Override
@@ -475,17 +499,11 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 		
 		MeasurementType measureType = ProcessIntent(getIntent());
-		boolean multipleInputs = false;
-		String dismissString = getResources().getString(R.string.dismiss_alarm);
-		Button dismiss = (Button) findViewById(R.id.dismissAlarm);
-		if (!dismissString.equals(dismiss.getText())) {
-			// we have replaced the text in the button so it must need multiple inputs
-			logger.getCurrentApplicationLogger().debug("onClick - multipleInputs");
-			multipleInputs = true;
-		}
-		
+		boolean multipleInputs = IsMultipleInputs();
+
 		switch(view.getId()) {
-			case R.id.dismissAlarm:
+			case R.id.fabDismiss:
+			case R.id.fabDone:
 				if (multipleInputs) {
 					// we need to record any checked items
 					LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
