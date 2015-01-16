@@ -204,6 +204,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 
 		TextView txtTitle = new TextView(this);
 		txtTitle.setText("Measure " + measure.getName());
+		txtTitle.setTextColor(getResources().getColor(R.color.color_accent));
         layout.addView(txtTitle);
 
 		switch (measure.getRenderType()) {
