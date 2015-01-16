@@ -13,7 +13,9 @@ import net.derekwilson.measureme.logging.ILoggerFactory;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
+import android.content.res.Resources;
 import android.util.AttributeSet;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -208,7 +210,27 @@ public class SeekbarWithIntervals extends LinearLayout {
 
 		return textView;
 	}
-	
+
+	private int convertToPixels(int dp) {
+		Resources r = getResources();
+		int px = (int) TypedValue.applyDimension(
+				TypedValue.COMPLEX_UNIT_DIP,
+				dp,
+				r.getDisplayMetrics()
+		);
+		return px;
+	}
+
+	public void setMargin(int leftdp, int topdp, int rightdp, int bottomdp) {
+		LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+				LinearLayout.LayoutParams.WRAP_CONTENT,
+				LinearLayout.LayoutParams.WRAP_CONTENT
+		);
+		params.setMargins(convertToPixels(leftdp), convertToPixels(topdp), convertToPixels(rightdp), convertToPixels(bottomdp));
+
+		setLayoutParams(params);
+	}
+
 	public void setOnSeekBarChangeListener(OnSeekBarChangeListener onSeekBarChangeListener) {
 		getSeekbar().setOnSeekBarChangeListener(onSeekBarChangeListener);
 	}
