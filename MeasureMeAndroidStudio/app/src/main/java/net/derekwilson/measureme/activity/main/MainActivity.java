@@ -4,15 +4,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.derekwilson.measureme.R;
-import net.derekwilson.measureme.activity.BaseToolbarActivity;
+import net.derekwilson.measureme.activity.BaseActivity;
 import net.derekwilson.measureme.activity.editAlarm.EditAlarmActivity;
 import net.derekwilson.measureme.activity.help.HelpActivity;
 import net.derekwilson.measureme.activity.settings.PreferencesActivity;
-import net.derekwilson.measureme.activity.settings.SettingsActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
 import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
 import net.derekwilson.measureme.data.interfaces.IMeasurementRepository;
 import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
+import net.derekwilson.measureme.fragment.navigation.INavigationDrawerCallback;
+import net.derekwilson.measureme.fragment.navigation.NavigationDrawerFragment;
+import net.derekwilson.measureme.fragment.navigation.NavigationItem;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
 import net.derekwilson.measureme.model.Measurement;
@@ -30,7 +32,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.support.v7.app.ActionBarActivity;
+import android.support.v4.widget.DrawerLayout;
 import android.view.ContextMenu;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -44,8 +46,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Toast;
 
-//public class MainActivity extends RoboActivity {
-public class MainActivity extends BaseToolbarActivity implements View.OnClickListener {
+public class MainActivity extends BaseActivity implements View.OnClickListener, INavigationDrawerCallback {
 	public static final String BROADCAST_ALARMS_UPDATED = "net.derekwilson.measureme.intent.action.ALARMS_UPDATED";
 	public static final String BROADCAST_PARAM_RELOAD_NEEDED = "reload";
 
@@ -71,8 +72,7 @@ public class MainActivity extends BaseToolbarActivity implements View.OnClickLis
 	@Inject
 	private ILogSender measurementLogSender;
 
-	AlarmArrayAdapter adapter; 
-	//ArrayAdapter<Alarm> adapter;
+	private AlarmArrayAdapter adapter;
 
 	//@InjectView(R.id.lvAlarms)
 	private ListView lvAlarms;
@@ -107,7 +107,7 @@ public class MainActivity extends BaseToolbarActivity implements View.OnClickLis
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		//setActionBarIcon(R.drawable.ic_launcher);
+		initNavigationDrawer(R.id.drawer, R.id.fragment_drawer);
 
 		// this will inject non view dependencies
 		RoboGuice.getInjector(this.getApplicationContext()).injectMembers(this);		
@@ -120,8 +120,7 @@ public class MainActivity extends BaseToolbarActivity implements View.OnClickLis
 		// there should be no need for this
 		preferences.RefreshAllAlarmsInAlarmManager();
 		
-    	//adapter = new ArrayAdapter<Alarm>(this, android.R.layout.simple_list_item_1, alarms);
-    	adapter = new AlarmArrayAdapter(this,alarms); 
+    	adapter = new AlarmArrayAdapter(this,alarms);
 
     	lvAlarms.setAdapter(adapter);
     	lvAlarms.setLongClickable(true);
@@ -159,6 +158,14 @@ public class MainActivity extends BaseToolbarActivity implements View.OnClickLis
 	public void onDestroy() {
 		DestroyAlarmUpdateReceiver();
 		super.onDestroy();
+	}
+
+	@Override
+	public void onBackPressed() {
+		if (navigationDrawerFragment != null && navigationDrawerFragment.isDrawerOpen())
+			navigationDrawerFragment.closeDrawer();
+		else
+			super.onBackPressed();
 	}
 
 	private void DestroyAlarmUpdateReceiver() {
@@ -232,7 +239,24 @@ public class MainActivity extends BaseToolbarActivity implements View.OnClickLis
 		LoadAlarms();
     	adapter.notifyDataSetChanged();
 	}
-	
+
+	// reaction to the navigation drawer
+	@Override
+	public void onItemSelected(int position, NavigationItem selectedItem) {
+		if (selectedItem != null) {
+			switch (selectedItem.getId()) {
+				case NavigationItem.NAVIGATION_SETTINGS:
+					Intent intent = new Intent(this, PreferencesActivity.class);
+					startActivity(intent);
+					break;
+				case NavigationItem.NAVIGATION_HELP:
+					Intent help_intent = new Intent(this, HelpActivity.class);
+					startActivity(help_intent);
+					break;
+			}
+		}
+	}
+
 	// Reaction to the menu selection
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
@@ -251,14 +275,6 @@ public class MainActivity extends BaseToolbarActivity implements View.OnClickLis
 				EditAlarm(-1);
 				RefreshData();
 				return true;
-			case R.id.action_settings:
-				Intent intent = new Intent(this, PreferencesActivity.class);
-				startActivity(intent);
-				return true;
-			case R.id.action_help:
-				Intent help_intent = new Intent(this, HelpActivity.class);
-				startActivity(help_intent);
-				return true;
 			case R.id.action_sendAll:
 				measurementRepo.executeInOpenContext(new IRepositoryAction () {
 					@Override public void execute() {
@@ -273,7 +289,6 @@ public class MainActivity extends BaseToolbarActivity implements View.OnClickLis
 
 	public void onClick(View view) {
 		switch (view.getId()) {
-			//case R.id.btnAddAlarm:
 			case R.id.fab:
 				EditAlarm(-1);
 				RefreshData();

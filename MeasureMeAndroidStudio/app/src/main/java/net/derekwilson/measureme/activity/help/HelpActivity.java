@@ -6,7 +6,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 
 import net.derekwilson.measureme.R;
-import net.derekwilson.measureme.activity.BaseToolbarActivity;
+import net.derekwilson.measureme.activity.BaseActivity;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import android.content.Context;
 import android.os.Bundle;
@@ -17,10 +17,8 @@ import android.widget.TextView;
 import com.google.inject.Inject;
 
 import roboguice.RoboGuice;
-import roboguice.activity.RoboActivity;
-import roboguice.inject.InjectView;
 
-public class HelpActivity extends BaseToolbarActivity {
+public class HelpActivity extends BaseActivity {
 
 	@Inject
     private ILoggerFactory logger;
