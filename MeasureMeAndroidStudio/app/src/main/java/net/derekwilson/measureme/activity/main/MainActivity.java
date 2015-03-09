@@ -32,7 +32,6 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.support.v4.widget.DrawerLayout;
 import android.view.ContextMenu;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -55,7 +54,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
 	public static final String ACTIVITY_PARAM_STATE = "state";
 
 	@Inject
-    private ILoggerFactory logger;
+	private ILoggerFactory logger;
 
 	@Inject
     private ISystemTime systemTime;

@@ -13,12 +13,20 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.google.inject.Inject;
+
 import net.derekwilson.measureme.R;
+import net.derekwilson.measureme.logging.ILoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import roboguice.RoboGuice;
+
 public class NavigationDrawerFragment extends Fragment implements INavigationDrawerCallback {
+
+	@Inject
+	private ILoggerFactory logger;
 
 	private INavigationDrawerCallback callback;
 	private RecyclerView drawerList;
@@ -29,6 +37,9 @@ public class NavigationDrawerFragment extends Fragment implements INavigationDra
 	@Nullable
 	@Override
 	public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+		// this will inject non view dependencies
+		RoboGuice.getInjector(getActivity().getApplicationContext()).injectMembers(this);
+
 		View view = inflater.inflate(R.layout.fragment_navigation_drawer, container, false);
 		drawerList = (RecyclerView) view.findViewById(R.id.drawerList);
 		LinearLayoutManager layoutManager = new LinearLayoutManager(getActivity());
@@ -47,8 +58,6 @@ public class NavigationDrawerFragment extends Fragment implements INavigationDra
 		List<NavigationItem> items = new ArrayList<NavigationItem>();
 		items.add(new NavigationItem(NavigationItem.NAVIGATION_SETTINGS, "Settings", getResources().getDrawable(R.drawable.ic_action_settings)));
 		items.add(new NavigationItem(NavigationItem.NAVIGATION_HELP, "Help", getResources().getDrawable(R.drawable.ic_action_help)));
-		//items.add(new NavigationItem(NavigationItem.NAVIGATION_SETTINGS, "Settings", null));
-		//items.add(new NavigationItem(NavigationItem.NAVIGATION_HELP, "Help", null));
 		return items;
 	}
 
@@ -80,15 +89,11 @@ public class NavigationDrawerFragment extends Fragment implements INavigationDra
 			@Override
 			public void onDrawerClosed(View drawerView) {
 				super.onDrawerClosed(drawerView);
-				if (!isAdded()) return;
-				//getActivity().invalidateOptionsMenu();
 			}
 
 			@Override
 			public void onDrawerOpened(View drawerView) {
 				super.onDrawerOpened(drawerView);
-				if (!isAdded()) return;
-				//getActivity().invalidateOptionsMenu();
 			}
 		};
 
@@ -139,6 +144,9 @@ public class NavigationDrawerFragment extends Fragment implements INavigationDra
 
 	@Override
 	public void onItemSelected(int position, NavigationItem selectedItem) {
+		logger.getCurrentApplicationLogger().debug("Navigation drawer selected - " + selectedItem.getText());
 		selectItem(position, selectedItem);
+		// make sure the item is deselected after we have triggered the action
+		((NavigationDrawerAdapter) drawerList.getAdapter()).selectPosition(-1);
 	}
 }
