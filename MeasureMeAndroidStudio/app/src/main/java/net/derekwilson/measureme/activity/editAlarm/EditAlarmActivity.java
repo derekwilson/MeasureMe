@@ -1,14 +1,12 @@
 package net.derekwilson.measureme.activity.editAlarm;
 
-import java.io.File;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.List;
-import net.derekwilson.measureme.MeasureMe;
+
 import net.derekwilson.measureme.R;
-import net.derekwilson.measureme.activity.BaseToolbarActivity;
+import net.derekwilson.measureme.activity.BaseActivity;
 import net.derekwilson.measureme.activity.editAlarm.MultiselectSpinner.MultiselectSpinnerListener;
 import net.derekwilson.measureme.activity.main.MainActivity;
 import net.derekwilson.measureme.activity.showAlarm.ShowAlarmActivity;
@@ -28,18 +26,14 @@ import android.app.DatePickerDialog.OnDateSetListener;
 import android.app.TimePickerDialog.OnTimeSetListener;
 import android.content.Intent;
 import android.content.res.Resources;
-import android.net.Uri;
 import android.os.Bundle;
 import android.support.v4.app.FragmentManager;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.ActionBarActivity;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.DatePicker;
 import android.widget.EditText;
-import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.TimePicker;
@@ -52,7 +46,7 @@ import com.melnykov.fab.ObservableScrollView;
 import roboguice.RoboGuice;
 
 //public class EditAlarmActivity extends RoboActionBarActivity implements OnDateSetListener, OnTimeSetListener {
-public class EditAlarmActivity extends BaseToolbarActivity implements OnDateSetListener, OnTimeSetListener, MultiselectSpinnerListener, View.OnClickListener {
+public class EditAlarmActivity extends BaseActivity implements OnDateSetListener, OnTimeSetListener, MultiselectSpinnerListener, View.OnClickListener {
 	@Inject
     private ILoggerFactory logger;
 

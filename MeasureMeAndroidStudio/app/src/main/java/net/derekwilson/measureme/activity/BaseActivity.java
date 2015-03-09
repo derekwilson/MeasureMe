@@ -1,17 +1,17 @@
 package net.derekwilson.measureme.activity;
 
 import android.os.Bundle;
+import android.support.v4.widget.DrawerLayout;
 import android.support.v7.app.ActionBarActivity;
 import android.support.v7.widget.Toolbar;
 
 import net.derekwilson.measureme.R;
+import net.derekwilson.measureme.fragment.navigation.NavigationDrawerFragment;
 
-/**
- * Created by derek on 30/12/2014.
- */
-public abstract class BaseToolbarActivity extends ActionBarActivity {
+public abstract class BaseActivity extends ActionBarActivity {
 
 	private Toolbar toolbar;
+	protected NavigationDrawerFragment navigationDrawerFragment;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -24,6 +24,11 @@ public abstract class BaseToolbarActivity extends ActionBarActivity {
 		}
 	}
 
+	protected void initNavigationDrawer(int drawerLayoutId, int fragmentId) {
+		navigationDrawerFragment = (NavigationDrawerFragment) getSupportFragmentManager().findFragmentById(fragmentId);
+		navigationDrawerFragment.setup(fragmentId, (DrawerLayout) findViewById(drawerLayoutId), toolbar);
+	}
+
 	protected abstract int getLayoutResource();
 
 	protected boolean toolbarBackButtonNeeded = false;
@@ -31,5 +36,4 @@ public abstract class BaseToolbarActivity extends ActionBarActivity {
 	protected void setActionBarIcon(int iconRes) {
 		toolbar.setNavigationIcon(iconRes);
 	}
-
 }
