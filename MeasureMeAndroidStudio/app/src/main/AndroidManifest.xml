@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="net.derekwilson.measureme"
-    android:versionCode="19"
-    android:versionName="1.1.1" >
+>
 
 	<!-- record measurements and logging -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
@@ -15,10 +14,6 @@
     <!-- needed by RebootAlarmSetter to setup alarms after the phone has booted (a reboot deletes all alarms -->
 	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     
-    <uses-sdk
-        android:minSdkVersion="7"
-        android:targetSdkVersion="21" />
-
     <application
         android:allowBackup="true"
         android:name=".MeasureMe"
