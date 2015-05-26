@@ -12,12 +12,12 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
-    private ILoggerFactory _logger;
+	private ILoggerFactory _logger;
 
 	protected SQLiteDatabase _database;
 
 	private static final String DATABASE_NAME = "measureme.db";
-	private static final int DATABASE_VERSION = 16;
+	private static final int DATABASE_VERSION = 17;
 
 	// Schema changes
 	//
@@ -30,6 +30,7 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	//	14					v1.0.3	Corrected time to times in "Interrupted three times" in Sleep Measure
 	//	15					v1.0.4	Added Satisfaction With Life scale
 	//	16					v1.0.7	Fixed clash between SWL and Units Consumed in scale values
+	//	17					v1.1.2	Added Bristol stool scale
 	//
 	
 	public MeasureMeDatabaseHelper(Context context, ILoggerFactory logger) {

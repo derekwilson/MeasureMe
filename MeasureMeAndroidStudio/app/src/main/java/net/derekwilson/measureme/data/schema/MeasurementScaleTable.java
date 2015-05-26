@@ -458,5 +458,55 @@ public class MeasurementScaleTable {
 					" VALUES(68,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT + 
 					" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.SWL_MEASURE +"')," +
 						"'If I could live my life over, I would change almost nothing.',7,4)");
-	}	
+
+		// Bristol Stool Scale
+		database.execSQL("INSERT or REPLACE INTO " +
+				TABLE_MEASUREMENT_SCALE +
+				"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+				" VALUES(69,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+				" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.STOOL_MEASURE_BRISTOL +"')," +
+				"'None',0,0)");
+		database.execSQL("INSERT or REPLACE INTO " +
+				TABLE_MEASUREMENT_SCALE +
+				"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+				" VALUES(70,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+				" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.STOOL_MEASURE_BRISTOL +"')," +
+				"'Type 1: Separate hard lumps, like nuts (hard to pass)',1,1)");
+		database.execSQL("INSERT or REPLACE INTO " +
+				TABLE_MEASUREMENT_SCALE +
+				"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+				" VALUES(71,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+				" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.STOOL_MEASURE_BRISTOL +"')," +
+				"'Type 2: Sausage-shaped, but lumpy',2,2)");
+		database.execSQL("INSERT or REPLACE INTO " +
+				TABLE_MEASUREMENT_SCALE +
+				"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+				" VALUES(72,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+				" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.STOOL_MEASURE_BRISTOL +"')," +
+				"'Type 3: Like a sausage but with cracks on its surface',3,3)");
+		database.execSQL("INSERT or REPLACE INTO " +
+				TABLE_MEASUREMENT_SCALE +
+				"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+				" VALUES(73,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+				" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.STOOL_MEASURE_BRISTOL +"')," +
+				"'Type 4: Like a sausage or snake, smooth and soft',4,4)");
+		database.execSQL("INSERT or REPLACE INTO " +
+				TABLE_MEASUREMENT_SCALE +
+				"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+				" VALUES(74,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+				" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.STOOL_MEASURE_BRISTOL +"')," +
+				"'Type 5: Soft blobs with clear cut edges (passed easily)',5,5)");
+		database.execSQL("INSERT or REPLACE INTO " +
+				TABLE_MEASUREMENT_SCALE +
+				"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+				" VALUES(75,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+				" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.STOOL_MEASURE_BRISTOL +"')," +
+				"'Type 6: Fluffy pieces with ragged edges, a mushy stool',6,6)");
+		database.execSQL("INSERT or REPLACE INTO " +
+				TABLE_MEASUREMENT_SCALE +
+				"(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+				" VALUES(76,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+				" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.STOOL_MEASURE_BRISTOL +"')," +
+				"'Type 7: Watery, no solid pieces, entirely liquid',7,7)");
+	}
 }
