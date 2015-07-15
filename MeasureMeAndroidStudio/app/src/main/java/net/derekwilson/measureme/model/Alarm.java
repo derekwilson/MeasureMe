@@ -190,10 +190,14 @@ public class Alarm {
 		return returnValue;
 	}
 
+    public boolean isManualAlarm(Calendar currentTime) {
+        return getNextTriggerMilliseconds(currentTime) == -1;
+    }
+
 	public String getNextTriggerTimeFormatted(Calendar currentTime) {
 		long trigger = getNextTriggerMilliseconds(currentTime);
 		if (trigger == -1) {
-			return "alarm is effectively disabled";
+			return "";
 		}
     	Date triggerTime = new Date(trigger);
 		SimpleDateFormat format = new SimpleDateFormat("EEE d MMM 'at' HH:mm");

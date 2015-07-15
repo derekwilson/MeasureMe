@@ -141,5 +141,7 @@
 	<string name="edit_prompt_hours">Hours alarm is allowed to ring</string>
 	<string name="show_prompt_note">Note</string>
 	<string name="control_seekbar_not_set">Not Set</string>
-				
+    <string name="alarm_display_manual">Manually</string>
+    <string name="alarm_display_next_trigger_manual">Trigger manually</string>
+
 </resources>
