@@ -95,7 +95,7 @@ public class Alarm {
 
 	public boolean hasSliderMeasurement() {
 		for(Measurement measure : this.measurements) {
-			if (measure.getRenderType() == RenderType.Slider) {
+			if (measure.getRenderType() == RenderType.Slider4 || measure.getRenderType() == RenderType.Slider7) {
 				return true;
 			}
 		}

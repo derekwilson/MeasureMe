@@ -125,15 +125,25 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
         parent.addView(btnScaleValue);
 	}
 
-	private void RenderSingleSlider(MeasurementScaleValue scaleValue, LinearLayout parent) {
+	private void RenderSingleSlider(MeasurementScaleValue scaleValue, LinearLayout parent, RenderType type) {
 		logger.getCurrentApplicationLogger().debug("RenderSingleSlider, With {} scale values", scaleValue.getValue());
 
 		SeekbarWithIntervals control = new SeekbarWithIntervals(this);
 
+        String[] values = null;
+        String[] display = null;
 		Resources res = getResources();
-		String[] values = res.getStringArray(R.array.slider_scale_value_array);
-		String[] display = res.getStringArray(R.array.slider_scale_display_array);
-		
+        switch (type) {
+            case Slider7:
+                values = res.getStringArray(R.array.slider_7_scale_value_array);
+                display = res.getStringArray(R.array.slider_7_scale_display_array);
+                break;
+            case Slider4:
+                values = res.getStringArray(R.array.slider_4_scale_value_array);
+                display = res.getStringArray(R.array.slider_4_scale_display_array);
+                break;
+        }
+
 		control.setPrompt(scaleValue.getDisplayText(),true);
 		control.setId((int) scaleValue.getId());	// the DB ID is unique
 		control.setTag(SCALE_SLIDER_TAG);
@@ -193,9 +203,9 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 	}
 
-	private void RenderSliderMeasurementScale(LinearLayout layout, Measurement measure) {
+	private void RenderSliderMeasurementScale(LinearLayout layout, Measurement measure, RenderType type) {
         for (MeasurementScaleValue scaleValue : measure.getScale()) {
-        	RenderSingleSlider(scaleValue,layout);
+        	RenderSingleSlider(scaleValue,layout,type);
 		}
 	}
 	
@@ -211,8 +221,9 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		case TwoColumn:
 			RenderTwoColumnMeasurementScale(layout,measure,hasMultipleMeasures);
 			break;
-		case Slider:
-			RenderSliderMeasurementScale(layout,measure);
+        case Slider7:
+        case Slider4:
+			RenderSliderMeasurementScale(layout,measure,measure.getRenderType());
 			break;
 		default:
 			RenderSingleColumnMeasurementScale(layout,measure,hasMultipleMeasures);
@@ -308,7 +319,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 				finish();
 				return;
 			}
-			if (_measure.getRenderType() == RenderType.Slider) {
+			if (_measure.getRenderType() == RenderType.Slider4 || _measure.getRenderType() == RenderType.Slider7) {
 				needsMultipleInputs = true;
 			}
 			RenderMeasurementScale(layout,_measure,measurementIds.length > 1);

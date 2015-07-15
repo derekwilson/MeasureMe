@@ -81,27 +81,46 @@
         <item>24</item>
     </string-array>
 
-	<string-array name="slider_scale_value_array">
-		<item>1</item>
-		<item>2</item>
-		<item>3</item>
-		<item>4</item>
-		<item>5</item>
-		<item>6</item>
-		<item>7</item>
-	</string-array>
-     
-	<string-array name="slider_scale_display_array">
-		<item>strongly disagree</item>
-		<item>disagree</item>
-		<item>slightly disagree</item>
-		<item>neither agree nor disagree</item>
-		<item>slightly agree</item>
-		<item>agree</item>
-		<item>strongly agree</item>
-	</string-array>
-     
-	<string name="app_name">MeasureMe</string>
+    <string-array name="slider_7_scale_value_array">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+
+    <string-array name="slider_7_scale_display_array">
+        <item>not set</item>
+        <item>strongly disagree</item>
+        <item>disagree</item>
+        <item>slightly disagree</item>
+        <item>neither agree nor disagree</item>
+        <item>slightly agree</item>
+        <item>agree</item>
+        <item>strongly agree</item>
+    </string-array>
+
+    <string-array name="slider_4_scale_value_array">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+
+    <string-array name="slider_4_scale_display_array">
+        <item>Not Set</item>
+        <item>A little of the time</item>
+        <item>Some of the time</item>
+        <item>Good part of the time</item>
+        <item>Most of the time</item>
+    </string-array>
+
+
+    <string name="app_name">MeasureMe</string>
     <string name="action_settings">Settings</string>
     <string name="action_help">Help</string>
     <string name="action_sendAll">Send All Measurements</string>

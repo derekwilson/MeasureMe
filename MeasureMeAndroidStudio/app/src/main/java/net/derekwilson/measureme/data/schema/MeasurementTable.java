@@ -21,7 +21,8 @@ public class MeasurementTable {
 	public static final String WAKE_UP_MEASURE = "Sleep - Waking Up"; 
 	public static final String UNITS_MEASURE = "Units Consumed";
 	public static final String SWL_MEASURE = "Satisfaction With Life";
-	public static final String STOOL_MEASURE_BRISTOL = "Stool - Bristol Scale";
+    public static final String STOOL_MEASURE_BRISTOL = "Stool - Bristol Scale";
+    public static final String DEPRESSION_MEASURE_ZUNG = "Depression - Zung Scale";
 
 	// Database creation SQL statement
 	private static final String DATABASE_CREATE = "create table " 
@@ -66,7 +67,9 @@ public class MeasurementTable {
 				" VALUES(7,'" + UNITS_MEASURE + "',0,1,1)");
 		database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + "," + COLUMN_RENDER_TYPE + ")" +
 				" VALUES(8,'" + SWL_MEASURE + "',0,1,2)");
-		database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + "," + COLUMN_RENDER_TYPE + ")" +
-				" VALUES(9,'" + STOOL_MEASURE_BRISTOL + "',0,1,0)");
+        database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + "," + COLUMN_RENDER_TYPE + ")" +
+                " VALUES(9,'" + STOOL_MEASURE_BRISTOL + "',0,1,0)");
+        database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + "," + COLUMN_RENDER_TYPE + ")" +
+                " VALUES(10,'" + DEPRESSION_MEASURE_ZUNG + "',0,1,3)");
 	}
 }

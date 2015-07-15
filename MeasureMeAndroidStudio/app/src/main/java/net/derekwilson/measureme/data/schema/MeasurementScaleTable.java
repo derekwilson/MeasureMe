@@ -508,5 +508,127 @@ public class MeasurementScaleTable {
 				" VALUES(76,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
 				" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.STOOL_MEASURE_BRISTOL +"')," +
 				"'Type 7: Watery, no solid pieces, entirely liquid',7,7)");
+
+        // SWL
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(77,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "' I feel down hearted and blue.',4,0)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(78,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'Morning is when I feel the best.',4,1)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(79,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I have crying spells or feel like it.',4,2)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(80,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I have trouble sleeping at night.',4,3)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(81,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I eat as much as I used to.',4,4)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(82,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I still enjoy sex.',4,5)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(83,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I notice that I am losing weight.',4,6)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(84,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I have trouble with constipation.',4,7)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(85,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'My heart beats faster than usual.',4,8)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(86,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I get tired for no reason.',4,9)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(87,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'My mind is as clear as it used to be.',4,10)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(88,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I find it easy to do the things I used to.',4,11)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(89,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I am restless and cannot keep still.',4,12)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(90,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I feel hopeful about the future.',4,13)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(91,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I am more irritable than usual.',4,14)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(92,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I find it easy to make decisions.',4,15)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(93,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I feel that I am useful and needed.',4,16)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(94,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'My life is pretty full.',4,17)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(95,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I feel that others would be better off if I were dead.',4,18)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(96,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
+                "'I still enjoy the things I used to do.',4,19)");
 	}
 }

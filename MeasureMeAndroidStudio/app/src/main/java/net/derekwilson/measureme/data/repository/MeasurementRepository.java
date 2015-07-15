@@ -153,8 +153,11 @@ public class MeasurementRepository extends BaseRepository implements IMeasuremen
 			renderType = Measurement.RenderType.TwoColumn;
 			break;
 		case 2:
-			renderType = Measurement.RenderType.Slider;
+			renderType = Measurement.RenderType.Slider7;
 			break;
+        case 3:
+            renderType = Measurement.RenderType.Slider4;
+            break;
 		}
 		measurement.setRenderType(renderType);
 		return measurement;
