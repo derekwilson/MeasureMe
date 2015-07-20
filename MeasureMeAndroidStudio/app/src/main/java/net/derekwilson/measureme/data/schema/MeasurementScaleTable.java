@@ -509,13 +509,13 @@ public class MeasurementScaleTable {
 				" where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.STOOL_MEASURE_BRISTOL +"')," +
 				"'Type 7: Watery, no solid pieces, entirely liquid',7,7)");
 
-        // SWL
+        // Depression - Zung
         database.execSQL("INSERT or REPLACE INTO " +
                 TABLE_MEASUREMENT_SCALE +
                 "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
                 " VALUES(77,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
                 " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
-                "' I feel down hearted and blue.',4,0)");
+                "'I feel down hearted and blue.',4,0)");
         database.execSQL("INSERT or REPLACE INTO " +
                 TABLE_MEASUREMENT_SCALE +
                 "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
@@ -630,5 +630,127 @@ public class MeasurementScaleTable {
                 " VALUES(96,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
                 " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.DEPRESSION_MEASURE_ZUNG +"')," +
                 "'I still enjoy the things I used to do.',4,19)");
+
+        // Anxiety - Zung
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(97,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I feel more nervous and anxious than usual.',4,0)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(98,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I feel afraid for no reason at all.',4,1)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(99,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I get upset easily or feel panicky.',4,2)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(100,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I feel like I am falling apart and going to pieces.',4,3)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(101,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I feel that everything is all right and nothing bad will happen.',4,4)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(102,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'My arms and legs shake and tremble.',4,5)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(103,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I am bothered by headaches neck and back pain.',4,6)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(104,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I feel weak and get tired easily.',4,7)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(105,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I feel calm and can sit still easily.',4,8)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(106,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I can feel my heart beating fast.',4,9)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(107,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I am bothered by dizzy spells.',4,10)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(108,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I have fainting spells or feel like it.',4,11)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(109,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I can breathe in and out easily.',4,12)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(110,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I get numbness and tingling in my fingers and toes.',4,13)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(111,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I am bothered by stomach aches or indigestion.',4,14)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(112,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I have to empty my bladder often.',4,15)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(113,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'My hands are usually dry and warm.',4,16)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(114,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'My face gets hot and blushes.',4,17)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(115,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I fall asleep easily and get a good nights rest.',4,18)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(116,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
+                "'I have nightmares.',4,19)");
 	}
 }
