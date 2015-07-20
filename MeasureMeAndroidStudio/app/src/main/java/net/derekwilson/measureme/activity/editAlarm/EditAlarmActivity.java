@@ -170,7 +170,7 @@ public class EditAlarmActivity extends BaseActivity implements OnDateSetListener
 
 	private void SaveAlarmAndExit() {
 		logger.getCurrentApplicationLogger().debug("Save Alarm - id {}", alarm.getId());
-		if (CopyLayoutToAlarm()) {
+		if (CopyLayoutToAlarm(true)) {
 			SaveAlarmToDB();
 			// really we only need to do this is something in the alarm time has changed
 			preferences.SetupAlarmInAlarmManager(alarm.getId());
@@ -229,19 +229,18 @@ public class EditAlarmActivity extends BaseActivity implements OnDateSetListener
 
 	private void DeleteAlarm(final long id)
 	{
-		alarmRepo.executeInOpenContext(new IRepositoryAction () {
-			@Override public void execute() {
-				alarmRepo.deleteById(id);
-			}
-		});
+		alarmRepo.executeInOpenContext(new IRepositoryAction() {
+            @Override
+            public void execute() {
+                alarmRepo.deleteById(id);
+            }
+        });
 	}
 
 	private void SetupNewAlarm()
 	{
 		alarm = new Alarm(systemTime.getCurrentTime());
 		alarm.setId(-1);
-		// TODO clone
-		alarm.getMeasurements().add(allMeasurements.get(0));
 	}
 
 	private void LoadAlarm(final long id)
@@ -260,26 +259,27 @@ public class EditAlarmActivity extends BaseActivity implements OnDateSetListener
 	}
 
 	private void SaveAlarmToDB() {
-		alarmRepo.executeInOpenContext(new IRepositoryAction () {
-			@Override public void execute() {
-				if (alarm.getId() == -1) {
-					alarmRepo.create(alarm);
-				}
-				else {
-					// TODO optimise - spot when the measure has not changed
-					alarmRepo.updateWithMeasurement(alarm);
-				}
-			}
-		});
+		alarmRepo.executeInOpenContext(new IRepositoryAction() {
+            @Override
+            public void execute() {
+                if (alarm.getId() == -1) {
+                    alarmRepo.create(alarm);
+                } else {
+                    // TODO optimise - spot when the measure has not changed
+                    alarmRepo.updateWithMeasurement(alarm);
+                }
+            }
+        });
 	}
 
 	private void LoadMeasurements() {
-		measurementRepo.executeInOpenContext(new IRepositoryAction () {
-			@Override public void execute() {
-				measurementPairs = measurementRepo.getAllDisplayValuePairs();
-				allMeasurements = measurementRepo.getAll();
-			}
-		});
+		measurementRepo.executeInOpenContext(new IRepositoryAction() {
+            @Override
+            public void execute() {
+                measurementPairs = measurementRepo.getAllDisplayValuePairs();
+                allMeasurements = measurementRepo.getAll();
+            }
+        });
 		logger.getCurrentApplicationLogger().debug("{} measurements are in the DB.", allMeasurements.size());
 	}
 	
@@ -321,17 +321,25 @@ public class EditAlarmActivity extends BaseActivity implements OnDateSetListener
 		hourMaskSpinner.setItemsWithValues(Arrays.asList(hours), Arrays.asList(hour_values), selectedHourValues, "Every hour", this);
 	}
 
-	private boolean CopyLayoutToAlarm()
+	private boolean CopyLayoutToAlarm(boolean showErrors)
 	{
-		int repeat = 0;
+        if (alarm.getMeasurements().size() < 1) {
+            if (showErrors) {
+                Toast.makeText(this, "You need to select at least one measurement", Toast.LENGTH_SHORT).show();
+            }
+            return false;
+        }
 
-		try {
+        int repeat = 0;
+        try {
 			repeat = Integer.parseInt(repeatNumber.getText().toString());
 		} catch(NumberFormatException nfe) {
-			 Toast.makeText(this, "Invalid repeat number", Toast.LENGTH_SHORT).show();
-			 return false;
+            if (showErrors) {
+                Toast.makeText(this, "Invalid repeat number", Toast.LENGTH_SHORT).show();
+            }
+			return false;
 		}
-		
+
 		alarm.getInterval().setValue(repeat);
 		alarm.getInterval().setStride(repeatSpinner.getSelectedItemPosition());
 		
@@ -356,7 +364,7 @@ public class EditAlarmActivity extends BaseActivity implements OnDateSetListener
 	
 	@Override
     public void onDateSet(DatePicker view, int year, int monthOfYear,int dayOfMonth) {
-		CopyLayoutToAlarm();
+		CopyLayoutToAlarm(false);
 		Calendar cal = alarm.getStartTime();
 		cal.set(
 				year,
@@ -370,7 +378,7 @@ public class EditAlarmActivity extends BaseActivity implements OnDateSetListener
 
 	@Override
 	public void onTimeSet(TimePicker view, int hour, int minute) {
-		CopyLayoutToAlarm();
+		CopyLayoutToAlarm(false);
 		Calendar cal = alarm.getStartTime();
 		cal.set(
 				cal.get(Calendar.YEAR),
