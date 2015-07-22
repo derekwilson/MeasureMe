@@ -19,8 +19,9 @@ import android.preference.PreferenceManager;
 public class MeasureMe extends Application {
 	public static final String MEASUREME_FOLDER = "MeasureMe";
 	
-	private static MeasureMeDatabaseHelper _dbHelper; 
-	
+	private static MeasureMeDatabaseHelper _dbHelper;
+    private Thread.UncaughtExceptionHandler defaultExceptionHandler;
+
 	// Deliberately not using IoC for this - as this class is where IoC is setup
 	final private Logger _logger = LoggerFactory.getLogger(MeasureMe.class);
 
@@ -28,7 +29,16 @@ public class MeasureMe extends Application {
     public void onCreate() {
 		_logger.warn("Application started v{}, debug {}, production build {}", getVersionName(getApplicationContext()),BuildConfig.DEBUG,MeasureMeBuildConfig.PRODUCTION);
 
-		super.onCreate();
+        // Setup handler for uncaught exceptions.
+        defaultExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+            @Override
+            public void uncaughtException(Thread thread, Throwable e) {
+                handleUncaughtException(thread, e);
+            }
+        });
+
+        super.onCreate();
 		PreferenceManager.setDefaultValues(this, R.xml.activity_settings, false);
 		RoboGuice.setBaseApplicationInjector(this, RoboGuice.DEFAULT_STAGE, RoboGuice.newDefaultRoboModule(this), new IoCModule());
 
@@ -39,11 +49,19 @@ public class MeasureMe extends Application {
 
     @Override
     public void onTerminate() {
+        _logger.debug("Application onTerminate");
         super.onTerminate();
         _dbHelper = null;
     }
 
-	public static MeasureMeDatabaseHelper getDatabaseHelper() {
+    private void handleUncaughtException(Thread thread, Throwable e) {
+        // record it in the log file
+        _logger.error("Unhandled exception: ", e);
+        // we still want to do the OS default action
+        defaultExceptionHandler.uncaughtException(thread,e);
+    }
+
+    public static MeasureMeDatabaseHelper getDatabaseHelper() {
 		return _dbHelper;
 	}
 
