@@ -13,7 +13,6 @@ import net.derekwilson.measureme.data.interfaces.IAlarmRepository;
 import net.derekwilson.measureme.data.interfaces.IMeasurementRepository;
 import net.derekwilson.measureme.data.interfaces.IRepositoryAction;
 import net.derekwilson.measureme.fragment.navigation.INavigationDrawerCallback;
-import net.derekwilson.measureme.fragment.navigation.NavigationDrawerFragment;
 import net.derekwilson.measureme.fragment.navigation.NavigationItem;
 import net.derekwilson.measureme.logging.ILoggerFactory;
 import net.derekwilson.measureme.model.Alarm;
@@ -45,7 +44,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Toast;
 
-public class MainActivity extends BaseActivity implements View.OnClickListener, INavigationDrawerCallback {
+public class MainActivity extends BaseActivity implements View.OnClickListener, INavigationDrawerCallback, AlarmArrayAdapter.IManualTrigger {
 	public static final String BROADCAST_ALARMS_UPDATED = "net.derekwilson.measureme.intent.action.ALARMS_UPDATED";
 	public static final String BROADCAST_PARAM_RELOAD_NEEDED = "reload";
 
@@ -119,7 +118,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
 		// there should be no need for this
 		preferences.RefreshAllAlarmsInAlarmManager();
 		
-    	adapter = new AlarmArrayAdapter(this,alarms);
+    	adapter = new AlarmArrayAdapter(this, alarms, logger, this);
 
     	lvAlarms.setAdapter(adapter);
     	lvAlarms.setLongClickable(true);
@@ -198,7 +197,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
 	private void EditAlarm(long id)
 	{
 		Intent intent = new Intent(this, EditAlarmActivity.class);
-		intent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID,id);
+		intent.putExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, id);
 		startActivityForResult(intent, 1);
 	}
 
@@ -316,18 +315,22 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
 				startSendMeasurementLogsActivity(measurementLogSender.generateSendLogfilesForMeasurementsIntent(alarm.getMeasurements(),alarm.getMeasurementsNames()));
 	    		return true;
 	    	case R.id.alarm_row_measureNow:
-				String selectedMeasurementIds = alarm.getMeasurementsAsValueString();
-				if (selectedMeasurementIds != null) {
-					logger.getCurrentApplicationLogger().debug("Measure Now - measurement ids {}", selectedMeasurementIds);
-					Intent intent = new Intent(this, ShowAlarmActivity.class);
-					intent.putExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_IDS,selectedMeasurementIds);
-					startActivity(intent);
-				}
+                triggerMeasurement(alarm);
 	    		return true;
 	    	default:
 	    		return super.onContextItemSelected(item);
 	    }
 	}
+
+    private void triggerMeasurement(Alarm alarm) {
+        String selectedMeasurementIds = alarm.getMeasurementsAsValueString();
+        if (selectedMeasurementIds != null) {
+            logger.getCurrentApplicationLogger().debug("Measure Now - measurement ids {}", selectedMeasurementIds);
+            Intent intent = new Intent(this, ShowAlarmActivity.class);
+            intent.putExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_IDS,selectedMeasurementIds);
+            startActivity(intent);
+        }
+    }
 
 	private void startSendMeasurementLogsActivity(Result sendingIntent) {
 		if (sendingIntent.NumberOfLogs < 1) {
@@ -338,4 +341,9 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
 		}
 		startActivity(Intent.createChooser(sendingIntent.SendIntent, "Send email"));
 	}
+
+    @Override
+    public void onTriggerAlarm(Alarm alarm) {
+        triggerMeasurement(alarm);
+    }
 }

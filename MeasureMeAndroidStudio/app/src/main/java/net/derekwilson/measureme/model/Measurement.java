@@ -6,9 +6,10 @@ import java.util.List;
 public class Measurement {
 	
 	public enum RenderType {
-		SingleColumn,
-		TwoColumn,
-		Slider
+		SingleColumn,       // in DB 0
+		TwoColumn,          // in DB 1
+		Slider7,            // in DB 2
+        Slider4             // in DB 3
 	}
 	
 	private long id;
