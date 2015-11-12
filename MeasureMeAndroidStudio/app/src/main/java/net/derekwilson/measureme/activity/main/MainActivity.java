@@ -334,10 +334,12 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
 
 	private void startSendMeasurementLogsActivity(Result sendingIntent) {
 		if (sendingIntent.NumberOfLogs < 1) {
-			 Toast.makeText(this, "There are no recorded measurements", Toast.LENGTH_SHORT).show();
+			Toast.makeText(this, "There are no recorded measurements", Toast.LENGTH_SHORT).show();
+            return;
 		}
 		else if (sendingIntent.SendIntent == null) {
-			 Toast.makeText(this, "Unable to send measurements", Toast.LENGTH_SHORT).show();
+			Toast.makeText(this, "Unable to send measurements", Toast.LENGTH_SHORT).show();
+            return;
 		}
 		startActivity(Intent.createChooser(sendingIntent.SendIntent, "Send email"));
 	}
