@@ -11,7 +11,7 @@ dependencies {
 	testCompile files(androidModule.plugins.findPlugin("com.android.application").getBootClasspath())
 
 	testCompile 'junit:junit:4.+'
-	testCompile 'org.robolectric:robolectric:2.2'
+    testCompile 'org.robolectric:robolectric:2.4'
 }
 
 tasks.withType(Test) {

@@ -752,5 +752,69 @@ public class MeasurementScaleTable {
                 " VALUES(116,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
                 " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.ANXIETY_MEASURE_ZUNG +"')," +
                 "'I have nightmares.',4,19)");
-	}
+
+        // Blood Pressure 1 - Systolic
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(117,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.BLOOD_PRESSURE_1_SYSTOLIC +"')," +
+                "'Less than 120',0,0)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(118,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.BLOOD_PRESSURE_1_SYSTOLIC +"')," +
+                "'120 to 139',1,1)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(119,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.BLOOD_PRESSURE_1_SYSTOLIC +"')," +
+                "'140 to 159',2,2)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(120,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.BLOOD_PRESSURE_1_SYSTOLIC +"')," +
+                "'160 to 179',3,3)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(121,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.BLOOD_PRESSURE_1_SYSTOLIC +"')," +
+                "'Higher than 180',4,4)");
+
+        // Blood Pressure 2 - Diastolic
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(122,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.BLOOD_PRESSURE_2_DIASTOLIC +"')," +
+                "'Less than 80',0,0)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(123,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.BLOOD_PRESSURE_2_DIASTOLIC +"')," +
+                "'80 to 89',0,0)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(124,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.BLOOD_PRESSURE_2_DIASTOLIC +"')," +
+                "'90 to 99',0,0)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(125,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.BLOOD_PRESSURE_2_DIASTOLIC +"')," +
+                "'100 to 109',0,0)");
+        database.execSQL("INSERT or REPLACE INTO " +
+                TABLE_MEASUREMENT_SCALE +
+                "(" + COLUMN_ID + "," + COLUMN_MEASUREMENT_ID + "," + COLUMN_DISPLAY + "," + COLUMN_VALUE + "," + COLUMN_ORDER + ")" +
+                " VALUES(126,(select " + MeasurementTable.COLUMN_ID + " from " + MeasurementTable.TABLE_MEASUREMENT +
+                " where " + MeasurementTable.COLUMN_NAME + " = '" + MeasurementTable.BLOOD_PRESSURE_2_DIASTOLIC +"')," +
+                "'Higher than 110',0,0)");
+    }
 }

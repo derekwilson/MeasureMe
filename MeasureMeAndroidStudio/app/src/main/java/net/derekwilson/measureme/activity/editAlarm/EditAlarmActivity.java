@@ -69,7 +69,10 @@ public class EditAlarmActivity extends BaseActivity implements OnDateSetListener
 	private DisplayValuePairs measurementPairs;
 	private List<Measurement> allMeasurements;
 
-	//@InjectView(R.id.txtStartDate)
+    //@InjectView(R.id.txtName)
+    private EditText name;
+
+    //@InjectView(R.id.txtStartDate)
 	private TextView startDate;
 
 	//@InjectView(R.id.txtStartTime)
@@ -98,6 +101,7 @@ public class EditAlarmActivity extends BaseActivity implements OnDateSetListener
 		// Inject is OK but its just too fiddley to get the view to work
 		// we can override this for testing - cheesy but gets us out of a hole
 
+        name = (EditText)findViewById(R.id.txtName);
 		scrollView = (ObservableScrollView)findViewById(R.id.scrollView1);
 		startDate = (TextView)findViewById(R.id.txtStartDate);
 		startTime = (TextView)findViewById(R.id.txtStartTime);
@@ -287,6 +291,8 @@ public class EditAlarmActivity extends BaseActivity implements OnDateSetListener
 	private void CopyAlarmToLayout() {
 		Calendar cal = alarm.getStartTime();
 
+        name.setText(alarm.getName());
+
 		SimpleDateFormat date_format = new SimpleDateFormat("EEE dd MMM yyyy");
 		//DateFormat date_format = SimpleDateFormat.getDateInstance();
 		startDate.setText(date_format.format(cal.getTime()));
@@ -342,7 +348,8 @@ public class EditAlarmActivity extends BaseActivity implements OnDateSetListener
 
 		alarm.getInterval().setValue(repeat);
 		alarm.getInterval().setStride(repeatSpinner.getSelectedItemPosition());
-		
+        alarm.setName(name.getText().toString());
+
 		return true;
 	}
 

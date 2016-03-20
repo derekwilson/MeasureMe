@@ -17,7 +17,7 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
 	protected SQLiteDatabase _database;
 
 	public static final String DATABASE_NAME = "measureme.db";
-	private static final int DATABASE_VERSION = 21;
+	private static final int DATABASE_VERSION = 23;
 
 	// Schema changes
 	//
@@ -35,6 +35,9 @@ public class MeasureMeDatabaseHelper extends SQLiteOpenHelper {
     //  19                          Fixed typo
     //  20                  v1.1.4  Added Zung anxiety scale
     //  21                          Fixed typo
+    //  22                  v1.2.2  Added name to AlarmTable, added blood pressure scales
+    //  23                          Fixed error in the BP 2 scale ids
+    //  24                          Fixed syntax error in create table script
 
 	public MeasureMeDatabaseHelper(Context context, ILoggerFactory logger) {
 	    super(context, DATABASE_NAME, null, DATABASE_VERSION);

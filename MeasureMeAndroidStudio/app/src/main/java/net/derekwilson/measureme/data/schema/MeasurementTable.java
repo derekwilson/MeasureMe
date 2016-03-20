@@ -24,6 +24,8 @@ public class MeasurementTable {
     public static final String STOOL_MEASURE_BRISTOL = "Stool - Bristol Scale";
     public static final String DEPRESSION_MEASURE_ZUNG = "Depression - Zung Scale";
     public static final String ANXIETY_MEASURE_ZUNG = "Anxiety - Zung Scale";
+    public static final String BLOOD_PRESSURE_1_SYSTOLIC = "Blood Pressure 1 - Systolic";
+    public static final String BLOOD_PRESSURE_2_DIASTOLIC = "Blood Pressure 2 - Diastolic";
 
 	// Database creation SQL statement
 	private static final String DATABASE_CREATE = "create table " 
@@ -74,5 +76,9 @@ public class MeasurementTable {
                 " VALUES(10,'" + DEPRESSION_MEASURE_ZUNG + "',0,1,3)");
         database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + "," + COLUMN_RENDER_TYPE + ")" +
                 " VALUES(11,'" + ANXIETY_MEASURE_ZUNG + "',0,1,3)");
+        database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + "," + COLUMN_RENDER_TYPE + ")" +
+                " VALUES(12,'" + BLOOD_PRESSURE_1_SYSTOLIC + "',0,1,0)");
+        database.execSQL("INSERT or REPLACE INTO " + TABLE_MEASUREMENT + "(" + COLUMN_ID + "," + COLUMN_NAME + "," + COLUMN_EDITABLE + "," + COLUMN_RECORD_MISSED + "," + COLUMN_RENDER_TYPE + ")" +
+                " VALUES(13,'" + BLOOD_PRESSURE_2_DIASTOLIC + "',0,1,0)");
 	}
 }

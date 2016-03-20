@@ -49,7 +49,8 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
 	public static final String BROADCAST_PARAM_RELOAD_NEEDED = "reload";
 
 	public static final String ACTIVITY_PARAM_ALARM_ID = "alarmId";
-	public static final String ACTIVITY_PARAM_MEASUREMENT_IDS = "measurementIds";
+    public static final String ACTIVITY_PARAM_MEASUREMENT_IDS = "measurementIds";
+    public static final String ACTIVITY_PARAM_MEASUREMENT_NAME = "measurementName";
 	public static final String ACTIVITY_PARAM_STATE = "state";
 
 	@Inject
@@ -327,6 +328,7 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
         if (selectedMeasurementIds != null) {
             logger.getCurrentApplicationLogger().debug("Measure Now - measurement ids {}", selectedMeasurementIds);
             Intent intent = new Intent(this, ShowAlarmActivity.class);
+            intent.putExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_NAME, alarm.getName());
             intent.putExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_IDS,selectedMeasurementIds);
             startActivity(intent);
         }

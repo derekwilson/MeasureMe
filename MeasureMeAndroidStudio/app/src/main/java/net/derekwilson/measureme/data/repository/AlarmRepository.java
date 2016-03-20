@@ -31,7 +31,8 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 			AlarmTable.COLUMN_INTERVAL_STRIDE,
 			AlarmTable.COLUMN_DAYMASK,
 			AlarmTable.COLUMN_HOURMASK,
-			AlarmTable.COLUMN_ACTIVE
+			AlarmTable.COLUMN_ACTIVE,
+            AlarmTable.COLUMN_NAME,
 			};
 
 	@Inject
@@ -162,6 +163,7 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 		values.put(AlarmTable.COLUMN_DAYMASK, alarm.getDayMask());
 		values.put(AlarmTable.COLUMN_HOURMASK, alarm.getHourMask());
 		values.put(AlarmTable.COLUMN_ACTIVE, (alarm.getActive() ? 1 : 0));
+        values.put(AlarmTable.COLUMN_NAME, alarm.getName());
 		return values;
 	}
 	
@@ -174,7 +176,8 @@ public class AlarmRepository extends BaseRepository implements IAlarmRepository 
 		alarm.setInterval(new Interval(interval,intervalStride));
 		alarm.setDayMask(cursor.getLong((cursor.getColumnIndex(AlarmTable.COLUMN_DAYMASK))));
 		alarm.setHourMask(cursor.getLong((cursor.getColumnIndex(AlarmTable.COLUMN_HOURMASK))));
-		alarm.setActive((cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_ACTIVE))) == 0 ? false : true ));
+		alarm.setActive((cursor.getInt((cursor.getColumnIndex(AlarmTable.COLUMN_ACTIVE))) == 0 ? false : true));
+        alarm.setName(cursor.getString(cursor.getColumnIndex(AlarmTable.COLUMN_NAME)));
 		return alarm;
 	}
 }

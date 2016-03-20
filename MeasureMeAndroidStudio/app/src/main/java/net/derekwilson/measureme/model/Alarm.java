@@ -13,6 +13,7 @@ public class Alarm {
 	private final long MILLISECONDS_IN_A_YEAR =  (1000 * 60 * 60 * 24) * 365;
 	
 	private long id;
+    private String name;
 	private Calendar starttime;
 	private Interval interval;
 	private boolean active;
@@ -41,7 +42,15 @@ public class Alarm {
 		this.id = id;
 	}
 
-	public Calendar getStartTime() {
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Calendar getStartTime() {
 		return starttime;
 	}
 
@@ -192,6 +201,10 @@ public class Alarm {
 
     public boolean isManualAlarm(Calendar currentTime) {
         return getNextTriggerMilliseconds(currentTime) == -1;
+    }
+
+    public boolean hasName() {
+        return (getName() != null && !getName().isEmpty());
     }
 
 	public String getNextTriggerTimeFormatted(Calendar currentTime) {

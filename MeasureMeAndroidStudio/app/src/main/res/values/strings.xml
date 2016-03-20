@@ -153,7 +153,8 @@
 	<string name="osl_title_roboguice">Roboguice</string>
 	<string name="osl_title_slf4j">slf4j</string>
 	<string name="edit_prompt_measure">Measure</string>
-	<string name="edit_prompt_start_date">Start Date</string>
+    <string name="edit_prompt_name">Name (Optional)</string>
+    <string name="edit_prompt_start_date">Start Date</string>
 	<string name="edit_prompt_start_time">Start Time</string>
 	<string name="edit_prompt_repeat">Repeat</string>
 	<string name="edit_prompt_days">Days alarm is allowed to ring</string>

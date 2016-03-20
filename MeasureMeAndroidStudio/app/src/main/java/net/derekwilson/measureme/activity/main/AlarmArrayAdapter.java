@@ -47,14 +47,21 @@ public class AlarmArrayAdapter extends ArrayAdapter<Alarm> {
 		final Alarm thisAlarm = values.get(position);
 		
 		TextView label = (TextView) rowView.findViewById(R.id.alarm_row_label);
+        StringBuilder labelText = new StringBuilder(50);
+        if (thisAlarm.hasName()) {
+            labelText.append("(");
+            labelText.append(thisAlarm.getName());
+            labelText.append(") ");
+        }
         if (thisAlarm.isManualAlarm(Calendar.getInstance())) {
-            label.setText(context.getString(R.string.alarm_display_manual));
+            labelText.append(context.getString(R.string.alarm_display_manual));
         }
         else {
-            label.setText("Every " + thisAlarm.getInterval().getValue() +
+            labelText.append("Every " + thisAlarm.getInterval().getValue() +
                             " " + thisAlarm.getInterval().getStrideText(this.context.getResources())
             );
         }
+        label.setText(labelText.toString());
 
 		TextView subLabel = (TextView) rowView.findViewById(R.id.alarm_row_sub_label);
 		subLabel.setText("Measure " + thisAlarm.getMeasurementsNames());

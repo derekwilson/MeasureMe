@@ -52,6 +52,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		public long alarmid;
 		public boolean measurementsContainsASlider;
 		public long[] measurementids;
+        public String name;
 	}
 
 	@Inject
@@ -290,6 +291,8 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 
 		SetupDismissButton(_alarm.needsMultipleInputs());
+        txtNote.setText("");
+        txtNote.append(_alarm.getName());
 		LinearLayout layout = (LinearLayout) findViewById(R.id.layButtonParent);
 		// remove any existing layout
 		layout.removeAllViews();
@@ -302,7 +305,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 	}
 
-	private void RenderMeasurments(AlarmState state,long[] measurementIds) {
+	private void RenderMeasurments(String name, AlarmState state, long[] measurementIds) {
 		boolean needsMultipleInputs = false;
 		if (measurementIds.length > 1) {
 			needsMultipleInputs = true;
@@ -326,7 +329,9 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 			//RenderNonvisualPrompt();
 		}
 		SetupDismissButton(needsMultipleInputs);
-	}
+        txtNote.setText("");
+        txtNote.append(name);
+    }
 
 	private void RenderNonvisualPrompt() {
 		_ringtone = preferences.getAlarmSound(false);
@@ -341,7 +346,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 			RenderAlarm(measurement.state,measurement.alarmid);
 		}
 		else  {
-			RenderMeasurments(measurement.state,measurement.measurementids);
+			RenderMeasurments(measurement.name,measurement.state,measurement.measurementids);
 		}
 		SetState(AlarmState.Rang);
 	}
@@ -352,6 +357,9 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		String measurmentIds = intent.getStringExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_IDS);
 		logger.getCurrentApplicationLogger().debug("ProcessIntent, MeasurmentId: {}", measurmentIds);
 
+        String name = intent.getStringExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_NAME);
+        logger.getCurrentApplicationLogger().debug("ProcessIntent, Name: {}", name);
+
 		long alarmId = intent.getLongExtra(MainActivity.ACTIVITY_PARAM_ALARM_ID, 0);
 		logger.getCurrentApplicationLogger().debug("ProcessIntent, AlarmId {}", alarmId);
 
@@ -361,6 +369,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		MeasurementType returnValue = new MeasurementType();
 		returnValue.alarm = true;
 		returnValue.alarmid = -1;
+        returnValue.name = null;
 		returnValue.state = AlarmState.New;
 		
 		if (alarmId != 0) {
@@ -369,6 +378,7 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		} else if (measurmentIds != null) {
 			String[] ids = measurmentIds.trim().split(",");
 			returnValue.alarm = false;
+            returnValue.name = name;
 			returnValue.measurementids = new long[ids.length];
 			int index = 0;
 			for (String id : ids) {
@@ -570,7 +580,8 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 			data.setMeasurement(measure);
 			data.setMeasurementScaleValueId(-1);
 			data.setLabel("skipped");
-			data.setNote("skipped");
+            String measurementNote = txtNote.getText().toString();
+            data.setNote(measurementNote + " skipped");
 			data.setRecordedTime(systemTime.getCurrentTime());
 			recordedMeasurementWriter.Write(data);
 		}
