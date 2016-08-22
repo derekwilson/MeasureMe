@@ -206,10 +206,12 @@ public class EditAlarmActivity extends BaseActivity implements OnDateSetListener
 				finish();
 				break;
 			case R.id.action_measureNow:
+                CopyLayoutToAlarm(false);
 				String selectedMeasurementIds = alarm.getMeasurementsAsValueString();
 				if (selectedMeasurementIds != null) {
 					logger.getCurrentApplicationLogger().debug("Measure Now - measurement ids {}", selectedMeasurementIds);
 					Intent intent = new Intent(this, ShowAlarmActivity.class);
+                    intent.putExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_NAME, alarm.getName());
 					intent.putExtra(MainActivity.ACTIVITY_PARAM_MEASUREMENT_IDS,selectedMeasurementIds);
 					startActivity(intent);
 				}

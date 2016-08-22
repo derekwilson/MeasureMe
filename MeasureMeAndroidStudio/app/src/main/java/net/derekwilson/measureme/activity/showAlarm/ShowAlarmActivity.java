@@ -330,7 +330,9 @@ public class ShowAlarmActivity extends RoboActivity implements OnClickListener {
 		}
 		SetupDismissButton(needsMultipleInputs);
         txtNote.setText("");
-        txtNote.append(name);
+        if (name != null) {
+            txtNote.append(name);
+        }
     }
 
 	private void RenderNonvisualPrompt() {
