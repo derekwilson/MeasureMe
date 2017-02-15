@@ -22,6 +22,6 @@ No information is collected.
 
 MeasureMe is open source and this repository contains the aource code for the application. You can check the code.
 
-MeasureMe [manifest](https://bitbucket.org/derekwilson/measureme/src/5c7b490a61d4f1cf70aecc032f2b261b0eac0ba9/MeasureMeAndroidStudio/app/src/main/AndroidManifest.xml?at=master&fileviewer=file-view-default) identifies all the permissions requested by the app.
+MeasureMe [manifest](https://bitbucket.org/derekwilson/measureme/src/master/MeasureMeAndroidStudio/app/src/main/AndroidManifest.xml?at=master&fileviewer=file-view-default) identifies all the permissions requested by the app.
 
 
