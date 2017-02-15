@@ -4,7 +4,8 @@ import android.graphics.drawable.Drawable;
 
 public class NavigationItem {
 	public static final int NAVIGATION_SETTINGS = 1;
-	public static final int NAVIGATION_HELP = 2;
+    public static final int NAVIGATION_HELP = 2;
+    public static final int NAVIGATION_PRIVACY = 3;
 
 	private int id;
 	private String text;

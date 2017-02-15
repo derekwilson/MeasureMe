@@ -26,6 +26,7 @@ import roboguice.RoboGuice;
 import com.google.inject.Inject;
 import com.melnykov.fab.FloatingActionButton;
 
+import android.net.Uri;
 import android.os.Bundle;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -52,6 +53,8 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
     public static final String ACTIVITY_PARAM_MEASUREMENT_IDS = "measurementIds";
     public static final String ACTIVITY_PARAM_MEASUREMENT_NAME = "measurementName";
 	public static final String ACTIVITY_PARAM_STATE = "state";
+
+    private static final String URL_PRIVACY = "https://bitbucket.org/derekwilson/measureme/src/54ae8f10b1479b48443b15e1a17c87ed63d986c3/PIRVACY.md?at=master&fileviewer=file-view-default";
 
 	@Inject
 	private ILoggerFactory logger;
@@ -252,7 +255,11 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
 					Intent help_intent = new Intent(this, HelpActivity.class);
 					startActivity(help_intent);
 					break;
-			}
+                case NavigationItem.NAVIGATION_PRIVACY:
+                    Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(URL_PRIVACY));
+                    startActivity(browserIntent);
+                    break;
+            }
 		}
 	}
 

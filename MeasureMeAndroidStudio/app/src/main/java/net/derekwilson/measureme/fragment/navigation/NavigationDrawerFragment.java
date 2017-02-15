@@ -57,7 +57,8 @@ public class NavigationDrawerFragment extends Fragment implements INavigationDra
 	private List<NavigationItem> getMenu() {
 		List<NavigationItem> items = new ArrayList<NavigationItem>();
 		items.add(new NavigationItem(NavigationItem.NAVIGATION_SETTINGS, "Settings", getResources().getDrawable(R.drawable.ic_action_settings)));
-		items.add(new NavigationItem(NavigationItem.NAVIGATION_HELP, "Help", getResources().getDrawable(R.drawable.ic_action_help)));
+        items.add(new NavigationItem(NavigationItem.NAVIGATION_HELP, "Help", getResources().getDrawable(R.drawable.ic_action_help)));
+        items.add(new NavigationItem(NavigationItem.NAVIGATION_PRIVACY, "Privacy", getResources().getDrawable(R.drawable.ic_action_about)));
 		return items;
 	}
 

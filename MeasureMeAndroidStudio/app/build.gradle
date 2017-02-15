@@ -10,8 +10,8 @@ android {
         applicationId "net.derekwilson.measureme"
         minSdkVersion 7
         targetSdkVersion 21
-		versionCode 25
-		versionName "1.2.3"
+		versionCode 26
+		versionName "1.2.4"
 	}
 
 	signingConfigs {
