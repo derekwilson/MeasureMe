@@ -24,7 +24,4 @@ MeasureMe is open source and this repository contains the aource code for the ap
 
 MeasureMe [manifest](https://bitbucket.org/derekwilson/measureme/src/5c7b490a61d4f1cf70aecc032f2b261b0eac0ba9/MeasureMeAndroidStudio/app/src/main/AndroidManifest.xml?at=master&fileviewer=file-view-default) identifies all the permissions requested by the app.
 
-## How do I ensure that all of the app data is removed is I want to un-install ##
-
-All if the support files are removed when you uninstall the app. The only additional files that you may want to remove are in a folder called MeasureMe on your SD card storage.
 
