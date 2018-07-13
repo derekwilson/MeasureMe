@@ -1,6 +1,6 @@
 # MeasureMe Privacy Policy #
 
-MeasureMe is an application writtem ny Derek Wilson.
+MeasureMe is an application written ny Derek Wilson.
 
 This policy describes the data that is collected by Derek Wilson.
 
@@ -20,7 +20,7 @@ No information is collected.
 
 ## How do I know that this is true? ##
 
-MeasureMe is open source and this repository contains the aource code for the application. You can check the code.
+MeasureMe is open source and this repository contains the source code for the application. You can check the code.
 
 MeasureMe [manifest](https://bitbucket.org/derekwilson/measureme/src/master/MeasureMeAndroidStudio/app/src/main/AndroidManifest.xml?at=master&fileviewer=file-view-default) identifies all the permissions requested by the app.
 
