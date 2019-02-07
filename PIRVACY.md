@@ -1,6 +1,6 @@
 # MeasureMe Privacy Policy #
 
-MeasureMe is an application written ny Derek Wilson.
+MeasureMe is an application written by Derek Wilson.
 
 This policy describes the data that is collected by Derek Wilson.
 
